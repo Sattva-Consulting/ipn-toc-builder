@@ -20,7 +20,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 
 ## Status: Theory of Change builder (prototype v1, 20 Dec 2026)
 
-**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
+**Live app (GitHub Pages):** https://sattva-consulting.github.io/ipn-toc-builder/ (public once Pages is switched on; the root `index.html` forwards to `toc-builder.html`, keeping any #link). The app's `BASE` constant should point at https://sattva-consulting.github.io/ipn-toc-builder/toc-builder.html so shared links use this address. The earlier Claude artifact, https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo, stays as a private preview. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
 **What it does**
 - Five lanes: Problem, Activities, Outputs, Outcomes, Impact. Each lane has a guiding question and a placeholder hint.

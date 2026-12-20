@@ -28,13 +28,20 @@ The full design notes, how the link encoding works, and the current status and n
 | File | What it is |
 |---|---|
 | `toc-builder.html` | The whole app: one self-contained HTML file with no build step and no dependencies beyond Google Fonts. |
+| `index.html` | Forwards the Pages root address to `toc-builder.html`, keeping the link's document. |
 | `docs/brief-and-status.md` | The project brief and the status of the current prototype. Updated with every build. |
+
+## Live app
+
+https://sattva-consulting.github.io/ipn-toc-builder/
+
+The app is served by GitHub Pages from the root of `main`. `index.html` forwards to `toc-builder.html` and keeps any `#` link, so both addresses open a shared Theory of Change. `.nojekyll` tells Pages to serve the files as they are.
 
 ## Running it
 
 Open `toc-builder.html` in a browser. Nothing to install.
 
-The Share button builds links on the live prototype's address (the `BASE` constant in the HTML). Change it if the app is hosted somewhere else.
+The Share button builds links on the address in the `BASE` constant in the HTML. It should be `https://sattva-consulting.github.io/ipn-toc-builder/toc-builder.html`; change it if the app is hosted somewhere else.
 
 ## Status
 
