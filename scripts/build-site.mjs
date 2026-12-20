@@ -1,4 +1,4 @@
-// Builds the static site in dist/ from toc-builder.html and the files in site/.
+// Builds the static site in dist/ (published to GitHub Pages) from toc-builder.html and the files in site/.
 // No dependencies: run with `node scripts/build-site.mjs`.
 //
 // SITE_URL is the one setting to change when the tool moves to a new address
@@ -7,7 +7,7 @@
 // URLs don't compete with the real site in search results.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, rmSync } from 'node:fs';
 
-const DEFAULT_SITE = 'https://ipn-site.netlify.app'; // the address written in toc-builder.html
+const DEFAULT_SITE = 'https://sattva-consulting.github.io/ipn-toc-builder'; // the address written in toc-builder.html
 const SITE = (process.env.SITE_URL || DEFAULT_SITE).replace(/\/+$/, '');
 const BRANCH = process.env.BRANCH || 'main';
 const PREVIEW = BRANCH !== 'main';
