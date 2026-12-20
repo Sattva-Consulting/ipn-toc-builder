@@ -38,6 +38,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
   - **Image (PNG)**: the same drawing at 2× (3200 px wide), for WhatsApp.
   - Exports always use the light IPN palette, follow the interface language for labels, carry a "Made with the IPN Theory of Change builder" footer with the date, and mark the sample as "Sample for illustration". The dialog reminds users to keep beneficiaries' names and personal details out.
   - Saving: inside Claude the page uses the artifact `downloads` capability (declared on the artifact). Claude gives that capability only to people in Sattva's organisation, so outsiders opening the artifact see a picture to press-and-hold instead. Anywhere else (a static host or a local file) it is a normal browser download.
+- **Usage counts** (merged in PR 5): the page counts visits, clicks on "Copy link to ToC", clicks on Download and which format was picked, using GoatCounter (open source, no cookies, no personal data). The page sends its own tiny request (no third-party script) carrying only a fixed name such as `copy-link`, the screen width and the referring site's name; never the page title, the `#code` or anything typed. It counts only on the hosts in `STATS_HOSTS` (now `ipn-site.netlify.app`), so Claude, Netlify previews and local files are never counted, and it respects Do Not Track and Global Privacy Control. A "What this page counts" note under the page explains this in English and Hindi. The counts go to `ipn-toc-builder.goatcounter.com`, which must be registered on goatcounter.com before anything is recorded; add IPN's own domain to `STATS_HOSTS` when the tool moves there.
 - Opens with a marked sample: a girls' learning and transition programme with two deliberate gaps (an output with no measure, an outcome nothing leads to) so the checks have something to show.
 
 **How the link works**
@@ -53,6 +54,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 - Favicon from the IPN emblem: a 64px PNG inside the page, plus `favicon.ico`, a 180px Apple touch icon and a 512px icon on the site.
 - A plain-text explainer below the tool, in English and Hindi (shown by interface language): what a ToC is, who the tool is for, six steps, and eight FAQs (free/no account, where it's saved, WhatsApp sharing, Hindi, downloads, ToC vs logframe, keep beneficiary details out, it doesn't write for you). It uses no IPN statistics.
 - JSON-LD: Organization (IPN with its social profiles), WebApplication (free, en/hi), HowTo, and FAQPage in both languages, built from the visible text.
+- Usage counts record the page path, so visits to `/` and `/hi/` are counted separately. Changing the site address also updates the counter's allowed host.
 - Speed: Google Fonts now load without blocking first paint. The page is about 108 KB (43 KB gzipped).
 - Still to do outside the code: host on an IPN domain, link to it from IPN's ToC resource page, and submit the sitemap in Google Search Console once the address is final.
 

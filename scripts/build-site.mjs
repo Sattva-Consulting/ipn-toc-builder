@@ -20,7 +20,11 @@ const swap = (s, from, to, label) => {
 };
 
 let en = readFileSync('toc-builder.html', 'utf8');
-if (SITE !== DEFAULT_SITE) en = swap(en, DEFAULT_SITE, SITE, 'site URL');
+if (SITE !== DEFAULT_SITE) {
+  en = swap(en, DEFAULT_SITE, SITE, 'site URL');
+  // the usage counter only counts on the real site's host (STATS_HOSTS)
+  en = swap(en, `'${new URL(DEFAULT_SITE).host}'`, `'${new URL(SITE).host}'`, 'STATS_HOSTS host');
+}
 if (PREVIEW) en = swap(en, '<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">', 'robots meta');
 
 // The Hindi page: same app, Hindi metadata, opens in Hindi, explainer shown in Hindi.
