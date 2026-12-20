@@ -27,7 +27,9 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 .top{background:#0d487f;color:#fff;padding-top:18px;padding-bottom:16px}
 .top .row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;max-width:1400px;margin:auto}
 .top .id{max-width:1400px;margin:10px auto 0}
-.kick{font-size:14px;color:#cfe0f2;margin:0}
+.kick{font-size:14px;color:#cfe0f2;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.kick .what{color:#fccd38;font-size:13px;border:1px solid #3f6f9d;border-radius:999px;padding:2px 10px;text-decoration:none}
+.kick .what:hover{background:#1a5b96;text-decoration:underline}
 #title{display:block;width:100%;background:none;border:0;border-bottom:1px dashed transparent;color:#fff;font:700 clamp(26px,3.6vw,42px)/1.15 Merriweather,Georgia,serif;padding:2px 0}
 #title:hover,#title:focus{border-bottom-color:#9cc3ea;outline:none}
 #title::placeholder,#org::placeholder{color:#9cc3ea}
@@ -42,14 +44,13 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 </style>
 <header class="top band">
   <div class="row">
-    <p class="kick" data-i="kick">IPN tools · prototype</p>
+    <p class="kick"><span data-i="kick">IPN Theory of Change (ToC) Builder</span><a class="what" href="https://www.indiapartnernetwork.org/wp/resources/understanding-theory-of-change-toc/" target="_blank" rel="noopener" data-i="whatToc">What is ToC?</a></p>
     <div class="bar">
       <button id="undo" data-i="undo" disabled>Undo</button>
       <button id="redo" data-i="redo" disabled>Redo</button>
       <button id="lang" lang="hi">हिंदी</button>
       <button id="newb" data-i="newb">New</button>
       <button id="sample" data-i="sample">Sample</button>
-      <button id="copy" data-i="copy">Copy as text</button>
       <button id="link" data-i="copyLink">Copy link to ToC</button>
       <button id="dl" data-i="dl">Download</button>
     </div>
@@ -190,7 +191,7 @@ const IN_CLAUDE=!!self.claude||/(^|\.)claude(usercontent)?\.(ai|com)$/.test(loca
 const KEY='ipn-toc-draft';
 const L=['p','a','o','c','i'];
 const T={
-en:{kick:'IPN tools · prototype',titlePh:'Name your programme',orgPh:'Organisation name',undo:'Undo',redo:'Redo',newb:'New',sample:'Sample',copy:'Copy as text',copyLink:'Copy link to ToC',dl:'Download',
+en:{kick:'IPN Theory of Change (ToC) Builder',whatToc:'What is ToC?',titlePh:'Name your programme',orgPh:'Organisation name',undo:'Undo',redo:'Redo',newb:'New',sample:'Sample',copyLink:'Copy link to ToC',dl:'Download',
 lane:{p:'Problem',a:'Activities',o:'Outputs',c:'Outcomes',i:'Impact'},
 q:{p:'What problem do you see, and for whom?',a:'What will your team do?',o:'What will those activities directly produce?',c:'What will change for people as a result?',i:'What lasting change are you working toward?'},
 hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, services, campaigns, visits…',o:'Countable things: sessions held, people trained, kits given',c:'A change in knowledge, behaviour or condition',i:'The big change for the community, years from now'},
@@ -203,8 +204,8 @@ note:'Your Theory of Change is stored in this page’s link, not in an account o
 dlHead:'Download this Theory of Change',dlBody:'Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.',fPdf:'PDF',fPdfD:'For printing and email',fPptx:'PowerPoint',fPptxD:'One editable slide with linked arrows',fDocx:'Word',fDocxD:'Editable text for proposals and reports',fPng:'Image (PNG)',fPngD:'For WhatsApp and presentations',
 dlPriv:'Files travel further than you expect. Keep beneficiaries’ names and personal details out of your Theory of Change.',making:'Preparing your file…',saved:'Your file is downloading.',declined:'Download cancelled.',busy:'Another download is waiting. Try again in a moment.',dlNa:'This view can’t save files. Press and hold the picture below (or right-click it) to save it.',dlFail:'Couldn’t make the file. Please try again.',
 linkCopied:'Link copied. Anyone who opens it gets their own copy to edit.',foot:'Made with the IPN Theory of Change builder',sampleTag:'Sample for illustration',leadsTo:'Leads to',mapHead:'The map',close:'Close',
-copied:'Copied',copyFail:'Couldn’t copy. Select the text and copy it yourself.',newMsg:'Started a new Theory of Change. Undo brings the old one back.',opened:'Opened the Theory of Change from the link.',untitled:'Untitled programme'},
-hi:{kick:'IPN टूल्स · प्रोटोटाइप',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copy:'टेक्स्ट कॉपी करें',copyLink:'ToC का लिंक कॉपी करें',dl:'डाउनलोड',
+copyFail:'Couldn’t copy. Select the text and copy it yourself.',newMsg:'Started a new Theory of Change. Undo brings the old one back.',opened:'Opened the Theory of Change from the link.',untitled:'Untitled programme'},
+hi:{kick:'IPN थ्योरी ऑफ़ चेंज (ToC) बिल्डर',whatToc:'ToC क्या है?',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copyLink:'ToC का लिंक कॉपी करें',dl:'डाउनलोड',
 lane:{p:'समस्या',a:'गतिविधियाँ',o:'आउटपुट',c:'परिणाम',i:'दीर्घकालिक प्रभाव'},
 q:{p:'आप कौन-सी समस्या देखते हैं, और किसके लिए?',a:'आपकी टीम क्या करेगी?',o:'इन गतिविधियों से सीधे क्या निकलेगा?',c:'इसके फलस्वरूप लोगों के जीवन में क्या बदलेगा?',i:'आप किस स्थायी बदलाव की ओर काम कर रहे हैं?'},
 hint:{p:'कौन प्रभावित है, और उनके साथ क्या ठीक नहीं है',a:'प्रशिक्षण, सेवाएँ, अभियान, दौरे…',o:'गिनी जा सकने वाली चीज़ें: सत्र, प्रशिक्षित लोग, बाँटी गई किट',c:'ज्ञान, व्यवहार या स्थिति में बदलाव',i:'कुछ वर्षों में समुदाय के लिए बड़ा बदलाव'},
@@ -217,7 +218,7 @@ note:'आपकी थ्योरी ऑफ़ चेंज इस पेज �
 dlHead:'यह थ्योरी ऑफ़ चेंज डाउनलोड करें',dlBody:'छापने, प्रस्तुत करने या भेजने के लिए एक प्रति सहेजें। फ़ाइल इस समय की तस्वीर है: आगे बदलाव के लिए इस पेज का लिंक रखें।',fPdf:'PDF',fPdfD:'छापने और ईमेल के लिए',fPptx:'पावरपॉइंट',fPptxD:'जुड़े तीरों वाली एक संपादन योग्य स्लाइड',fDocx:'वर्ड',fDocxD:'प्रस्ताव और रिपोर्ट के लिए संपादन योग्य टेक्स्ट',fPng:'तस्वीर (PNG)',fPngD:'व्हाट्सऐप और प्रस्तुति के लिए',
 dlPriv:'फ़ाइलें सोच से ज़्यादा दूर तक जाती हैं। लाभार्थियों के नाम और निजी जानकारी अपनी थ्योरी ऑफ़ चेंज में न लिखें।',making:'आपकी फ़ाइल तैयार हो रही है…',saved:'आपकी फ़ाइल डाउनलोड हो रही है।',declined:'डाउनलोड रद्द हुआ।',busy:'एक डाउनलोड पहले से रुका है। थोड़ी देर में फिर कोशिश करें।',dlNa:'यहाँ से फ़ाइल सहेजी नहीं जा सकती। नीचे की तस्वीर को दबाकर रखें (या राइट-क्लिक करें) और सहेजें।',dlFail:'फ़ाइल नहीं बन सकी। फिर से कोशिश करें।',
 linkCopied:'लिंक कॉपी हो गया। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी।',foot:'IPN थ्योरी ऑफ़ चेंज बिल्डर से बनाया गया',sampleTag:'उदाहरण के लिए नमूना',leadsTo:'आगे',mapHead:'नक्शा',close:'बंद करें',
-copied:'कॉपी हो गया',copyFail:'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।',newMsg:'नई थ्योरी ऑफ़ चेंज शुरू हुई। पुरानी वापस चाहिए तो “पूर्ववत” दबाएँ।',opened:'लिंक से थ्योरी ऑफ़ चेंज खुल गई।',untitled:'बिना शीर्षक का कार्यक्रम'}
+copyFail:'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।',newMsg:'नई थ्योरी ऑफ़ चेंज शुरू हुई। पुरानी वापस चाहिए तो “पूर्ववत” दबाएँ।',opened:'लिंक से थ्योरी ऑफ़ चेंज खुल गई।',untitled:'बिना शीर्षक का कार्यक्रम'}
 };
 const SAMPLE={t:'Girls’ learning and transition programme',org:'Sample organisation',lang:'en',s:1,
 lanes:{
@@ -360,21 +361,6 @@ function msg(){
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}
 
-function asText(){
-  const x=tr(),o=[`# ${state.t.trim()||x.untitled}`];
-  if(state.org.trim())o.push(state.org.trim());
-  L.forEach(k=>{
-    o.push('',`## ${x.lane[k]}`);
-    for(const c of state.lanes[k]){
-      const nx=state.links.filter(l=>l[0]===c.id).map(l=>find(l[1])[0]).filter(Boolean).map(d=>snip(d.t));
-      o.push(`- ${c.t.trim()||x.empty}`+((c.m||'').trim()?` (${x.measure}: ${c.m.trim()})`:'')+(nx.length?` → ${nx.join('; ')}`:''));
-    }
-  });
-  const as=state.as.filter(a=>a.t.trim());
-  if(as.length)o.push('',`## ${x.asHead}`,...as.map(a=>'- '+a.t.trim()));
-  return o.join('\n');
-}
-async function copyText(t){try{await navigator.clipboard.writeText(t);toast(tr().copied);return true}catch(e){toast(tr().copyFail);return false}}
 
 /* events */
 board.addEventListener('input',e=>{
@@ -405,7 +391,6 @@ $('redo').addEventListener('click',redo);
 $('lang').addEventListener('click',()=>{state.lang=state.lang==='en'?'hi':'en';changed();render()});
 $('newb').addEventListener('click',()=>{state=blank();linking=null;changed();render();toast(tr().newMsg);$('title').focus()});
 $('sample').addEventListener('click',()=>{const l=state.lang;state=norm({...SAMPLE,lang:l});linking=null;changed();render()});
-$('copy').addEventListener('click',()=>copyText(asText()));
 
 /* ---------- Copy link: built from where the page runs ---------- */
 function pageBase(){
