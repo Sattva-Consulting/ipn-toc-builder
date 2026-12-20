@@ -183,8 +183,9 @@ main{padding-top:20px;padding-bottom:8px}
 
 <script>
 {
-/* where "Copy link to ToC" points when the page runs inside Claude; anywhere else the link is built from the page's own address */
-const HOME='https://sattva-consulting.github.io/ipn-toc-builder/toc-builder.html';
+/* where "Copy link to ToC" points when the page runs inside Claude (the frame's own address isn't shareable).
+   Anywhere else the link is built from the page's own address. Change HOME when the tool gets a permanent home. */
+const HOME='https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo';
 const IN_CLAUDE=!!self.claude||/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
 const KEY='ipn-toc-draft';
 const L=['p','a','o','c','i'];

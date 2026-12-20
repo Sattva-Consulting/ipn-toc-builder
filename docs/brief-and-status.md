@@ -20,7 +20,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 
 ## Status: Theory of Change builder (prototype v1.1, 20 Dec 2026)
 
-**Live app (GitHub Pages):** https://sattva-consulting.github.io/ipn-toc-builder/ (public once Pages is switched on; the root `index.html` forwards to `toc-builder.html`, keeping any #link). The app's `BASE` constant should point at https://sattva-consulting.github.io/ipn-toc-builder/toc-builder.html so shared links use this address. The earlier Claude artifact, https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo, stays as a private preview. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
+**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Public hosting is on hold: GitHub Pages needs a paid plan for a private repo, so the app will be hosted elsewhere or the repo made public later. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
 **What it does**
 - Five lanes: Problem, Activities, Outputs, Outcomes, Impact. Each lane has a guiding question and a placeholder hint.
@@ -36,12 +36,12 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
   - **Word (.docx)**: title, the map as a picture, then each lane as a heading with bulleted cards, their measures and "Leads to" lines, then assumptions; uses real Title/Heading 1/List Bullet styles.
   - **Image (PNG)**: the same drawing at 2× (3200 px wide), for WhatsApp.
   - Exports always use the light IPN palette, follow the interface language for labels, carry a "Made with the IPN Theory of Change builder" footer with the date, and mark the sample as "Sample for illustration". The dialog reminds users to keep beneficiaries' names and personal details out.
-  - Saving: inside Claude the page uses the artifact `downloads` capability (declared on the artifact). Claude gives that capability only to people in Sattva's organisation, so outsiders opening the artifact see a picture to press-and-hold instead. Anywhere else (GitHub Pages, a local file) it is a normal browser download.
+  - Saving: inside Claude the page uses the artifact `downloads` capability (declared on the artifact). Claude gives that capability only to people in Sattva's organisation, so outsiders opening the artifact see a picture to press-and-hold instead. Anywhere else (a static host or a local file) it is a normal browser download.
 - Opens with a marked sample: a girls' learning and transition programme with two deliberate gaps (an output with no measure, an outcome nothing leads to) so the checks have something to show.
 
 **How the link works**
 - State (title, organisation, language, lanes, links, assumptions) → JSON → deflate-raw (CompressionStream) → base32 using `a–z2–7`, prefixed `tocz` (or `tocu` uncompressed). The result is letters and digits only, because the artifact host passes only a plain `#name` between its URL and the page.
-- The page writes the code to its own hash with `location.replace`. "Copy link to ToC" builds the link from the page's own address plus `#code` when it runs standalone (GitHub Pages, IPN's own site, or a local file), so it always points back to wherever the page is served. Inside Claude the frame's own address is not shareable, so it falls back to `HOME`, set to the GitHub Pages copy (https://sattva-consulting.github.io/ipn-toc-builder/toc-builder.html).
+- The page writes the code to its own hash with `location.replace`. "Copy link to ToC" builds the link from the page's own address plus `#code` when it runs standalone (a static host such as IPN's own site, or a local file), so it always points back to wherever the page is served. Inside Claude the frame's own address is not shareable, so it falls back to `HOME`, currently the Claude artifact URL above. GitHub Pages is on hold (it needs a paid GitHub plan for a private repo), so when the tool gets a permanent home, change `HOME` to that address.
 - Incoming links are sanitised (ids, lengths, valid links only) and everything is escaped on render.
 - The latest draft is also kept in the browser's localStorage; load order is hash, then local draft, then sample.
 
