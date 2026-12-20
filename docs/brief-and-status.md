@@ -18,7 +18,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 **Limits of the approach**: anyone with the link has the document, so beneficiary data needs care; links grow with content, so these suit small, focused documents rather than large datasets.
 
 
-## Status: Theory of Change builder (prototype v1.1, 20 Dec 2026)
+## Status: Theory of Change builder (prototype v1.2, 20 Dec 2026)
 
 **Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Public test builds: a GitHub Action (`.github/workflows/netlify-preview.yml`) publishes every push to Netlify. `main` goes to the site's main URL and every other branch gets its own preview URL, posted as a comment on the commit. It needs the repository secrets `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`; until they are added, the action fails and nothing is published. GitHub Pages stays off because it needs a paid plan for a private repo. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
@@ -29,7 +29,8 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 - Assumptions list.
 - Live checks with a progress bar: empty lanes; cards that lead nowhere in the next lane; outputs, outcomes and impact that nothing leads to; missing measures; no assumptions.
 - English and Hindi interface (sample content stays in English).
-- Undo/redo (buttons and Ctrl/Cmd+Z, Ctrl+Y outside text fields), New, Sample, "Copy as text" (Markdown outline for proposals), and "Copy link to ToC", which copies the shareable link straight to the clipboard. (The v1 Share link dialog and its "Open a link someone sent you" box were removed in v1.1.)
+- Undo/redo (buttons and Ctrl/Cmd+Z, Ctrl+Y outside text fields), New, Sample and "Copy link to ToC", which copies the shareable link straight to the clipboard. (The v1 Share link dialog and its "Open a link someone sent you" box were removed in v1.1; "Copy as text" was removed in v1.2.)
+- Header (v1.2): the top label reads "IPN Theory of Change (ToC) Builder" (Hindi: "IPN थ्योरी ऑफ़ चेंज (ToC) बिल्डर"), with a small "What is ToC?" link beside it that opens IPN's resource page https://www.indiapartnernetwork.org/wp/resources/understanding-theory-of-change-toc/ in a new tab. The IPN logo sits at the top left on a white tile (embedded in the page as a 300px PNG, so it works offline) and links to the IPN home page.
 - **Download** (v1.1) opens a menu of four formats, all generated in the browser with no library or server:
   - **PDF**: one page holding the drawn map (title, five lanes, cards with measures, arrows, assumptions, footer).
   - **PowerPoint (.pptx)**: one editable 16:9 slide with real shapes and curved connectors bound to the cards, so arrows follow when cards are moved; type shrinks to fit (9–16 pt) and the slide grows taller only if it must.
