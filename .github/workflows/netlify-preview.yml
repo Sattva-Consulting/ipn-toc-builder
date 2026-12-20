@@ -10,6 +10,8 @@ on:
   push:
     paths:
       - "*.html"
+      - "site/**"
+      - "scripts/**"
       - ".github/workflows/netlify-preview.yml"
   workflow_dispatch:
 
@@ -36,15 +38,18 @@ jobs:
             exit 1
           fi
 
-      - name: Build site folder
-        run: |
-          mkdir -p dist
-          cp toc-builder.html dist/index.html
-          cp toc-builder.html dist/toc-builder.html
-
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+
+      # English page at /, Hindi page at /hi/, plus robots.txt, sitemap.xml,
+      # llms.txt, icons and the share preview image. Branch builds are noindex.
+      # Set the repository variable SITE_URL when the site moves to a new address.
+      - name: Build site folder
+        env:
+          BRANCH: ${{ github.ref_name }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/build-site.mjs
 
       - name: Deploy
         id: deploy

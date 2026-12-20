@@ -18,7 +18,8 @@ Because anyone with the link has the document, the tool should never hold benefi
 - Cards linked with "Leads to…", drawn as arrows on desktop and listed on phones.
 - A "How you'll measure it" field on outputs and outcomes, and a list of assumptions.
 - Live checks with a progress bar: empty lanes, broken chains, missing measures, no assumptions.
-- English and Hindi interface, undo and redo, "Copy as text" for proposals, and a share dialog.
+- English and Hindi interface, undo and redo, "Copy link to ToC", and downloads as PDF, PowerPoint, Word or PNG.
+- An explainer and FAQs below the tool, structured data and share previews, so search engines and AI assistants can find and describe it.
 - Opens with a clearly marked sample so first-time users see how it works.
 
 The full design notes, how the link encoding works, and the current status and next steps are in [docs/brief-and-status.md](docs/brief-and-status.md).
@@ -28,13 +29,15 @@ The full design notes, how the link encoding works, and the current status and n
 | File | What it is |
 |---|---|
 | `toc-builder.html` | The whole app: one self-contained HTML file with no build step and no dependencies beyond Google Fonts. |
+| `scripts/build-site.mjs` | Builds the Netlify site: English page at `/`, Hindi page at `/hi/`, and the files in `site/`. Holds the site address setting. |
+| `site/` | robots.txt, sitemap.xml, llms.txt, web manifest, Netlify headers, icons and the share preview image. `{{SITE}}` is filled in at build time. |
 | `docs/brief-and-status.md` | The project brief and the status of the current prototype. Updated with every build. |
 
 ## Running it
 
 Open `toc-builder.html` in a browser. Nothing to install.
 
-The Share button builds links on the live prototype's address (the `BASE` constant in the HTML). Change it if the app is hosted somewhere else.
+To build the site as Netlify does, run `node scripts/build-site.mjs` and open `dist/`. The site address lives in `DEFAULT_SITE` in that script (or the `SITE_URL` repository variable).
 
 ## Test builds
 
@@ -42,4 +45,4 @@ Every push is published to Netlify by `.github/workflows/netlify-preview.yml`. `
 
 ## Status
 
-Prototype v1, December 2026. Not yet tested with NGOs. See the brief for open questions.
+Prototype v1.3, December 2026. Not yet tested with NGOs. See the brief for open questions.
