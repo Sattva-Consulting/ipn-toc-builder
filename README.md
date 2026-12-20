@@ -36,6 +36,10 @@ Open `toc-builder.html` in a browser. Nothing to install.
 
 The Share button builds links on the live prototype's address (the `BASE` constant in the HTML). Change it if the app is hosted somewhere else.
 
+## Test builds
+
+Every push is published to Netlify by `.github/workflows/netlify-preview.yml`. `main` goes to the site's main URL; other branches get a preview URL of the form `https://<branch>--<site>.netlify.app`, which the action posts as a comment on the commit. The action needs two repository secrets, `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`.
+
 ## Status
 
 Prototype v1, December 2026. Not yet tested with NGOs. See the brief for open questions.

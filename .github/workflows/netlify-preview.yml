@@ -1,0 +1,78 @@
+# Publishes every push to Netlify so each build has a public URL to test.
+# main goes to the site's main URL; any other branch gets its own preview
+# URL (https://<branch>--<site>.netlify.app). The URL is posted as a comment
+# on the commit and shown in the run summary.
+#
+# Needs two repository secrets: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.
+name: Publish to Netlify
+
+on:
+  push:
+    paths:
+      - "*.html"
+      - ".github/workflows/netlify-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: netlify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check secrets
+        env:
+          TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          SITE: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$SITE" ]; then
+            echo "::error::Add NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID as repository secrets."
+            exit 1
+          fi
+
+      - name: Build site folder
+        run: |
+          mkdir -p dist
+          cp toc-builder.html dist/index.html
+          cp toc-builder.html dist/toc-builder.html
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Deploy
+        id: deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          MSG="$(git log -1 --pretty=%s | head -c 200)"
+          if [ "$BRANCH" = "main" ]; then
+            FLAGS="--prod"
+          else
+            ALIAS=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-37 | sed -E 's/-+$//')
+            FLAGS="--alias=$ALIAS"
+          fi
+          npx --yes netlify-cli@27.31.0 deploy --dir=dist --no-build $FLAGS --message="$MSG" --json > deploy.json
+          if [ "$BRANCH" = "main" ]; then
+            URL=$(jq -r '.url' deploy.json)
+          else
+            URL=$(jq -r '.deploy_url' deploy.json)
+          fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "### Live build: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment URL on commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" \
+            -f body="Live build of this commit: $URL"
