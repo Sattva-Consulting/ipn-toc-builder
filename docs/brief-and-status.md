@@ -18,7 +18,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 **Limits of the approach**: anyone with the link has the document, so beneficiary data needs care; links grow with content, so these suit small, focused documents rather than large datasets.
 
 
-## Status: Theory of Change builder (prototype v1.2, 20 Dec 2026)
+## Status: Theory of Change builder (prototype v1.3, 20 Dec 2026)
 
 **Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Public test builds: a GitHub Action (`.github/workflows/netlify-preview.yml`) publishes every push to Netlify. `main` goes to the site's main URL and every other branch gets its own preview URL, posted as a comment on the commit. It needs the repository secrets `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`; until they are added, the action fails and nothing is published. GitHub Pages stays off because it needs a paid plan for a private repo. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
@@ -45,6 +45,16 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 - The page writes the code to its own hash with `location.replace`. "Copy link to ToC" builds the link from the page's own address plus `#code` when it runs standalone (a static host such as IPN's own site, or a local file), so it always points back to wherever the page is served. Inside Claude the frame's own address is not shareable, so it falls back to `HOME`, currently the Claude artifact URL above. GitHub Pages is on hold (it needs a paid GitHub plan for a private repo), so when the tool gets a permanent home, change `HOME` to that address.
 - Incoming links are sanitised (ids, lengths, valid links only) and everything is escaped on render.
 - The latest draft is also kept in the browser's localStorage; load order is hash, then local draft, then sample.
+
+**Search and AI discovery (v1.3)**
+- Site address: `https://ipn-site.netlify.app` (the Netlify main URL) is the canonical address for now. It is one setting: `DEFAULT_SITE` in `scripts/build-site.mjs`, or the repository variable `SITE_URL`, which the build writes into every tag and file. Move it to an IPN domain when IPN's web team can host it.
+- The build (`scripts/build-site.mjs`, run by the Netlify workflow) publishes the English page at `/`, a Hindi page at `/hi/` (Hindi title, description and explainer; opens in Hindi unless a shared link says otherwise), and `robots.txt`, `sitemap.xml` (with hreflang), `llms.txt`, `site.webmanifest`, `_headers`, icons and the share image from `site/`. Branch previews get `noindex` and a disallow-all robots.txt so they don't compete with the main site.
+- Head tags: search title "Free Theory of Change (ToC) Builder for NGOs | IPN", meta description, canonical, hreflang (en, hi, x-default), Open Graph and Twitter tags with a 1200×630 preview image (`site/og-image.png`) for WhatsApp and LinkedIn.
+- Favicon from the IPN emblem: a 64px PNG inside the page, plus `favicon.ico`, a 180px Apple touch icon and a 512px icon on the site.
+- A plain-text explainer below the tool, in English and Hindi (shown by interface language): what a ToC is, who the tool is for, six steps, and eight FAQs (free/no account, where it's saved, WhatsApp sharing, Hindi, downloads, ToC vs logframe, keep beneficiary details out, it doesn't write for you). It uses no IPN statistics.
+- JSON-LD: Organization (IPN with its social profiles), WebApplication (free, en/hi), HowTo, and FAQPage in both languages, built from the visible text.
+- Speed: Google Fonts now load without blocking first paint. The page is about 108 KB (43 KB gzipped).
+- Still to do outside the code: host on an IPN domain, link to it from IPN's ToC resource page, and submit the sitemap in Google Search Console once the address is final.
 
 **Design**: IPN navy header with editable title (Merriweather) and organisation; Problem lane in warm yellow, middle lanes light blue, Impact lane in navy; orange for focus, linking and the Download button.
 
