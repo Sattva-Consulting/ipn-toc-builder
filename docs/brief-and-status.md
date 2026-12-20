@@ -1,0 +1,47 @@
+# IPN Tiny Tools - ToC Builder: brief and status
+
+Started 20 December 2026. Owner: Manohar Sreekanth.
+
+## The idea
+
+Build a set of small, single-purpose web apps for NGOs that come to India Partner Network, modelled on Aboard's **Tiny Little Office** (https://github.com/aboard-io/tinylittleoffice, MIT licence). Tiny Little Office is an office suite of ten small apps (word processor, outliner, presentation builder, spreadsheet, calculator, drawing tool, diagram maker, animator, calendar, trip planner) in which the document is stored in the page address: copying the link copies the document. It has no accounts and no backend; by default nothing is kept on a server, and saving keeps documents on the user's own device. It is built with Lit web components on Cloudflare Workers, local-first and installable as a PWA, and offers agent access through `/llms.txt`, an `npx tinylittleoffice` package and a Claude Code skill.
+
+## Why it fits IPN's NGOs
+
+- **No sign-up friction** for small teams with low digital confidence.
+- **Privacy**: financial, governance and programme data never sits on a third-party server.
+- **WhatsApp-native sharing**: a link is the document, sent the way NGOs already share things.
+- **Curated templates as links**: IPN can publish vetted, pre-filled templates (through Resources or the Wednesday news digest). Opening one gives the NGO its own private copy, which keeps IPN as the "expert in the middle".
+
+Relevant IPN facts (from the IPN Project Context): 50% of member organisations have budgets under ₹2 Cr; 42% focus on rural areas; 40% of assessed NGOs use pen-paper or Excel for data; 30% have no Theory of Change; content runs in English, Hindi, Kannada and Tamil.
+
+**Limits of the approach**: anyone with the link has the document, so beneficiary data needs care; links grow with content, so these suit small, focused documents rather than large datasets.
+
+
+## Status: Theory of Change builder (prototype v1, 20 Dec 2026)
+
+**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Source: `toc-builder.html` in this project.
+
+**What it does**
+- Five lanes: Problem, Activities, Outputs, Outcomes, Impact. Each lane has a guiding question and a placeholder hint.
+- Cards are free text. Outputs and outcomes carry a "How you'll measure it" field.
+- "Leads to…" on a card enters linking mode: cards in the next lane show "Link here" toggles; curved arrows connect linked cards (desktop). On narrow screens lanes stack and each card lists what it leads to instead of arrows.
+- Assumptions list.
+- Live checks with a progress bar: empty lanes; cards that lead nowhere in the next lane; outputs, outcomes and impact that nothing leads to; missing measures; no assumptions.
+- English and Hindi interface (sample content stays in English).
+- Undo/redo (buttons and Ctrl/Cmd+Z, Ctrl+Y outside text fields), New, Sample, "Copy as text" (Markdown outline for proposals), Share link dialog with "Open a link someone sent you".
+- Opens with a marked sample: a girls' learning and transition programme with two deliberate gaps (an output with no measure, an outcome nothing leads to) so the checks have something to show.
+
+**How the link works**
+- State (title, organisation, language, lanes, links, assumptions) → JSON → deflate-raw (CompressionStream) → base32 using `a–z2–7`, prefixed `tocz` (or `tocu` uncompressed). The result is letters and digits only, because the artifact host passes only a plain `#name` between its URL and the page.
+- The page writes the code to its own hash with `location.replace`, and the Share button builds `BASE + '#' + code`, where `BASE` is the artifact URL above.
+- Incoming links are sanitised (ids, lengths, valid links only) and everything is escaped on render.
+- The latest draft is also kept in the browser's localStorage; load order is hash, then local draft, then sample.
+
+**Design**: IPN navy header with editable title (Merriweather) and organisation; Problem lane in warm yellow, middle lanes light blue, Impact lane in navy; orange for focus, linking and the Share button.
+
+**Open questions and next steps**
+- Test a shared link on another person's device once the artifact is shared publicly.
+- Try with two or three NGOs: do the checks help or nag? Is the language clear in Hindi?
+- Possible additions: more languages (Kannada, Tamil, Marathi); IPN-curated starter templates by sector; a printable one-page view; outcome-to-outcome links for longer causal chains; a link to IPN's M&E assessment and resources.
+- Decide where the tools are hosted for real users (for example, a Tiny-Little-Office-style static site on IPN's domain).

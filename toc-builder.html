@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory of Change builder</title>
+<meta name="claude:search" content="A Theory of Change builder for nonprofits. You fill five lanes, from the problem through activities, outputs and outcomes to long-term impact, link cards with arrows, add measures and assumptions, and get live checks for gaps. The whole map is stored in the page link, so it can be shared without an account. Works in English and Hindi; similar to a logic model or results chain canvas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1724);--ink:light-dark(#13233a,#e6edf5);--mute:light-dark(#4d6077,#a3b5c8);--nv:light-dark(#0d487f,#8fbfee);--org:#ed8806;--sky:light-dark(#e3eef9,#12263d);--sun:light-dark(#fff1c7,#33290d);--card:light-dark(#fff,#0f1e31);--line:light-dark(#c5d5e6,#2a4562)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transparent;padding:0 14px;background:none}
+:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#0d487f;color:#fff;padding-top:18px;padding-bottom:16px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;max-width:1400px;margin:auto}
+.top .id{max-width:1400px;margin:10px auto 0}
+.kick{font-size:14px;color:#cfe0f2;margin:0}
+#title{display:block;width:100%;background:none;border:0;border-bottom:1px dashed transparent;color:#fff;font:700 clamp(26px,3.6vw,42px)/1.15 Merriweather,Georgia,serif;padding:2px 0}
+#title:hover,#title:focus{border-bottom-color:#9cc3ea;outline:none}
+#title::placeholder,#org::placeholder{color:#9cc3ea}
+#org{display:block;background:none;border:0;color:#dbe8f5;font-size:16px;padding:4px 0;width:min(100%,460px)}
+#org:focus{outline:none;border-bottom:1px dashed #9cc3ea}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+.bar button{color:#fff;border-color:#3f6f9d}
+.bar button:hover{background:#1a5b96}
+.bar button:disabled{opacity:.45;cursor:default;background:none}
+#share{background:var(--org);border-color:var(--org);color:#1d1200;font-weight:600}
+#share:hover{background:#ffa22e}
+</style>
+<header class="top band">
+  <div class="row">
+    <p class="kick" data-i="kick">IPN tools · prototype</p>
+    <div class="bar">
+      <button id="undo" data-i="undo" disabled>Undo</button>
+      <button id="redo" data-i="redo" disabled>Redo</button>
+      <button id="lang" lang="hi">हिंदी</button>
+      <button id="newb" data-i="newb">New</button>
+      <button id="sample" data-i="sample">Sample</button>
+      <button id="copy" data-i="copy">Copy as text</button>
+      <button id="share" data-i="share">Share link</button>
+    </div>
+  </div>
+  <div class="id">
+    <input id="title" placeholder="Name your programme" aria-label="Programme name">
+    <input id="org" placeholder="Organisation name" aria-label="Organisation">
+  </div>
+</header>
+
+<style>
+.msg{background:var(--sun);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:6px;padding-bottom:6px;font-size:15px}
+.msg[hidden]{display:none}
+.msg button{border-color:var(--org);font-weight:500;min-height:38px}
+main{padding-top:20px;padding-bottom:8px}
+#board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:26px;overflow-x:auto;padding-bottom:14px;max-width:1400px;margin:auto}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+#wires g path{fill:none;stroke:var(--nv);stroke-opacity:.5;stroke-width:1.6}
+#wires g path.on{stroke:var(--org);stroke-opacity:1;stroke-width:2.4}
+.lane{background:var(--sky);border-radius:14px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:10px}
+.lane[data-k=p]{background:var(--sun)}
+.lane[data-k=i]{background:#0d487f;color:#fff}
+.lane h2{margin:0;font:600 19px/1.2 Rubik,system-ui,sans-serif;color:var(--nv)}
+.lane header p{margin:4px 0 0;font-size:14px;line-height:1.35;color:var(--mute)}
+.lane[data-k=i] h2{color:#fff}
+.lane[data-k=i] header p{color:#cfe0f2}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px 2px}
+.card:focus-within{border-color:var(--org)}
+.card textarea{display:block;width:100%;border:0;background:none;resize:none;padding:2px 0;line-height:1.4;overflow:hidden;min-height:2.9em;font-size:16px}
+.card textarea:focus,.card input:focus{outline:none}
+.m{display:block;border-top:1px dashed var(--line);margin-top:6px;padding-top:4px}
+.m span{display:block;font-size:13px;color:var(--mute)}
+.m textarea{min-height:1.6em;padding:2px 0 4px}
+.tools{display:flex;justify-content:space-between;gap:4px;margin:0 -6px}
+.tools button{font-size:14px;color:var(--mute);padding:0 8px}
+.tools button:hover{color:var(--nv);background:var(--sky)}
+.add{border:1px dashed var(--line);color:var(--nv);font-weight:500;width:100%}
+.add:hover{background:var(--card)}
+.lane[data-k=i] .add{color:#fff;border-color:#5f8fbf}
+.lane[data-k=i] .add:hover{background:#1a5b96}
+.src{border-color:var(--org);box-shadow:0 0 0 2px var(--org)}
+.tgl{display:block;width:100%;margin:2px 0 6px;border:1px dashed var(--org)!important;font-size:14px;min-height:38px}
+.on .tgl{background:var(--org);color:#1d1200;border-style:solid!important}
+.leads{display:none;font-size:13px;color:var(--mute);padding-top:4px}
+@media(max-width:760px){#board{grid-template-columns:minmax(0,1fr);gap:14px}#wires{display:none}.leads{display:block}}
+</style>
+<div id="msg" class="msg band" role="status" hidden></div>
+<main class="band">
+  <div id="board" aria-label="Theory of Change map"></div>
+</main>
+
+<style>
+.lower{padding-top:12px;padding-bottom:40px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;max-width:1400px;margin:auto}
+.pane h2{margin:0;font:600 19px/1.2 Rubik,system-ui,sans-serif;color:var(--nv)}
+.pane>p{margin:4px 0 12px;color:var(--mute);font-size:14px}
+#as{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+#as li{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 4px 0 12px}
+#as li:focus-within{border-color:var(--org)}
+#as input{flex:1;border:0;background:none;font-size:16px;padding:10px 0}
+#as input:focus{outline:none}
+#as button{color:var(--mute)}
+.meter{height:10px;background:var(--sky);border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.meter i{display:block;height:100%;width:0;background:var(--org);transition:width .3s}
+#sum{margin:0 0 8px;font-weight:500}
+#checks{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+#checks .good{list-style:none;margin-left:-20px;color:var(--nv);font-weight:500}
+.note{max-width:1400px;margin:30px auto 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+</style>
+<section class="lower band">
+  <div class="grid2">
+    <div class="pane">
+      <h2 data-i="asHead">Assumptions</h2>
+      <p data-i="asQ">What must hold true for this to work?</p>
+      <ul id="as"></ul>
+      <button id="addA" class="add">+ <span data-i="addA">Add assumption</span></button>
+    </div>
+    <div class="pane">
+      <h2 data-i="chHead">Checks</h2>
+      <div class="meter"><i id="fill"></i></div>
+      <p id="sum"></p>
+      <ul id="checks"></ul>
+    </div>
+  </div>
+  <p class="note" data-i="note">Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</p>
+</section>
+
+<style>
+#sh{position:fixed;inset:0;background:rgb(5 15 30/.55);display:grid;place-items:center;padding:16px;z-index:20}
+#sh[hidden]{display:none}
+.dlg{background:var(--bg);color:var(--ink);border-radius:14px;max-width:560px;width:100%;padding:22px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
+.dlg h2{margin:0 0 6px;font:700 22px/1.25 Merriweather,Georgia,serif;color:var(--nv)}
+.dlg h3{font:600 16px/1.3 Rubik,system-ui,sans-serif;margin:22px 0 8px}
+.dlg p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.dlg .r{display:flex;gap:8px;flex-wrap:wrap}
+.dlg input{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);font-size:16px}
+.pri{background:var(--org);color:#1d1200;font-weight:600}
+.sec{border-color:var(--line)!important;color:var(--nv)}
+#shErr{color:#d0452f;font-size:14px;margin:6px 0 0;min-height:1.2em}
+.dlg .end{display:flex;justify-content:flex-end;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#13233a;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100% - 32px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="sh" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shHead">
+    <h2 id="shHead" data-i="shHead">Share this Theory of Change</h2>
+    <p data-i="shBody">The whole Theory of Change is stored inside this link, not in any account or database. Anyone you send it to gets their own copy to edit.</p>
+    <div class="r"><input id="shLink" readonly aria-label="Share link"><button id="shCopy" class="pri" data-i="shCopy">Copy link</button></div>
+    <h3 data-i="shOpenHead">Open a link someone sent you</h3>
+    <div class="r"><input id="shIn" placeholder="Paste a link here" aria-label="Link to open"><button id="shOpen" class="sec" data-i="shOpen">Open</button></div>
+    <p id="shErr"></p>
+    <div class="end"><button id="shClose" class="sec" data-i="close">Close</button></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const BASE='https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo';
+const KEY='ipn-toc-draft';
+const L=['p','a','o','c','i'];
+const T={
+en:{kick:'IPN tools · prototype',titlePh:'Name your programme',orgPh:'Organisation name',undo:'Undo',redo:'Redo',newb:'New',sample:'Sample',copy:'Copy as text',share:'Share link',
+lane:{p:'Problem',a:'Activities',o:'Outputs',c:'Outcomes',i:'Impact'},
+q:{p:'What problem do you see, and for whom?',a:'What will your team do?',o:'What will those activities directly produce?',c:'What will change for people as a result?',i:'What lasting change are you working toward?'},
+hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, services, campaigns, visits…',o:'Countable things: sessions held, people trained, kits given',c:'A change in knowledge, behaviour or condition',i:'The big change for the community, years from now'},
+add:'Add card',measure:'How you’ll measure it',mPh:'Indicator or source of evidence',link:'Leads to…',done:'Done',linkHere:'Link here',linked:'Linked',del:'Delete',empty:'(empty card)',
+linking:(t,l)=>`Choose what “${t}” leads to in ${l}.`,
+sampleNote:'This is a sample programme for illustration. Press New to start your own.',
+asHead:'Assumptions',asQ:'What must hold true for this to work?',asPh:'e.g. Families can spare girls’ time after school',addA:'Add assumption',
+chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption.',cGood:'Every step connects, and every change has a measure.',
+note:'Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.',
+shHead:'Share this Theory of Change',shBody:'The whole Theory of Change is stored inside this link, not in any account or database. Anyone you send it to gets their own copy to edit.',shCopy:'Copy link',shOpenHead:'Open a link someone sent you',shOpen:'Open',shInPh:'Paste a link here',shBad:'That link doesn’t contain a Theory of Change.',close:'Close',
+copied:'Copied',copyFail:'Couldn’t copy. Select the text and copy it yourself.',newMsg:'Started a new Theory of Change. Undo brings the old one back.',opened:'Opened the Theory of Change from the link.',untitled:'Untitled programme'},
+hi:{kick:'IPN टूल्स · प्रोटोटाइप',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copy:'टेक्स्ट कॉपी करें',share:'लिंक साझा करें',
+lane:{p:'समस्या',a:'गतिविधियाँ',o:'आउटपुट',c:'परिणाम',i:'दीर्घकालिक प्रभाव'},
+q:{p:'आप कौन-सी समस्या देखते हैं, और किसके लिए?',a:'आपकी टीम क्या करेगी?',o:'इन गतिविधियों से सीधे क्या निकलेगा?',c:'इसके फलस्वरूप लोगों के जीवन में क्या बदलेगा?',i:'आप किस स्थायी बदलाव की ओर काम कर रहे हैं?'},
+hint:{p:'कौन प्रभावित है, और उनके साथ क्या ठीक नहीं है',a:'प्रशिक्षण, सेवाएँ, अभियान, दौरे…',o:'गिनी जा सकने वाली चीज़ें: सत्र, प्रशिक्षित लोग, बाँटी गई किट',c:'ज्ञान, व्यवहार या स्थिति में बदलाव',i:'कुछ वर्षों में समुदाय के लिए बड़ा बदलाव'},
+add:'कार्ड जोड़ें',measure:'इसे कैसे मापेंगे',mPh:'संकेतक या प्रमाण का स्रोत',link:'आगे जोड़ें…',done:'हो गया',linkHere:'यहाँ जोड़ें',linked:'जुड़ा है',del:'हटाएँ',empty:'(खाली कार्ड)',
+linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्या निकलता है।`,
+sampleNote:'यह उदाहरण के लिए एक नमूना कार्यक्रम है। अपना शुरू करने के लिए “नया” दबाएँ।',
+asHead:'मान्यताएँ',asQ:'इसके सफल होने के लिए क्या सच होना ज़रूरी है?',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दे सकते हैं',addA:'मान्यता जोड़ें',
+chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें।',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
+note:'आपकी थ्योरी ऑफ़ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।',
+shHead:'यह थ्योरी ऑफ़ चेंज साझा करें',shBody:'पूरी थ्योरी ऑफ़ चेंज इसी लिंक के अंदर है, किसी खाते या डेटाबेस में नहीं। जिसे भी आप यह लिंक भेजेंगे, उसे संपादन के लिए अपनी एक प्रति मिलेगी।',shCopy:'लिंक कॉपी करें',shOpenHead:'किसी का भेजा लिंक खोलें',shOpen:'खोलें',shInPh:'लिंक यहाँ चिपकाएँ',shBad:'इस लिंक में थ्योरी ऑफ़ चेंज नहीं मिली।',close:'बंद करें',
+copied:'कॉपी हो गया',copyFail:'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।',newMsg:'नई थ्योरी ऑफ़ चेंज शुरू हुई। पुरानी वापस चाहिए तो “पूर्ववत” दबाएँ।',opened:'लिंक से थ्योरी ऑफ़ चेंज खुल गई।',untitled:'बिना शीर्षक का कार्यक्रम'}
+};
+const SAMPLE={t:'Girls’ learning and transition programme',org:'Sample organisation',lang:'en',s:1,
+lanes:{
+p:[{id:'p1',t:'Girls in 30 tribal villages drop out after Class 8, often to help at home or marry early.'},{id:'p2',t:'Many parents see little value in secondary school for daughters.'}],
+a:[{id:'a1',t:'Run after-school learning centres in every village'},{id:'a2',t:'Hold monthly meetings with parents and village leaders'},{id:'a3',t:'Train young women from the villages as mentors'}],
+o:[{id:'o1',t:'30 learning centres open five days a week',m:'Centre attendance registers'},{id:'o2',t:'A parents’ meeting in every village each month',m:''},{id:'o3',t:'60 mentors trained and placed',m:'Training and placement records'}],
+c:[{id:'c1',t:'Girls read and do maths at their grade level',m:'Baseline and endline learning tests'},{id:'c2',t:'Parents back their daughters continuing to Class 9',m:'Parent survey, twice a year'},{id:'c3',t:'More girls move from Class 8 to Class 9',m:'School enrolment records'}],
+i:[{id:'i1',t:'Girls in these villages finish secondary school and have more say over work and marriage.'}]},
+links:[['p1','a1'],['p1','a3'],['p2','a2'],['a1','o1'],['a2','o2'],['a3','o3'],['a3','o1'],['o1','c1'],['o2','c2'],['o3','c1'],['c1','i1'],['c2','i1'],['c3','i1']],
+as:[{id:'s1',t:'A school offering Class 9 is within reach of each village'},{id:'s2',t:'Families can spare girls’ time after school'}]};
+
+const $=id=>document.getElementById(id);
+const board=$('board');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8);
+const hasM=k=>k==='o'||k==='c';
+let state,linking=null,focusId=null,past=[],future=[],cur='',lastT=0,lastHash='',saveTimer,toastTimer;
+const tr=()=>T[state.lang]||T.en;
+const find=id=>{for(const k of L){const c=state.lanes[k].find(x=>x.id===id);if(c)return[c,k]}return[]};
+const snip=t=>{t=(t||'').trim();return t?(t.length>48?t.slice(0,46)+'…':t):tr().empty};
+const size=el=>{el.style.height='auto';el.style.height=el.scrollHeight+'px'};
+const sizeAll=()=>board.querySelectorAll('textarea').forEach(size);
+
+function norm(s){
+  s=s&&typeof s==='object'?s:{};
+  const S=v=>typeof v==='string'?v.slice(0,800):'';
+  const I=v=>String(v??'').replace(/[^a-z0-9]/gi,'').slice(0,12)||uid();
+  const o={t:S(s.t),org:S(s.org),lang:T[s.lang]?s.lang:'en',s:s.s?1:0,lanes:{},links:[],as:[]};
+  const ids=new Set();
+  for(const k of L){
+    const arr=Array.isArray(s.lanes?.[k])?s.lanes[k]:[];
+    o.lanes[k]=arr.slice(0,40).map(c=>{const n={id:I(c?.id),t:S(c?.t)};if(hasM(k))n.m=S(c?.m);return n}).filter(c=>!ids.has(c.id)&&ids.add(c.id));
+  }
+  o.links=(Array.isArray(s.links)?s.links:[]).filter(l=>Array.isArray(l)&&ids.has(l[0])&&ids.has(l[1])).map(l=>[l[0],l[1]]);
+  o.as=(Array.isArray(s.as)?s.as:[]).slice(0,40).map(a=>({id:I(a?.id),t:S(a?.t)}));
+  return o;
+}
+const blank=()=>norm({lang:state?.lang});
+
+/* link encoding: JSON -> deflate -> base32 (letters and digits only, so it travels as a plain #name) */
+const AL='abcdefghijklmnopqrstuvwxyz234567';
+function b32(u){let o='',v=0,n=0;for(const x of u){v=(v<<8)|x;n+=8;while(n>=5){o+=AL[(v>>>(n-5))&31];n-=5}v&=(1<<n)-1}if(n)o+=AL[(v<<(5-n))&31];return o}
+function unb32(s){const o=[];let v=0,n=0;for(const ch of s){const i=AL.indexOf(ch);if(i<0)throw 0;v=(v<<5)|i;n+=5;if(n>=8){o.push((v>>>(n-8))&255);n-=8;v&=(1<<n)-1}}return new Uint8Array(o)}
+async function pipe(u,S){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer())}
+async function pack(s){let u=new TextEncoder().encode(JSON.stringify(s)),f='u';if(self.CompressionStream){try{u=await pipe(u,new CompressionStream('deflate-raw'));f='z'}catch(e){}}return 'toc'+f+b32(u)}
+async function unpack(h){const m=/^toc([uz])([a-z2-7]+)$/.exec(h||'');if(!m)return null;try{let u=unb32(m[2]);if(m[1]==='z')u=await pipe(u,new DecompressionStream('deflate-raw'));return JSON.parse(new TextDecoder().decode(u))}catch(e){return null}}
+
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{localStorage.setItem(KEY,cur)}catch(e){}
+    try{const code=await pack(state);lastHash=code;if(location.hash.slice(1)!==code)location.replace('#'+code)}catch(e){}
+  },400);
+}
+function changed(co){
+  const s=JSON.stringify(state);if(s===cur)return;
+  if(!(co&&Date.now()-lastT<1500))past.push(cur);
+  if(past.length>80)past.shift();
+  cur=s;lastT=co?Date.now():0;future=[];undoState();save();
+}
+function undoState(){$('undo').disabled=!past.length;$('redo').disabled=!future.length}
+function undo(){if(!past.length)return;future.push(cur);cur=past.pop();state=JSON.parse(cur);linking=null;render();save()}
+function redo(){if(!future.length)return;past.push(cur);cur=future.pop();state=JSON.parse(cur);linking=null;render();save()}
+function load(s){if(cur)past.push(cur);future=[];state=norm(s);cur=JSON.stringify(state);linking=null;render();save()}
+
+function card(c,k,nk){
+  const x=tr(),out=state.links.filter(l=>l[0]===c.id).map(l=>find(l[1])[0]).filter(Boolean).map(d=>snip(d.t));
+  const isT=k===nk,on=isT&&state.links.some(l=>l[0]===linking&&l[1]===c.id);
+  return `<article class="card${c.id===linking?' src':''}${isT?' tg':''}${on?' on':''}" data-id="${c.id}">
+${isT?`<button class="tgl" data-tgl>${on?'✓ '+esc(x.linked):'+ '+esc(x.linkHere)}</button>`:''}
+<textarea id="t-${c.id}" data-f="t" rows="2" aria-label="${esc(x.lane[k])}" placeholder="${esc(x.hint[k])}">${esc(c.t)}</textarea>
+${hasM(k)?`<label class="m"><span>${esc(x.measure)}</span><textarea id="m-${c.id}" data-f="m" rows="1" placeholder="${esc(x.mPh)}">${esc(c.m)}</textarea></label>`:''}
+${out.length?`<div class="leads">→ ${out.map(esc).join('; ')}</div>`:''}
+<div class="tools">${k!=='i'?`<button data-link>${esc(c.id===linking?x.done:x.link)}</button>`:'<span></span>'}<button data-del aria-label="${esc(x.del)}" title="${esc(x.del)}">×</button></div>
+</article>`;
+}
+
+function render(){
+  const x=tr();
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{if(typeof x[e.dataset.i]==='string')e.textContent=x[e.dataset.i]});
+  $('title').placeholder=x.titlePh;$('org').placeholder=x.orgPh;$('shIn').placeholder=x.shInPh;
+  if($('title').value!==state.t)$('title').value=state.t;
+  if($('org').value!==state.org)$('org').value=state.org;
+  const lb=$('lang');lb.textContent=state.lang==='en'?'हिंदी':'English';lb.lang=state.lang==='en'?'hi':'en';
+  const lk=linking&&find(linking)[1],nk=lk&&L[L.indexOf(lk)+1];
+  board.innerHTML=`<svg id="wires" aria-hidden="true"><defs>
+<marker id="h0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--nv);fill-opacity:.6"/></marker>
+<marker id="h1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--org)"/></marker>
+</defs><g></g></svg>`+L.map(k=>`<section class="lane" data-k="${k}" aria-label="${esc(x.lane[k])}"><header><h2>${esc(x.lane[k])}</h2><p>${esc(x.q[k])}</p></header>${state.lanes[k].map(c=>card(c,k,nk)).join('')}<button class="add" data-add="${k}">+ ${esc(x.add)}</button></section>`).join('');
+  sizeAll();draw();renderAs();renderChecks();msg();undoState();
+}
+
+function draw(){
+  const svg=$('wires');if(!svg)return;
+  const b=board.getBoundingClientRect(),ox=board.scrollLeft-b.left,oy=board.scrollTop-b.top;
+  svg.setAttribute('width',board.scrollWidth);svg.setAttribute('height',board.scrollHeight);
+  let d='';
+  for(const [f,t] of state.links){
+    const A=board.querySelector(`[data-id="${f}"]`),B=board.querySelector(`[data-id="${t}"]`);
+    if(!A||!B)continue;
+    const ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect();
+    if(rb.left<ra.right)continue;
+    const x1=ra.right+ox,y1=ra.top+ra.height/2+oy,x2=rb.left+ox-2,y2=rb.top+rb.height/2+oy,h=(x2-x1)/2;
+    const on=(linking&&f===linking)||(focusId&&(f===focusId||t===focusId));
+    d+=`<path class="${on?'on':''}" marker-end="url(#${on?'h1':'h0'})" d="M${x1} ${y1}C${x1+h} ${y1} ${x2-h} ${y2} ${x2} ${y2}"/>`;
+  }
+  svg.querySelector('g').innerHTML=d;
+}
+
+function checks(){
+  const x=tr(),r=[],ln=state.lanes;
+  L.forEach((k,i)=>{
+    if(!ln[k].length){r.push([0,x.cEmpty(x.lane[k])]);return}
+    const nk=L[i+1],pk=L[i-1];
+    for(const c of ln[k]){
+      if(nk&&ln[nk].length)r.push([state.links.some(l=>l[0]===c.id&&find(l[1])[1]===nk),x.cNext(snip(c.t),x.lane[nk])]);
+      if(i>1&&ln[pk].length)r.push([state.links.some(l=>l[1]===c.id),x.cPrev(snip(c.t))]);
+      if(hasM(k))r.push([!!(c.m||'').trim(),x.cMeasure(snip(c.t))]);
+    }
+  });
+  r.push([state.as.some(a=>a.t.trim()),x.cAs]);
+  return r;
+}
+function renderChecks(){
+  const x=tr(),r=checks(),ok=r.filter(c=>c[0]).length,bad=r.filter(c=>!c[0]);
+  $('fill').style.width=(r.length?ok/r.length*100:0)+'%';
+  $('sum').textContent=x.cSum(ok,r.length);
+  $('checks').innerHTML=bad.length?bad.map(c=>`<li>${esc(c[1])}</li>`).join(''):`<li class="good">${esc(x.cGood)}</li>`;
+}
+function renderAs(){
+  const x=tr();
+  $('as').innerHTML=state.as.map(a=>`<li data-id="${a.id}"><input id="a-${a.id}" value="${esc(a.t)}" placeholder="${esc(x.asPh)}" aria-label="${esc(x.asHead)}"><button data-del aria-label="${esc(x.del)}" title="${esc(x.del)}">×</button></li>`).join('');
+}
+function msg(){
+  const x=tr(),m=$('msg');
+  if(linking){const[c,k]=find(linking);m.innerHTML=`<span>${esc(x.linking(snip(c?.t),x.lane[L[L.indexOf(k)+1]]))}</span><button data-done>${esc(x.done)}</button>`;m.hidden=false}
+  else if(state.s){m.innerHTML=`<span>${esc(x.sampleNote)}</span>`;m.hidden=false}
+  else{m.hidden=true;m.innerHTML=''}
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}
+
+function asText(){
+  const x=tr(),o=[`# ${state.t.trim()||x.untitled}`];
+  if(state.org.trim())o.push(state.org.trim());
+  L.forEach(k=>{
+    o.push('',`## ${x.lane[k]}`);
+    for(const c of state.lanes[k]){
+      const nx=state.links.filter(l=>l[0]===c.id).map(l=>find(l[1])[0]).filter(Boolean).map(d=>snip(d.t));
+      o.push(`- ${c.t.trim()||x.empty}`+((c.m||'').trim()?` (${x.measure}: ${c.m.trim()})`:'')+(nx.length?` → ${nx.join('; ')}`:''));
+    }
+  });
+  const as=state.as.filter(a=>a.t.trim());
+  if(as.length)o.push('',`## ${x.asHead}`,...as.map(a=>'- '+a.t.trim()));
+  return o.join('\n');
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast(tr().copied);return true}catch(e){toast(tr().copyFail);return false}}
+
+/* events */
+board.addEventListener('input',e=>{
+  const el=e.target,cd=el.closest('.card');if(!cd)return;
+  const[c]=find(cd.dataset.id);if(!c)return;
+  c[el.dataset.f]=el.value;
+  size(el);
+  draw();changed(true);renderChecks();
+});
+board.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.add){const k=t.dataset.add,c={id:uid(),t:''};if(hasM(k))c.m='';state.lanes[k].push(c);changed();render();$('t-'+c.id)?.focus();return}
+  const id=t.closest('.card')?.dataset.id;if(!id)return;
+  if(t.hasAttribute('data-del')){const k=find(id)[1];state.lanes[k]=state.lanes[k].filter(c=>c.id!==id);state.links=state.links.filter(l=>l[0]!==id&&l[1]!==id);if(linking===id)linking=null;changed();render();return}
+  if(t.hasAttribute('data-link')){linking=linking===id?null:id;render();board.querySelector(`[data-id="${id}"] [data-link]`)?.focus();return}
+  if(t.hasAttribute('data-tgl')){const i=state.links.findIndex(l=>l[0]===linking&&l[1]===id);if(i<0)state.links.push([linking,id]);else state.links.splice(i,1);changed();render();board.querySelector(`[data-id="${id}"] .tgl`)?.focus()}
+});
+board.addEventListener('focusin',e=>{focusId=e.target.closest('.card')?.dataset.id||null;draw()});
+board.addEventListener('focusout',()=>{focusId=null;requestAnimationFrame(draw)});
+$('msg').addEventListener('click',e=>{if(e.target.closest('[data-done]')){linking=null;render()}});
+$('title').addEventListener('input',e=>{state.t=e.target.value;changed(true)});
+$('org').addEventListener('input',e=>{state.org=e.target.value;changed(true)});
+$('as').addEventListener('input',e=>{const li=e.target.closest('li'),a=li&&state.as.find(a=>a.id===li.dataset.id);if(a){a.t=e.target.value;changed(true);renderChecks()}});
+$('as').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.closest('li').dataset.id;state.as=state.as.filter(a=>a.id!==id);changed();renderAs();renderChecks()});
+$('addA').addEventListener('click',()=>{const a={id:uid(),t:''};state.as.push(a);changed();renderAs();renderChecks();$('a-'+a.id)?.focus()});
+$('undo').addEventListener('click',undo);
+$('redo').addEventListener('click',redo);
+$('lang').addEventListener('click',()=>{state.lang=state.lang==='en'?'hi':'en';changed();render()});
+$('newb').addEventListener('click',()=>{state=blank();linking=null;changed();render();toast(tr().newMsg);$('title').focus()});
+$('sample').addEventListener('click',()=>{const l=state.lang;state=norm({...SAMPLE,lang:l});linking=null;changed();render()});
+$('copy').addEventListener('click',()=>copyText(asText()));
+
+function closeSh(){$('sh').hidden=true;$('shErr').textContent='';$('share').focus()}
+$('share').addEventListener('click',async()=>{const code=await pack(state);$('shLink').value=BASE?BASE+'#'+code:code;$('shIn').value='';$('shErr').textContent='';$('sh').hidden=false;$('shCopy').focus()});
+$('shCopy').addEventListener('click',async()=>{if(!await copyText($('shLink').value))$('shLink').select()});
+$('shOpen').addEventListener('click',async()=>{const v=$('shIn').value.trim(),h=v.includes('#')?v.split('#').pop():v,s=await unpack(h);if(!s){$('shErr').textContent=tr().shBad;return}load(s);closeSh();toast(tr().opened)});
+$('shIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('shOpen').click()});
+$('shClose').addEventListener('click',closeSh);
+$('sh').addEventListener('click',e=>{if(e.target.id==='sh')closeSh()});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('sh').hidden)closeSh();else if(linking){linking=null;render()}return}
+  const inField=/INPUT|TEXTAREA/.test(e.target.tagName),mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(mod&&!inField&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}
+  else if(mod&&!inField&&k==='y'){e.preventDefault();redo()}
+});
+addEventListener('hashchange',async()=>{const h=location.hash.slice(1);if(!h||h===lastHash)return;const s=await unpack(h);if(s){lastHash=h;load(s)}});
+const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{sizeAll();draw()}));
+ro.observe(board);
+document.fonts?.ready.then(()=>{sizeAll();draw()});
+
+async function boot(d){
+  let s=d&&d.state;
+  if(!s){const h=location.hash.slice(1);if(h)s=await unpack(h)}
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  state=norm(s||SAMPLE);cur=JSON.stringify(state);lastHash=location.hash.slice(1);
+  render();save();
+}
+window.claude?.hot?.snapshot?.(()=>({state}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
