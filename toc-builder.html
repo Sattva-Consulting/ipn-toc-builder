@@ -304,14 +304,15 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 .brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .logo{display:block;background:#fff;border-radius:8px;padding:4px 8px;line-height:0}
 .logo img{display:block;width:110px;height:auto}
-.kick{font-size:18px;color:#cfe0f2;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.kick .what{color:#fccd38;font-size:16px;border:1px solid #3f6f9d;border-radius:999px;padding:3px 12px;text-decoration:none}
+.kick{font-size:22px;color:#cfe0f2;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.kick .what{color:#fccd38;font-size:19px;border:1px solid #3f6f9d;border-radius:999px;padding:4px 14px;text-decoration:none}
 .kick .what:hover{background:#1a5b96;text-decoration:underline}
-#title{display:block;width:100%;background:none;border:0;border-bottom:1px dashed transparent;color:#fff;font:700 clamp(18px,1.8vw,21px)/1.25 Merriweather,Georgia,serif;padding:2px 0}
-#title:hover,#title:focus{border-bottom-color:#9cc3ea;outline:none}
-#title::placeholder,#org::placeholder{color:#9cc3ea}
-#org{display:block;background:none;border:0;color:#dbe8f5;font-size:16px;padding:4px 0;width:min(100%,460px)}
-#org:focus{outline:none;border-bottom:1px dashed #9cc3ea}
+#title,#org{display:block;background:rgb(255 255 255/.12);border:1px solid #5f8fbf;border-radius:8px;transition:background .15s,border-color .15s}
+#title{width:min(100%,760px);color:#fff;font:700 clamp(18px,1.8vw,21px)/1.25 Merriweather,Georgia,serif;padding:6px 10px;margin-bottom:6px}
+#title:hover,#org:hover{background:rgb(255 255 255/.18)}
+#title:focus,#org:focus{outline:none;background:rgb(255 255 255/.22);border-color:#fccd38}
+#title::placeholder,#org::placeholder{color:#b9d4ee}
+#org{color:#fff;font-size:16px;padding:5px 10px;width:min(100%,460px)}
 .bar{display:flex;flex-wrap:wrap;gap:6px}
 .bar button{color:#fff;border-color:#3f6f9d}
 .bar button:hover{background:#1a5b96}
@@ -341,6 +342,7 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 <style>
 .msg{background:var(--sun);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:6px;padding-bottom:6px;font-size:15px}
 .msg[hidden]{display:none}
+.msg.lnk{justify-content:center;text-align:center;color:#b3001b;font-weight:500}
 .msg button{border-color:var(--org);font-weight:500;min-height:38px}
 main{padding-top:20px;padding-bottom:8px}
 #board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:26px;overflow-x:auto;padding-bottom:14px;max-width:1400px;margin:auto}
@@ -568,7 +570,7 @@ const L=['p','a','o','c','i'];
 const T={
 en:{kick:'Theory of Change (ToC) Builder',whatToc:'What is ToC?',howVid:'▶ How to use',titlePh:'Name your programme',orgPh:'Organisation name',undo:'Undo',redo:'Redo',newb:'New',sample:'Sample',copyLink:'Copy link to ToC',dl:'Download',
 lane:{p:'Problem',a:'Activities',o:'Outputs',c:'Outcomes',i:'Impact'},
-q:{p:'What problem do you see, and for whom?',a:'What will your team do?',o:'What will those activities directly produce?',c:'What will change for people as a result?',i:'What lasting change are you working toward?'},
+q:{p:'What problem do you see, and for whom?',a:'What will your team do to solve the identified problems?',o:'What will those activities directly produce?',c:'What will change for people as a result?',i:'What lasting change are you working toward?'},
 hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, services, campaigns, visits…',o:'Countable things: sessions held, people trained, kits given',c:'A change in knowledge, behaviour or condition',i:'The big change for the community, years from now'},
 add:'Add card',measure:'How you’ll measure it',mPh:'Indicator or source of evidence',link:'Leads to…',done:'Done',linkHere:'Link here',linked:'Linked',del:'Delete',empty:'(empty card)',
 linking:(t,l)=>`Choose what “${t}” leads to in ${l}.`,
@@ -583,7 +585,7 @@ wordCap:'Keep each card short: up to {n} words.',linkCopied:'Link copied. Anyone
 copyFail:'Couldn’t copy. Select the text and copy it yourself.',newMsg:'Started a new Theory of Change. Undo brings the old one back.',opened:'Opened the Theory of Change from the link.',untitled:'Untitled programme'},
 hi:{kick:'थ्योरी ऑफ़ चेंज (ToC) बिल्डर',whatToc:'ToC क्या है?',howVid:'▶ कैसे इस्तेमाल करें',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copyLink:'ToC का लिंक कॉपी करें',dl:'डाउनलोड',
 lane:{p:'समस्या',a:'गतिविधियाँ',o:'आउटपुट',c:'परिणाम',i:'दीर्घकालिक प्रभाव'},
-q:{p:'आप कौन-सी समस्या देखते हैं, और किसके लिए?',a:'आपकी टीम क्या करेगी?',o:'इन गतिविधियों से सीधे क्या निकलेगा?',c:'इसके फलस्वरूप लोगों के जीवन में क्या बदलेगा?',i:'आप किस स्थायी बदलाव की ओर काम कर रहे हैं?'},
+q:{p:'आप कौन-सी समस्या देखते हैं, और किसके लिए?',a:'पहचानी गई समस्याओं को हल करने के लिए आपकी टीम क्या करेगी?',o:'इन गतिविधियों से सीधे क्या निकलेगा?',c:'इसके फलस्वरूप लोगों के जीवन में क्या बदलेगा?',i:'आप किस स्थायी बदलाव की ओर काम कर रहे हैं?'},
 hint:{p:'कौन प्रभावित है, और उनके साथ क्या ठीक नहीं है',a:'प्रशिक्षण, सेवाएँ, अभियान, दौरे…',o:'गिनी जा सकने वाली चीज़ें: सत्र, प्रशिक्षित लोग, बाँटी गई किट',c:'ज्ञान, व्यवहार या स्थिति में बदलाव',i:'कुछ वर्षों में समुदाय के लिए बड़ा बदलाव'},
 add:'कार्ड जोड़ें',measure:'इसे कैसे मापेंगे',mPh:'संकेतक या प्रमाण का स्रोत',link:'आगे जोड़ें…',done:'हो गया',linkHere:'यहाँ जोड़ें',linked:'जुड़ा है',del:'हटाएँ',empty:'(खाली कार्ड)',
 linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्या निकलता है।`,
@@ -735,7 +737,8 @@ function renderAs(){
 }
 function msg(){
   const x=tr(),m=$('msg');
-  if(linking){const[c,k]=find(linking);m.innerHTML=`<span>${esc(x.linking(snip(c?.t),x.lane[L[L.indexOf(k)+1]]))}</span><button data-done>${esc(x.done)}</button>`;m.hidden=false}
+  m.classList.remove('lnk');
+  if(linking){const[c,k]=find(linking);m.innerHTML=`<span>${esc(x.linking(snip(c?.t),x.lane[L[L.indexOf(k)+1]]))}</span><button data-done>${esc(x.done)}</button>`;m.classList.add('lnk');m.hidden=false}
   else if(state.s){m.innerHTML=`<span>${x.sampleNote}</span>`;m.hidden=false}
   else{m.hidden=true;m.innerHTML=''}
 }
