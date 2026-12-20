@@ -18,9 +18,9 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 **Limits of the approach**: anyone with the link has the document, so beneficiary data needs care; links grow with content, so these suit small, focused documents rather than large datasets.
 
 
-## Status: Theory of Change builder (prototype v1, 20 Dec 2026)
+## Status: Theory of Change builder (prototype v1.1, 20 Dec 2026)
 
-**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
+**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Public hosting is on hold: GitHub Pages needs a paid plan for a private repo, so the app will be hosted elsewhere or the repo made public later. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
 **What it does**
 - Five lanes: Problem, Activities, Outputs, Outcomes, Impact. Each lane has a guiding question and a placeholder hint.
@@ -29,19 +29,28 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 - Assumptions list.
 - Live checks with a progress bar: empty lanes; cards that lead nowhere in the next lane; outputs, outcomes and impact that nothing leads to; missing measures; no assumptions.
 - English and Hindi interface (sample content stays in English).
-- Undo/redo (buttons and Ctrl/Cmd+Z, Ctrl+Y outside text fields), New, Sample, "Copy as text" (Markdown outline for proposals), Share link dialog with "Open a link someone sent you".
+- Undo/redo (buttons and Ctrl/Cmd+Z, Ctrl+Y outside text fields), New, Sample, "Copy as text" (Markdown outline for proposals), and "Copy link to ToC", which copies the shareable link straight to the clipboard. (The v1 Share link dialog and its "Open a link someone sent you" box were removed in v1.1.)
+- **Download** (v1.1) opens a menu of four formats, all generated in the browser with no library or server:
+  - **PDF**: one page holding the drawn map (title, five lanes, cards with measures, arrows, assumptions, footer).
+  - **PowerPoint (.pptx)**: one editable 16:9 slide with real shapes and curved connectors bound to the cards, so arrows follow when cards are moved; type shrinks to fit (9–16 pt) and the slide grows taller only if it must.
+  - **Word (.docx)**: title, the map as a picture, then each lane as a heading with bulleted cards, their measures and "Leads to" lines, then assumptions; uses real Title/Heading 1/List Bullet styles.
+  - **Image (PNG)**: the same drawing at 2× (3200 px wide), for WhatsApp.
+  - Exports always use the light IPN palette, follow the interface language for labels, carry a "Made with the IPN Theory of Change builder" footer with the date, and mark the sample as "Sample for illustration". The dialog reminds users to keep beneficiaries' names and personal details out.
+  - Saving: inside Claude the page uses the artifact `downloads` capability (declared on the artifact). Claude gives that capability only to people in Sattva's organisation, so outsiders opening the artifact see a picture to press-and-hold instead. Anywhere else (a static host or a local file) it is a normal browser download.
 - Opens with a marked sample: a girls' learning and transition programme with two deliberate gaps (an output with no measure, an outcome nothing leads to) so the checks have something to show.
 
 **How the link works**
 - State (title, organisation, language, lanes, links, assumptions) → JSON → deflate-raw (CompressionStream) → base32 using `a–z2–7`, prefixed `tocz` (or `tocu` uncompressed). The result is letters and digits only, because the artifact host passes only a plain `#name` between its URL and the page.
-- The page writes the code to its own hash with `location.replace`, and the Share button builds `BASE + '#' + code`, where `BASE` is the artifact URL above.
+- The page writes the code to its own hash with `location.replace`. "Copy link to ToC" builds the link from the page's own address plus `#code` when it runs standalone (a static host such as IPN's own site, or a local file), so it always points back to wherever the page is served. Inside Claude the frame's own address is not shareable, so it falls back to `HOME`, currently the Claude artifact URL above. GitHub Pages is on hold (it needs a paid GitHub plan for a private repo), so when the tool gets a permanent home, change `HOME` to that address.
 - Incoming links are sanitised (ids, lengths, valid links only) and everything is escaped on render.
 - The latest draft is also kept in the browser's localStorage; load order is hash, then local draft, then sample.
 
-**Design**: IPN navy header with editable title (Merriweather) and organisation; Problem lane in warm yellow, middle lanes light blue, Impact lane in navy; orange for focus, linking and the Share button.
+**Design**: IPN navy header with editable title (Merriweather) and organisation; Problem lane in warm yellow, middle lanes light blue, Impact lane in navy; orange for focus, linking and the Download button.
 
 **Open questions and next steps**
 - Test a shared link on another person's device once the artifact is shared publicly.
+- Open the PowerPoint and Word exports in real Microsoft Office and Google Slides/Docs (so far checked only with LibreOffice and python-pptx/python-docx). Rubik and Merriweather won't be installed on most NGO machines, so Office will substitute fonts; layout allows about 12% slack for this.
+- Possible further export: an Excel logframe (indicator, baseline, target, source per output and outcome) for M&E teams.
 - Try with two or three NGOs: do the checks help or nag? Is the language clear in Hindi?
 - Possible additions: more languages (Kannada, Tamil, Marathi); IPN-curated starter templates by sector; a printable one-page view; outcome-to-outcome links for longer causal chains; a link to IPN's M&E assessment and resources.
 - Decide where the tools are hosted for real users (for example, a Tiny-Little-Office-style static site on IPN's domain).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theory of Change builder</title>
-<meta name="claude:search" content="A Theory of Change builder for nonprofits. You fill five lanes, from the problem through activities, outputs and outcomes to long-term impact, link cards with arrows, add measures and assumptions, and get live checks for gaps. The whole map is stored in the page link, so it can be shared without an account. Works in English and Hindi; similar to a logic model or results chain canvas.">
+<meta name="claude:search" content="A Theory of Change builder for nonprofits. You fill five lanes, from the problem through activities, outputs and outcomes to long-term impact, link cards with arrows, add measures and assumptions, and get live checks for gaps. The whole map is stored in the page link, so it can be shared without an account, and it downloads as a PDF, PowerPoint slide, Word document or picture. Works in English and Hindi; similar to a logic model or results chain canvas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 .bar button{color:#fff;border-color:#3f6f9d}
 .bar button:hover{background:#1a5b96}
 .bar button:disabled{opacity:.45;cursor:default;background:none}
-#share{background:var(--org);border-color:var(--org);color:#1d1200;font-weight:600}
-#share:hover{background:#ffa22e}
+#dl{background:var(--org);border-color:var(--org);color:#1d1200;font-weight:600}
+#dl:hover{background:#ffa22e}
 </style>
 <header class="top band">
   <div class="row">
@@ -50,7 +50,8 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
       <button id="newb" data-i="newb">New</button>
       <button id="sample" data-i="sample">Sample</button>
       <button id="copy" data-i="copy">Copy as text</button>
-      <button id="share" data-i="share">Share link</button>
+      <button id="link" data-i="copyLink">Copy link to ToC</button>
+      <button id="dl" data-i="dl">Download</button>
     </div>
   </div>
   <div class="id">
@@ -147,19 +148,34 @@ main{padding-top:20px;padding-bottom:8px}
 .dlg input{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);font-size:16px}
 .pri{background:var(--org);color:#1d1200;font-weight:600}
 .sec{border-color:var(--line)!important;color:var(--nv)}
-#shErr{color:#d0452f;font-size:14px;margin:6px 0 0;min-height:1.2em}
+#shErr{color:var(--nv);font-size:14px;margin:10px 0 0;min-height:1.2em;font-weight:500}
+#shErr.bad{color:#d0452f}
+.dlg{max-height:calc(100vh - 32px);overflow:auto}
+.fmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.fmts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 14px;border-color:var(--line);background:var(--card)}
+.fmts button:hover{border-color:var(--org)}
+.fmts button:disabled{opacity:.5;cursor:wait}
+.fmts b{font-weight:600;color:var(--nv)}
+.fmts span{font-size:14px;color:var(--mute)}
+#prev img{display:block;width:100%;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.priv{font-size:14px!important;margin:12px 0 0!important}
 .dlg .end{display:flex;justify-content:flex-end;margin-top:8px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#13233a;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100% - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="sh" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shHead">
-    <h2 id="shHead" data-i="shHead">Share this Theory of Change</h2>
-    <p data-i="shBody">The whole Theory of Change is stored inside this link, not in any account or database. Anyone you send it to gets their own copy to edit.</p>
-    <div class="r"><input id="shLink" readonly aria-label="Share link"><button id="shCopy" class="pri" data-i="shCopy">Copy link</button></div>
-    <h3 data-i="shOpenHead">Open a link someone sent you</h3>
-    <div class="r"><input id="shIn" placeholder="Paste a link here" aria-label="Link to open"><button id="shOpen" class="sec" data-i="shOpen">Open</button></div>
-    <p id="shErr"></p>
+    <h2 id="shHead" data-i="dlHead">Download this Theory of Change</h2>
+    <p data-i="dlBody">Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.</p>
+    <div class="fmts">
+      <button data-fmt="pdf"><b data-i="fPdf">PDF</b><span data-i="fPdfD">For printing and email</span></button>
+      <button data-fmt="pptx"><b data-i="fPptx">PowerPoint</b><span data-i="fPptxD">One editable slide with linked arrows</span></button>
+      <button data-fmt="docx"><b data-i="fDocx">Word</b><span data-i="fDocxD">Editable text for proposals and reports</span></button>
+      <button data-fmt="png"><b data-i="fPng">Image (PNG)</b><span data-i="fPngD">For WhatsApp and presentations</span></button>
+    </div>
+    <p id="shErr" role="status"></p>
+    <div id="prev" hidden></div>
+    <p class="priv" data-i="dlPriv">Files travel further than you expect. Keep beneficiaries’ names and personal details out of your Theory of Change.</p>
     <div class="end"><button id="shClose" class="sec" data-i="close">Close</button></div>
   </div>
 </div>
@@ -167,11 +183,14 @@ main{padding-top:20px;padding-bottom:8px}
 
 <script>
 {
-const BASE='https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo';
+/* where "Copy link to ToC" points when the page runs inside Claude (the frame's own address isn't shareable).
+   Anywhere else the link is built from the page's own address. Change HOME when the tool gets a permanent home. */
+const HOME='https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo';
+const IN_CLAUDE=!!self.claude||/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
 const KEY='ipn-toc-draft';
 const L=['p','a','o','c','i'];
 const T={
-en:{kick:'IPN tools · prototype',titlePh:'Name your programme',orgPh:'Organisation name',undo:'Undo',redo:'Redo',newb:'New',sample:'Sample',copy:'Copy as text',share:'Share link',
+en:{kick:'IPN tools · prototype',titlePh:'Name your programme',orgPh:'Organisation name',undo:'Undo',redo:'Redo',newb:'New',sample:'Sample',copy:'Copy as text',copyLink:'Copy link to ToC',dl:'Download',
 lane:{p:'Problem',a:'Activities',o:'Outputs',c:'Outcomes',i:'Impact'},
 q:{p:'What problem do you see, and for whom?',a:'What will your team do?',o:'What will those activities directly produce?',c:'What will change for people as a result?',i:'What lasting change are you working toward?'},
 hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, services, campaigns, visits…',o:'Countable things: sessions held, people trained, kits given',c:'A change in knowledge, behaviour or condition',i:'The big change for the community, years from now'},
@@ -181,9 +200,11 @@ sampleNote:'This is a sample programme for illustration. Press New to start your
 asHead:'Assumptions',asQ:'What must hold true for this to work?',asPh:'e.g. Families can spare girls’ time after school',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption.',cGood:'Every step connects, and every change has a measure.',
 note:'Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.',
-shHead:'Share this Theory of Change',shBody:'The whole Theory of Change is stored inside this link, not in any account or database. Anyone you send it to gets their own copy to edit.',shCopy:'Copy link',shOpenHead:'Open a link someone sent you',shOpen:'Open',shInPh:'Paste a link here',shBad:'That link doesn’t contain a Theory of Change.',close:'Close',
+dlHead:'Download this Theory of Change',dlBody:'Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.',fPdf:'PDF',fPdfD:'For printing and email',fPptx:'PowerPoint',fPptxD:'One editable slide with linked arrows',fDocx:'Word',fDocxD:'Editable text for proposals and reports',fPng:'Image (PNG)',fPngD:'For WhatsApp and presentations',
+dlPriv:'Files travel further than you expect. Keep beneficiaries’ names and personal details out of your Theory of Change.',making:'Preparing your file…',saved:'Your file is downloading.',declined:'Download cancelled.',busy:'Another download is waiting. Try again in a moment.',dlNa:'This view can’t save files. Press and hold the picture below (or right-click it) to save it.',dlFail:'Couldn’t make the file. Please try again.',
+linkCopied:'Link copied. Anyone who opens it gets their own copy to edit.',foot:'Made with the IPN Theory of Change builder',sampleTag:'Sample for illustration',leadsTo:'Leads to',mapHead:'The map',close:'Close',
 copied:'Copied',copyFail:'Couldn’t copy. Select the text and copy it yourself.',newMsg:'Started a new Theory of Change. Undo brings the old one back.',opened:'Opened the Theory of Change from the link.',untitled:'Untitled programme'},
-hi:{kick:'IPN टूल्स · प्रोटोटाइप',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copy:'टेक्स्ट कॉपी करें',share:'लिंक साझा करें',
+hi:{kick:'IPN टूल्स · प्रोटोटाइप',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copy:'टेक्स्ट कॉपी करें',copyLink:'ToC का लिंक कॉपी करें',dl:'डाउनलोड',
 lane:{p:'समस्या',a:'गतिविधियाँ',o:'आउटपुट',c:'परिणाम',i:'दीर्घकालिक प्रभाव'},
 q:{p:'आप कौन-सी समस्या देखते हैं, और किसके लिए?',a:'आपकी टीम क्या करेगी?',o:'इन गतिविधियों से सीधे क्या निकलेगा?',c:'इसके फलस्वरूप लोगों के जीवन में क्या बदलेगा?',i:'आप किस स्थायी बदलाव की ओर काम कर रहे हैं?'},
 hint:{p:'कौन प्रभावित है, और उनके साथ क्या ठीक नहीं है',a:'प्रशिक्षण, सेवाएँ, अभियान, दौरे…',o:'गिनी जा सकने वाली चीज़ें: सत्र, प्रशिक्षित लोग, बाँटी गई किट',c:'ज्ञान, व्यवहार या स्थिति में बदलाव',i:'कुछ वर्षों में समुदाय के लिए बड़ा बदलाव'},
@@ -193,7 +214,9 @@ sampleNote:'यह उदाहरण के लिए एक नमूना �
 asHead:'मान्यताएँ',asQ:'इसके सफल होने के लिए क्या सच होना ज़रूरी है?',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दे सकते हैं',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें।',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
 note:'आपकी थ्योरी ऑफ़ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।',
-shHead:'यह थ्योरी ऑफ़ चेंज साझा करें',shBody:'पूरी थ्योरी ऑफ़ चेंज इसी लिंक के अंदर है, किसी खाते या डेटाबेस में नहीं। जिसे भी आप यह लिंक भेजेंगे, उसे संपादन के लिए अपनी एक प्रति मिलेगी।',shCopy:'लिंक कॉपी करें',shOpenHead:'किसी का भेजा लिंक खोलें',shOpen:'खोलें',shInPh:'लिंक यहाँ चिपकाएँ',shBad:'इस लिंक में थ्योरी ऑफ़ चेंज नहीं मिली।',close:'बंद करें',
+dlHead:'यह थ्योरी ऑफ़ चेंज डाउनलोड करें',dlBody:'छापने, प्रस्तुत करने या भेजने के लिए एक प्रति सहेजें। फ़ाइल इस समय की तस्वीर है: आगे बदलाव के लिए इस पेज का लिंक रखें।',fPdf:'PDF',fPdfD:'छापने और ईमेल के लिए',fPptx:'पावरपॉइंट',fPptxD:'जुड़े तीरों वाली एक संपादन योग्य स्लाइड',fDocx:'वर्ड',fDocxD:'प्रस्ताव और रिपोर्ट के लिए संपादन योग्य टेक्स्ट',fPng:'तस्वीर (PNG)',fPngD:'व्हाट्सऐप और प्रस्तुति के लिए',
+dlPriv:'फ़ाइलें सोच से ज़्यादा दूर तक जाती हैं। लाभार्थियों के नाम और निजी जानकारी अपनी थ्योरी ऑफ़ चेंज में न लिखें।',making:'आपकी फ़ाइल तैयार हो रही है…',saved:'आपकी फ़ाइल डाउनलोड हो रही है।',declined:'डाउनलोड रद्द हुआ।',busy:'एक डाउनलोड पहले से रुका है। थोड़ी देर में फिर कोशिश करें।',dlNa:'यहाँ से फ़ाइल सहेजी नहीं जा सकती। नीचे की तस्वीर को दबाकर रखें (या राइट-क्लिक करें) और सहेजें।',dlFail:'फ़ाइल नहीं बन सकी। फिर से कोशिश करें।',
+linkCopied:'लिंक कॉपी हो गया। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी।',foot:'IPN थ्योरी ऑफ़ चेंज बिल्डर से बनाया गया',sampleTag:'उदाहरण के लिए नमूना',leadsTo:'आगे',mapHead:'नक्शा',close:'बंद करें',
 copied:'कॉपी हो गया',copyFail:'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।',newMsg:'नई थ्योरी ऑफ़ चेंज शुरू हुई। पुरानी वापस चाहिए तो “पूर्ववत” दबाएँ।',opened:'लिंक से थ्योरी ऑफ़ चेंज खुल गई।',untitled:'बिना शीर्षक का कार्यक्रम'}
 };
 const SAMPLE={t:'Girls’ learning and transition programme',org:'Sample organisation',lang:'en',s:1,
@@ -276,7 +299,7 @@ function render(){
   const x=tr();
   document.documentElement.lang=state.lang;
   document.querySelectorAll('[data-i]').forEach(e=>{if(typeof x[e.dataset.i]==='string')e.textContent=x[e.dataset.i]});
-  $('title').placeholder=x.titlePh;$('org').placeholder=x.orgPh;$('shIn').placeholder=x.shInPh;
+  $('title').placeholder=x.titlePh;$('org').placeholder=x.orgPh;
   if($('title').value!==state.t)$('title').value=state.t;
   if($('org').value!==state.org)$('org').value=state.org;
   const lb=$('lang');lb.textContent=state.lang==='en'?'हिंदी':'English';lb.lang=state.lang==='en'?'hi':'en';
@@ -384,11 +407,296 @@ $('newb').addEventListener('click',()=>{state=blank();linking=null;changed();ren
 $('sample').addEventListener('click',()=>{const l=state.lang;state=norm({...SAMPLE,lang:l});linking=null;changed();render()});
 $('copy').addEventListener('click',()=>copyText(asText()));
 
-function closeSh(){$('sh').hidden=true;$('shErr').textContent='';$('share').focus()}
-$('share').addEventListener('click',async()=>{const code=await pack(state);$('shLink').value=BASE?BASE+'#'+code:code;$('shIn').value='';$('shErr').textContent='';$('sh').hidden=false;$('shCopy').focus()});
-$('shCopy').addEventListener('click',async()=>{if(!await copyText($('shLink').value))$('shLink').select()});
-$('shOpen').addEventListener('click',async()=>{const v=$('shIn').value.trim(),h=v.includes('#')?v.split('#').pop():v,s=await unpack(h);if(!s){$('shErr').textContent=tr().shBad;return}load(s);closeSh();toast(tr().opened)});
-$('shIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('shOpen').click()});
+/* ---------- Copy link: built from where the page runs ---------- */
+function pageBase(){
+  if(!IN_CLAUDE&&/^(https?|file):$/.test(location.protocol))return location.href.split('#')[0];
+  return HOME;
+}
+$('link').addEventListener('click',async()=>{const code=await pack(state);if(await copyLink(pageBase()+'#'+code))toast(tr().linkCopied)});
+async function copyLink(t){try{await navigator.clipboard.writeText(t);return true}catch(e){toast(tr().copyFail);return false}}
+
+/* ---------- Download: one layout drawn as PNG/PDF, written as PPTX/DOCX ---------- */
+const XC={nv:'#0d487f',org:'#ed8806',sun:'#fff1c7',sky:'#e3eef9',ink:'#13233a',mute:'#4d6077',line:'#c5d5e6',hd:'#cfe0f2'};
+const FT='Rubik,"Nirmala UI","Noto Sans Devanagari",Mangal,system-ui,sans-serif',FH='Merriweather,Georgia,"Nirmala UI","Noto Sans Devanagari",serif';
+let mc;
+const mctx=()=>mc||(mc=document.createElement('canvas').getContext('2d'));
+function wrap(text,font,maxW,k){
+  const c=mctx();c.font=font;const W=t=>c.measureText(t).width*k,out=[];
+  for(const para of String(text).split('\n')){
+    let line='';
+    for(let w of para.split(/\s+/).filter(Boolean)){
+      const t=line?line+' '+w:w;
+      if(W(t)<=maxW){line=t;continue}
+      if(line)out.push(line);
+      while(W(w)>maxW&&w.length>1){let i=w.length;while(i>1&&W(w.slice(0,i))>maxW)i--;out.push(w.slice(0,i));w=w.slice(i)}
+      line=w;
+    }
+    out.push(line);
+  }
+  return out;
+}
+const today=()=>{const d=new Date();return d.toLocaleDateString(state.lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})};
+/* o: W width, f base font px, k width safety factor, lh line-height factor */
+function layout(o){
+  const x=tr(),{W,f,k,lh}=o,M=f*2.2,G=f*2.8,sm=f*.86,P=f*.75,ip=f*.6;
+  const F={title:`700 ${f*2.1}px ${FH}`,org:`400 ${f*1.1}px ${FT}`,lane:`600 ${f*1.2}px ${FT}`,q:`400 ${sm}px ${FT}`,card:`400 ${f}px ${FT}`,m:`400 ${sm}px ${FT}`,h:`600 ${f*1.2}px ${FT}`,foot:`400 ${sm}px ${FT}`};
+  const title=state.t.trim()||x.untitled,org=state.org.trim();
+  const tl=wrap(title,F.title,W-2*M,k);
+  const hdr={y:0,h:M*.75+tl.length*f*2.1*1.25+(org?f*1.1*lh+f*.3:0)+M*.65,title,tl,org};
+  const top=hdr.h+M*.7,lw=(W-2*M-4*G)/5,cw=lw-2*P,tw=cw-2*ip;
+  const lanes=L.map((kk,i)=>{
+    const lx=M+i*(lw+G),nl=wrap(x.lane[kk],F.lane,lw-2*P,k),ql=wrap(x.q[kk],F.q,lw-2*P,k);
+    let cy=top+P+nl.length*f*1.2*lh+ql.length*sm*lh+P*.7;
+    const cards=state.lanes[kk].map(c=>{
+      const t=c.t.trim()||x.empty,m=hasM(kk)?(c.m||'').trim():'';
+      const tL=wrap(t,F.card,tw,k),mL=m?wrap(x.measure+': '+m,F.m,tw,k):[];
+      const h=ip*2+tL.length*f*lh+(mL.length?f*.55+mL.length*sm*lh:0);
+      const r={id:c.id,x:lx+P,y:cy,w:cw,h,t,m,tL,mL};cy+=h+f*.7;return r;
+    });
+    return {k:kk,x:lx,y:top,w:lw,nl,ql,cards,end:cy};
+  });
+  const lh0=Math.max(...lanes.map(l=>l.end))-top+P*.3;
+  lanes.forEach(l=>l.h=lh0);
+  let y=top+lh0+M*.8;
+  const as=state.as.map(a=>a.t.trim()).filter(Boolean),asY=y;
+  const asL=as.map(a=>wrap(a,F.card,W-2*M-f*1.4,k));
+  if(as.length)y+=f*1.2*lh+f*.4+asL.reduce((n,a)=>n+a.length*f*lh+f*.35,0)+M*.5;
+  const footY=y;y+=sm*lh+M*.7;
+  return {W,H:y,f,sm,M,ip,lh,F,hdr,lanes,as,asL,asY,footY};
+}
+const cardMap=Ly=>{const m={};Ly.lanes.forEach(l=>l.cards.forEach(c=>m[c.id]=c));return m};
+
+async function fontsReady(){
+  try{await Promise.all(['700 20px Merriweather','400 20px Rubik','600 20px Rubik'].map(f=>document.fonts.load(f)))}catch(e){}
+}
+async function drawMap(scale){
+  await fontsReady();
+  const Ly=layout({W:1600,f:15,k:1,lh:1.35}),{W,H,f,sm,M,ip,lh,F}=Ly;
+  scale=Math.min(scale,Math.sqrt(16e6/(W*H)));
+  const cv=document.createElement('canvas');cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+  const c=cv.getContext('2d');c.scale(scale,scale);c.textBaseline='top';
+  const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};
+  const lines=(arr,x,y,font,col,step)=>{c.font=font;c.fillStyle=col;arr.forEach((t,i)=>c.fillText(t,x,y+i*step));return y+arr.length*step};
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);
+  c.fillStyle=XC.nv;c.fillRect(0,0,W,Ly.hdr.h);
+  let y=lines(Ly.hdr.tl,M,M*.75,F.title,'#fff',f*2.1*1.25);
+  if(Ly.hdr.org)lines([Ly.hdr.org],M,y+f*.3,F.org,XC.hd,0);
+  for(const l of Ly.lanes){
+    const dark=l.k==='i';
+    rr(l.x,l.y,l.w,l.h,14);c.fillStyle=l.k==='p'?XC.sun:dark?XC.nv:XC.sky;c.fill();
+    let yy=lines(l.nl,l.x+f*.75,l.y+f*.75,F.lane,dark?'#fff':XC.nv,f*1.2*lh);
+    lines(l.ql,l.x+f*.75,yy,F.q,dark?XC.hd:XC.mute,sm*lh);
+    for(const cd of l.cards){
+      rr(cd.x,cd.y,cd.w,cd.h,10);c.fillStyle='#fff';c.fill();c.strokeStyle=XC.line;c.lineWidth=1;c.stroke();
+      let ty=lines(cd.tL,cd.x+ip,cd.y+ip+f*.08,F.card,XC.ink,f*lh);
+      if(cd.mL.length){
+        c.save();c.setLineDash([4,3]);c.strokeStyle=XC.line;c.beginPath();c.moveTo(cd.x+ip,ty+f*.27);c.lineTo(cd.x+cd.w-ip,ty+f*.27);c.stroke();c.restore();
+        lines(cd.mL,cd.x+ip,ty+f*.55,F.m,XC.mute,sm*lh);
+      }
+    }
+  }
+  const cm=cardMap(Ly);
+  c.strokeStyle='rgba(13,72,127,.6)';c.fillStyle='rgba(13,72,127,.75)';c.lineWidth=1.6;
+  for(const [a,b] of state.links){
+    const A=cm[a],B=cm[b];if(!A||!B||B.x<A.x+A.w)continue;
+    const x1=A.x+A.w,y1=A.y+A.h/2,x2=B.x-2,y2=B.y+B.h/2,h=(x2-x1)/2;
+    c.beginPath();c.moveTo(x1,y1);c.bezierCurveTo(x1+h,y1,x2-h,y2,x2-6,y2);c.stroke();
+    c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-8,y2-4.5);c.lineTo(x2-8,y2+4.5);c.closePath();c.fill();
+  }
+  if(Ly.as.length){
+    let ay=lines([tr().asHead],M,Ly.asY,F.h,XC.nv,0)+f*1.2*lh+f*.4;
+    Ly.asL.forEach(a=>{c.fillStyle=XC.org;c.beginPath();c.arc(M+f*.35,ay+f*.68,f*.22,0,7);c.fill();ay=lines(a,M+f*1.4,ay,F.card,XC.ink,f*lh)+f*.35});
+  }
+  c.fillStyle=XC.line;c.fillRect(M,Ly.footY-M*.25,W-2*M,1);
+  lines([tr().foot+' · '+today()],M,Ly.footY,F.foot,XC.mute,0);
+  if(state.s){c.font=`600 ${sm}px ${FT}`;c.fillStyle=XC.org;c.textAlign='right';c.fillText(tr().sampleTag,W-M,Ly.footY);c.textAlign='left'}
+  return cv;
+}
+const toBlob=(cv,type,q)=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),type,q));
+const u8=async b=>new Uint8Array(await b.arrayBuffer());
+const enc=s=>new TextEncoder().encode(s);
+
+/* PDF: one page holding the drawn map as a JPEG */
+async function makePdf(){
+  const cv=await drawMap(2),jpg=await u8(await toBlob(cv,'image/jpeg',.92));
+  const pw=842,ph=Math.round(842*cv.height/cv.width*100)/100;
+  const parts=[],xref=[];let off=0;
+  const add=v=>{const b=typeof v==='string'?enc(v):v;parts.push(b);off+=b.length};
+  const obj=(n,...body)=>{xref[n]=off;add(n+' 0 obj\n');body.forEach(add);add('\nendobj\n')};
+  const hex=s=>'<FEFF'+[...s].map(ch=>{const c=ch.codePointAt(0);const u=c>0xffff?[0xd800+((c-0x10000)>>10),0xdc00+((c-0x10000)&1023)]:[c];return u.map(v=>v.toString(16).padStart(4,'0')).join('')}).join('').toUpperCase()+'>';
+  add('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>`);
+  obj(4,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`,jpg,'\nendstream');
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  obj(5,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+  obj(6,`<</Title ${hex(state.t.trim()||tr().untitled)}/Creator ${hex('IPN Theory of Change builder')}>>`);
+  const xo=off;
+  add('xref\n0 7\n0000000000 65535 f \n'+xref.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));
+  add(`trailer\n<</Size 7/Root 1 0 R/Info 6 0 R>>\nstartxref\n${xo}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+/* ZIP (stored) for PPTX and DOCX */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return ~c>>>0};
+function zip(files,type){
+  const out=[],cd=[];let off=0;
+  for(const [name,v] of files){
+    const n=enc(name),d=typeof v==='string'?enc(v):v,crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));
+    [[0,0x04034b50,4],[4,20,2],[6,0x800,2],[8,0,2],[10,0,2],[12,33,2],[14,crc,4],[18,d.length,4],[22,d.length,4],[26,n.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+    const e=new DataView(new ArrayBuffer(46));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x800,2],[10,0,2],[12,0,2],[14,33,2],[16,crc,4],[20,d.length,4],[24,d.length,4],[28,n.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s])=>s===4?e.setUint32(o,v,true):e.setUint16(o,v,true));
+    out.push(new Uint8Array(h.buffer),n,d);cd.push(new Uint8Array(e.buffer),n);
+    off+=30+n.length+d.length;
+  }
+  const cdSize=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));
+  [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,cdSize,4],[16,off,4],[20,0,2]].forEach(([o,v,s])=>s===4?z.setUint32(o,v,true):z.setUint16(o,v,true));
+  return new Blob([...out,...cd,new Uint8Array(z.buffer)],{type});
+}
+const X=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+const NS='xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+const RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+const rels=list=>XML+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+list.map(([id,t,tg])=>`<Relationship Id="${id}" Type="${RT}${t}" Target="${tg}"/>`).join('')+'</Relationships>';
+const THEME=XML+`<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="IPN"><a:themeElements><a:clrScheme name="IPN"><a:dk1><a:srgbClr val="13233A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="0D487F"/></a:dk2><a:lt2><a:srgbClr val="E3EEF9"/></a:lt2><a:accent1><a:srgbClr val="0D487F"/></a:accent1><a:accent2><a:srgbClr val="ED8806"/></a:accent2><a:accent3><a:srgbClr val="FCCD38"/></a:accent3><a:accent4><a:srgbClr val="8FBFEE"/></a:accent4><a:accent5><a:srgbClr val="4D6077"/></a:accent5><a:accent6><a:srgbClr val="C5D5E6"/></a:accent6><a:hlink><a:srgbClr val="0D487F"/></a:hlink><a:folHlink><a:srgbClr val="4D6077"/></a:folHlink></a:clrScheme><a:fontScheme name="IPN"><a:majorFont><a:latin typeface="Merriweather"/><a:ea typeface=""/><a:cs typeface="Nirmala UI"/></a:majorFont><a:minorFont><a:latin typeface="Rubik"/><a:ea typeface=""/><a:cs typeface="Nirmala UI"/></a:minorFont></a:fontScheme><a:fmtScheme name="IPN"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="28575"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>`;
+
+async function makePptx(){
+  await fontsReady();
+  /* fit on a 16:9 slide (1280×720 px at 96 dpi); shrink the type, then let the slide grow if it must */
+  let Ly;
+  for(let f=16;f>=9;f-=.5){Ly=layout({W:1280,f,k:1.12,lh:1.25});if(Ly.H<=720)break}
+  const E=v=>Math.round(v*9525),SH=Math.max(720,Ly.H),{f,sm,M,ip,lh}=Ly,pt=v=>Math.round(v*75);
+  const lang=state.lang==='hi'?'hi-IN':'en-IN';
+  let id=2,sp='';
+  const run=(t,sz,col,b)=>`<a:r><a:rPr lang="${lang}" sz="${pt(sz)}"${b?' b="1"':''} dirty="0"><a:solidFill><a:srgbClr val="${col}"/></a:solidFill><a:latin typeface="${b==='h'?'Merriweather':'Rubik'}"/><a:cs typeface="Nirmala UI"/></a:rPr><a:t>${X(t)}</a:t></a:r>`;
+  const para=(t,sz,col,b,before=0)=>`<a:p><a:pPr><a:lnSpc><a:spcPct val="100000"/></a:lnSpc>${before?`<a:spcBef><a:spcPts val="${pt(before)}"/></a:spcBef>`:''}</a:pPr>${run(t,sz,col,b)}</a:p>`;
+  const shape=(name,x,y,w,h,{geom='rect',fill,line,body='',pad=0,adj})=>{
+    const i=id++;
+    sp+=`<p:sp><p:nvSpPr><p:cNvPr id="${i}" name="${X(name)} ${i}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${E(x)}" y="${E(y)}"/><a:ext cx="${E(w)}" cy="${E(h)}"/></a:xfrm><a:prstGeom prst="${geom}"><a:avLst>${adj?`<a:gd name="adj" fmla="val ${adj}"/>`:''}</a:avLst></a:prstGeom>${fill?`<a:solidFill><a:srgbClr val="${fill}"/></a:solidFill>`:'<a:noFill/>'}${line?`<a:ln w="9525"><a:solidFill><a:srgbClr val="${line}"/></a:solidFill></a:ln>`:'<a:ln><a:noFill/></a:ln>'}</p:spPr><p:txBody><a:bodyPr wrap="square" lIns="${E(pad)}" tIns="${E(pad)}" rIns="${E(pad)}" bIns="${E(pad)}" anchor="t"><a:noAutofit/></a:bodyPr><a:lstStyle/>${body||'<a:p><a:endParaRPr lang="en-IN"/></a:p>'}</p:txBody></p:sp>`;
+    return i;
+  };
+  shape('Header',0,0,1280,Ly.hdr.h,{fill:'0D487F'});
+  shape('Title',M,M*.6,1280-2*M,Ly.hdr.h-M*.9,{body:para(Ly.hdr.title,f*2.1,'FFFFFF','h')+(Ly.hdr.org?para(Ly.hdr.org,f*1.1,'CFE0F2',0,f*.2):'')});
+  const ids={};
+  for(const l of Ly.lanes){
+    const dark=l.k==='i';
+    shape(tr().lane[l.k],l.x,l.y,l.w,l.h,{geom:'roundRect',adj:3000,fill:l.k==='p'?'FFF1C7':dark?'0D487F':'E3EEF9',pad:f*.75,body:para(tr().lane[l.k],f*1.2,dark?'FFFFFF':'0D487F',1)+para(tr().q[l.k],sm,dark?'CFE0F2':'4D6077')});
+    for(const c of l.cards)ids[c.id]=shape('Card',c.x,c.y,c.w,c.h,{geom:'roundRect',adj:8000,fill:'FFFFFF',line:'C5D5E6',pad:ip,body:para(c.t,f,'13233A')+(c.m?para(tr().measure+': '+c.m,sm,'4D6077',0,f*.45):'')});
+  }
+  const cm=cardMap(Ly);
+  for(const [a,b] of state.links){
+    const A=cm[a],B=cm[b];if(!A||!B||B.x<A.x+A.w)continue;
+    const x1=A.x+A.w,y1=A.y+A.h/2,x2=B.x,y2=B.y+B.h/2,i=id++;
+    sp+=`<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${i}" name="Arrow ${i}"/><p:cNvCxnSpPr><a:stCxn id="${ids[a]}" idx="3"/><a:endCxn id="${ids[b]}" idx="1"/></p:cNvCxnSpPr><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm${y2<y1?' flipV="1"':''}><a:off x="${E(x1)}" y="${E(Math.min(y1,y2))}"/><a:ext cx="${E(x2-x1)}" cy="${E(Math.abs(y2-y1))}"/></a:xfrm><a:prstGeom prst="curvedConnector3"><a:avLst/></a:prstGeom><a:ln w="15875"><a:solidFill><a:srgbClr val="0D487F"><a:alpha val="65000"/></a:srgbClr></a:solidFill><a:tailEnd type="triangle"/></a:ln></p:spPr></p:cxnSp>`;
+  }
+  if(Ly.as.length)shape('Assumptions',M,Ly.asY,1280-2*M,Ly.footY-Ly.asY-M*.3,{body:para(tr().asHead,f*1.2,'0D487F',1)+Ly.as.map((a,i)=>para('• '+a,f,'13233A',0,i?f*.3:f*.4)).join('')});
+  shape('Footer',M,Ly.footY,1280-2*M,sm*2,{body:para(tr().foot+' · '+today()+(state.s?' · '+tr().sampleTag:''),sm,'4D6077')});
+  const slide=XML+`<p:sld ${NS}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${sp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+  const tree='<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree>';
+  const CT='application/vnd.openxmlformats-';
+  return zip([
+    ['[Content_Types].xml',XML+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="${CT}package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="${CT}officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="${CT}officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="${CT}officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/slides/slide1.xml" ContentType="${CT}officedocument.presentationml.slide+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="${CT}officedocument.theme+xml"/><Override PartName="/docProps/core.xml" ContentType="${CT}package.core-properties+xml"/></Types>`],
+    ['_rels/.rels',rels([['rId1','officeDocument','ppt/presentation.xml'],['rId2','../package/2006/relationships/metadata/core-properties','docProps/core.xml']]).replace(RT+'../package/2006/relationships/metadata/core-properties','http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties')],
+    ['docProps/core.xml',XML+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${X(state.t.trim()||tr().untitled)}</dc:title><dc:creator>IPN Theory of Change builder</dc:creator></cp:coreProperties>`],
+    ['ppt/presentation.xml',XML+`<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst><p:sldId id="256" r:id="rId2"/></p:sldIdLst><p:sldSz cx="12192000" cy="${E(SH)}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`],
+    ['ppt/_rels/presentation.xml.rels',rels([['rId1','slideMaster','slideMasters/slideMaster1.xml'],['rId2','slide','slides/slide1.xml'],['rId3','theme','theme/theme1.xml']])],
+    ['ppt/slideMasters/slideMaster1.xml',XML+`<p:sldMaster ${NS}><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>${tree}</p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>`],
+    ['ppt/slideMasters/_rels/slideMaster1.xml.rels',rels([['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],['rId2','theme','../theme/theme1.xml']])],
+    ['ppt/slideLayouts/slideLayout1.xml',XML+`<p:sldLayout ${NS} type="blank" preserve="1"><p:cSld name="Blank">${tree}</p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`],
+    ['ppt/slideLayouts/_rels/slideLayout1.xml.rels',rels([['rId1','slideMaster','../slideMasters/slideMaster1.xml']])],
+    ['ppt/slides/slide1.xml',slide],
+    ['ppt/slides/_rels/slide1.xml.rels',rels([['rId1','slideLayout','../slideLayouts/slideLayout1.xml']])],
+    ['ppt/theme/theme1.xml',THEME]
+  ],CT+'officedocument.presentationml.presentation');
+}
+
+/* Word: title, the map as a picture, then each lane as headed lists, then assumptions */
+async function makeDocx(){
+  const x=tr(),cv=await drawMap(1.5),png=await u8(await toBlob(cv,'image/png'));
+  const lang=state.lang==='hi'?'hi-IN':'en-IN';
+  const r=(t,o='')=>`<w:r><w:rPr>${o}<w:lang w:val="${lang}" w:bidi="${lang}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+  const p=(t,style,o)=>`<w:p>${style?`<w:pPr><w:pStyle w:val="${style}"/></w:pPr>`:''}${r(t,o)}</w:p>`;
+  const cx=5943600,cy=Math.round(cx*cv.height/cv.width);
+  const pic=`<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Theory of Change map"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="map.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+  let b=p(state.t.trim()||x.untitled,'Title');
+  if(state.org.trim())b+=p(state.org.trim(),'Subtitle');
+  if(state.s)b+=p(x.sampleTag,null,'<w:i/><w:color w:val="ED8806"/>');
+  b+=pic;
+  L.forEach(k=>{
+    b+=p(x.lane[k],'Heading1')+p(x.q[k],null,'<w:i/><w:color w:val="4D6077"/>');
+    for(const c of state.lanes[k]){
+      b+=p(c.t.trim()||x.empty,'ListBullet');
+      if(hasM(k)&&(c.m||'').trim())b+=p(x.measure+': '+c.m.trim(),'Detail');
+      const nx=state.links.filter(l=>l[0]===c.id).map(l=>find(l[1])[0]).filter(Boolean).map(d=>d.t.trim()||x.empty);
+      if(nx.length)b+=p(x.leadsTo+': '+nx.join('; '),'Detail');
+    }
+  });
+  const as=state.as.filter(a=>a.t.trim());
+  if(as.length)b+=p(x.asHead,'Heading1')+as.map(a=>p(a.t.trim(),'ListBullet')).join('');
+  b+=p(x.foot+' · '+today(),null,'<w:color w:val="4D6077"/><w:sz w:val="18"/>');
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+  const doc=XML+`<w:document ${W}><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const st=(id,name,ppr,rpr,extra='')=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>${extra}<w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
+  const styles=XML+`<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Rubik" w:hAnsi="Rubik" w:cs="Nirmala UI"/><w:color w:val="13233A"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>`+
+    st('Title','Title','<w:spacing w:after="60"/>','<w:rFonts w:ascii="Merriweather" w:hAnsi="Merriweather" w:cs="Nirmala UI"/><w:b/><w:color w:val="0D487F"/><w:sz w:val="44"/><w:szCs w:val="44"/>')+
+    st('Subtitle','Subtitle','<w:spacing w:after="200"/>','<w:color w:val="4D6077"/><w:sz w:val="24"/>')+
+    st('Heading1','heading 1','<w:keepNext/><w:spacing w:before="320" w:after="40"/><w:outlineLvl w:val="0"/>','<w:b/><w:color w:val="0D487F"/><w:sz w:val="28"/><w:szCs w:val="28"/>')+
+    st('ListBullet','List Bullet','<w:ind w:left="360" w:hanging="360"/><w:spacing w:before="120" w:after="20"/>','','').replace('<w:pPr><w:ind','<w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:ind')+
+    st('Detail','Detail','<w:ind w:left="360"/><w:spacing w:after="20"/>','<w:color w:val="4D6077"/><w:sz w:val="20"/><w:szCs w:val="20"/>')+`</w:styles>`;
+  const numbering=XML+`<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="360"/></w:pPr><w:rPr><w:color w:val="ED8806"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`;
+  const CT='application/vnd.openxmlformats-';
+  return zip([
+    ['[Content_Types].xml',XML+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="${CT}package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="${CT}officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${CT}officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${CT}officedocument.wordprocessingml.numbering+xml"/></Types>`],
+    ['_rels/.rels',rels([['rId1','officeDocument','word/document.xml']])],
+    ['word/document.xml',doc],
+    ['word/styles.xml',styles],
+    ['word/numbering.xml',numbering],
+    ['word/_rels/document.xml.rels',rels([['rId1','styles','styles.xml'],['rId2','numbering','numbering.xml'],['rIdImg','image','media/map.png']])],
+    ['word/media/map.png',png]
+  ],CT+'officedocument.wordprocessingml.document');
+}
+
+/* saving: the artifact host's downloads capability, or a plain download link anywhere else */
+let dlP=null;
+const dlNs=()=>{
+  if(!IN_CLAUDE||!self.claude?.use)return Promise.resolve('a');
+  dlP??=self.claude.use('downloads').catch(()=>null);
+  return Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),5000))]);
+};
+async function deliver(name,blob){
+  const ns=await dlNs();
+  if(ns==='a'){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);return 'saved'}
+  if(ns){try{await ns.save({filename:name,data:blob});return 'saved'}catch(e){if(e?.code==='declined')return 'declined';if(e?.code==='rate_limited')return 'busy'}}
+  return 'na';
+}
+const fileName=ext=>((state.t.trim()||'Theory of Change').replace(/[\\/:*?"<>|#%\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'Theory of Change')+'.'+ext;
+const MAKE={pdf:makePdf,pptx:makePptx,docx:makeDocx,png:async()=>toBlob(await drawMap(2),'image/png')};
+let prevUrl='';
+function setMsg(t,bad){const e=$('shErr');e.textContent=t;e.classList.toggle('bad',!!bad)}
+async function download(fmt){
+  const x=tr(),btns=[...document.querySelectorAll('[data-fmt]')];
+  btns.forEach(b=>b.disabled=true);setMsg(x.making);
+  try{
+    const blob=await MAKE[fmt](),res=await deliver(fileName(fmt),blob);
+    if(res==='saved'){setMsg(x.saved);toast(x.saved)}
+    else if(res==='declined')setMsg(x.declined);
+    else if(res==='busy')setMsg(x.busy,1);
+    else{
+      const png=fmt==='png'?blob:await MAKE.png();
+      if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=URL.createObjectURL(png);
+      $('prev').innerHTML=`<img alt="${esc(state.t||x.untitled)}" src="${prevUrl}">`;$('prev').hidden=false;setMsg(x.dlNa,1);
+    }
+  }catch(e){console.error(e);setMsg(x.dlFail,1)}
+  btns.forEach(b=>b.disabled=false);
+}
+function closeSh(){$('sh').hidden=true;setMsg('');$('prev').hidden=true;$('prev').innerHTML='';$('dl').focus()}
+$('dl').addEventListener('click',()=>{dlNs();setMsg('');$('sh').hidden=false;document.querySelector('[data-fmt]').focus()});
+$('sh').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(b)download(b.dataset.fmt);else if(e.target.id==='sh')closeSh()});
+$('shClose').addEventListener('click',closeSh);
+addEventListener('keydown',e=>{if(e.key==='Enter')$('shOpen').click()});
 $('shClose').addEventListener('click',closeSh);
 $('sh').addEventListener('click',e=>{if(e.target.id==='sh')closeSh()});
 addEventListener('keydown',e=>{
