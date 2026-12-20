@@ -20,7 +20,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 
 ## Status: Theory of Change builder (prototype v1.1, 20 Dec 2026)
 
-**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Public hosting is on hold: GitHub Pages needs a paid plan for a private repo, so the app will be hosted elsewhere or the repo made public later. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
+**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Public test builds: a GitHub Action (`.github/workflows/netlify-preview.yml`) publishes every push to Netlify. `main` goes to the site's main URL and every other branch gets its own preview URL, posted as a comment on the commit. It needs the repository secrets `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`; until they are added, the action fails and nothing is published. GitHub Pages stays off because it needs a paid plan for a private repo. Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
 **What it does**
 - Five lanes: Problem, Activities, Outputs, Outcomes, Impact. Each lane has a guiding question and a placeholder hint.
