@@ -125,7 +125,6 @@ main{padding-top:20px;padding-bottom:8px}
 .stats{max-width:1400px;margin:8px auto 24px;font-size:14px;color:var(--mute)}
 .stats summary{cursor:pointer;color:var(--nv);font-weight:500;min-height:32px;display:inline-flex;align-items:center}
 .stats p{margin:4px 0 8px;max-width:760px}
-.stats button{min-height:38px;border-color:var(--line);color:var(--nv);font-size:14px}
 </style>
 <section class="lower band">
   <div class="grid2">
@@ -146,7 +145,6 @@ main{padding-top:20px;padding-bottom:8px}
   <details class="stats">
     <summary data-i="statsHead">What this page counts</summary>
     <p data-i="stats">To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Nothing you type is sent, and neither is the link to your Theory of Change. No cookies are used and no one is identified. The counts are kept by GoatCounter, an open-source service built for privacy.</p>
-    <button id="noCount"></button>
   </details>
 </section>
 
@@ -213,7 +211,7 @@ sampleNote:'This is a sample programme for illustration. Press New to start your
 asHead:'Assumptions',asQ:'What must hold true for this to work?',asPh:'e.g. Families can spare girls’ time after school',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption.',cGood:'Every step connects, and every change has a measure.',
 note:'Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.',
-statsHead:'What this page counts',stats:'To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Nothing you type is sent, and neither is the link to your Theory of Change. No cookies are used and no one is identified. The counts are kept by GoatCounter, an open-source service built for privacy.',statsOff:'Don’t count my visits in this browser',statsOn:'Count my visits in this browser again',statsOffMsg:'This browser will no longer be counted.',statsOnMsg:'This browser will be counted again.',
+statsHead:'What this page counts',stats:'To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Nothing you type is sent, and neither is the link to your Theory of Change. No cookies are used and no one is identified. The counts are kept by GoatCounter, an open-source service built for privacy.',
 dlHead:'Download this Theory of Change',dlBody:'Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.',fPdf:'PDF',fPdfD:'For printing and email',fPptx:'PowerPoint',fPptxD:'One editable slide with linked arrows',fDocx:'Word',fDocxD:'Editable text for proposals and reports',fPng:'Image (PNG)',fPngD:'For WhatsApp and presentations',
 dlPriv:'Files travel further than you expect. Keep beneficiaries’ names and personal details out of your Theory of Change.',making:'Preparing your file…',saved:'Your file is downloading.',declined:'Download cancelled.',busy:'Another download is waiting. Try again in a moment.',dlNa:'This view can’t save files. Press and hold the picture below (or right-click it) to save it.',dlFail:'Couldn’t make the file. Please try again.',
 linkCopied:'Link copied. Anyone who opens it gets their own copy to edit.',foot:'Made with the IPN Theory of Change builder',sampleTag:'Sample for illustration',leadsTo:'Leads to',mapHead:'The map',close:'Close',
@@ -227,7 +225,7 @@ linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्�
 sampleNote:'यह उदाहरण के लिए एक नमूना कार्यक्रम है। अपना शुरू करने के लिए “नया” दबाएँ।',
 asHead:'मान्यताएँ',asQ:'इसके सफल होने के लिए क्या सच होना ज़रूरी है?',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दे सकते हैं',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें।',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
-statsHead:'यह पेज क्या गिनता है',stats:'यह टूल कितना काम आ रहा है, यह जानने के लिए यह पेज केवल विज़िट और “ToC का लिंक कॉपी करें” व “डाउनलोड” पर क्लिक गिनता है। आप जो लिखते हैं वह नहीं भेजा जाता, और न ही आपकी थ्योरी ऑफ़ चेंज का लिंक। कोई कुकी इस्तेमाल नहीं होती और किसी की पहचान नहीं होती। गिनती GoatCounter रखता है, जो निजता के लिए बनी एक ओपन-सोर्स सेवा है।',statsOff:'इस ब्राउज़र में मेरी विज़िट न गिनें',statsOn:'इस ब्राउज़र में मेरी विज़िट फिर से गिनें',statsOffMsg:'अब यह ब्राउज़र नहीं गिना जाएगा।',statsOnMsg:'यह ब्राउज़र फिर से गिना जाएगा।',
+statsHead:'यह पेज क्या गिनता है',stats:'यह टूल कितना काम आ रहा है, यह जानने के लिए यह पेज केवल विज़िट और “ToC का लिंक कॉपी करें” व “डाउनलोड” पर क्लिक गिनता है। आप जो लिखते हैं वह नहीं भेजा जाता, और न ही आपकी थ्योरी ऑफ़ चेंज का लिंक। कोई कुकी इस्तेमाल नहीं होती और किसी की पहचान नहीं होती। गिनती GoatCounter रखता है, जो निजता के लिए बनी एक ओपन-सोर्स सेवा है।',
 note:'आपकी थ्योरी ऑफ़ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।',
 dlHead:'यह थ्योरी ऑफ़ चेंज डाउनलोड करें',dlBody:'छापने, प्रस्तुत करने या भेजने के लिए एक प्रति सहेजें। फ़ाइल इस समय की तस्वीर है: आगे बदलाव के लिए इस पेज का लिंक रखें।',fPdf:'PDF',fPdfD:'छापने और ईमेल के लिए',fPptx:'पावरपॉइंट',fPptxD:'जुड़े तीरों वाली एक संपादन योग्य स्लाइड',fDocx:'वर्ड',fDocxD:'प्रस्ताव और रिपोर्ट के लिए संपादन योग्य टेक्स्ट',fPng:'तस्वीर (PNG)',fPngD:'व्हाट्सऐप और प्रस्तुति के लिए',
 dlPriv:'फ़ाइलें सोच से ज़्यादा दूर तक जाती हैं। लाभार्थियों के नाम और निजी जानकारी अपनी थ्योरी ऑफ़ चेंज में न लिखें।',making:'आपकी फ़ाइल तैयार हो रही है…',saved:'आपकी फ़ाइल डाउनलोड हो रही है।',declined:'डाउनलोड रद्द हुआ।',busy:'एक डाउनलोड पहले से रुका है। थोड़ी देर में फिर कोशिश करें।',dlNa:'यहाँ से फ़ाइल सहेजी नहीं जा सकती। नीचे की तस्वीर को दबाकर रखें (या राइट-क्लिक करें) और सहेजें।',dlFail:'फ़ाइल नहीं बन सकी। फिर से कोशिश करें।',
@@ -314,7 +312,6 @@ function render(){
   const x=tr();
   document.documentElement.lang=state.lang;
   document.querySelectorAll('[data-i]').forEach(e=>{if(typeof x[e.dataset.i]==='string')e.textContent=x[e.dataset.i]});
-  $('noCount').textContent=noCount()?x.statsOn:x.statsOff;
   $('title').placeholder=x.titlePh;$('org').placeholder=x.orgPh;
   if($('title').value!==state.t)$('title').value=state.t;
   if($('org').value!==state.org)$('org').value=state.org;
@@ -420,18 +417,15 @@ $('link').addEventListener('click',async()=>{const code=await pack(state);if(awa
    previews and local files are never counted, and never when the browser asks not to be tracked. */
 const STATS='https://ipn-toc-builder.goatcounter.com/count';
 const STATS_HOSTS=['ipn-site.netlify.app'];
-const NOCOUNT='ipn-toc-nocount';
-function noCount(){try{return localStorage.getItem(NOCOUNT)==='1'}catch(e){return false}}
 function count(name){
   if(!STATS||!STATS_HOSTS.includes(location.hostname)||top!==self)return;
-  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||noCount())return;
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
   let ref='';try{if(document.referrer)ref=new URL(document.referrer).hostname;if(ref===location.hostname)ref=''}catch(e){}
   const q={p:name||'/',t:name||'ToC builder',e:name?'true':'',r:ref,s:screen.width,b:navigator.webdriver?153:'',rnd:Math.random().toString(36).slice(2,7)};
   const url=STATS+'?'+Object.entries(q).filter(([,v])=>v!=='').map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
   try{if(navigator.sendBeacon?.(url))return}catch(e){}
   new Image().src=url;
 }
-$('noCount').addEventListener('click',()=>{const off=!noCount();try{off?localStorage.setItem(NOCOUNT,'1'):localStorage.removeItem(NOCOUNT)}catch(e){}render();toast(off?tr().statsOffMsg:tr().statsOnMsg)});
 async function copyLink(t){try{await navigator.clipboard.writeText(t);return true}catch(e){toast(tr().copyFail);return false}}
 
 /* ---------- Download: one layout drawn as PNG/PDF, written as PPTX/DOCX ---------- */
