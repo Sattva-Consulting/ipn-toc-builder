@@ -356,16 +356,20 @@ main{padding-top:20px;padding-bottom:8px}
 .lane header p{margin:4px 0 0;font-size:14px;line-height:1.35;color:var(--mute)}
 .lane[data-k=i] h2{color:#fff}
 .lane[data-k=i] header p{color:#cfe0f2}
-.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px 2px;box-shadow:0 1px 2px rgb(13 72 127/.10),0 4px 10px rgb(13 72 127/.12)}
+.card{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px 2px;box-shadow:0 1px 2px rgb(13 72 127/.10),0 4px 10px rgb(13 72 127/.12)}
 .card:focus-within{border-color:var(--org)}
 .card textarea{display:block;width:100%;border:0;background:none;resize:none;padding:2px 0;line-height:1.4;overflow:hidden;min-height:2.9em;font-size:16px}
 .card textarea:focus,.card input:focus{outline:none}
 .m{display:block;border-top:1px dashed var(--line);margin-top:6px;padding-top:4px}
-.m span{display:block;font-size:13px;color:var(--mute)}
+.m span{display:inline-block;font-size:13px;font-weight:500;color:light-dark(#7a3f00,#ffd59a);background:light-dark(#fde3bf,#3a2810);border-radius:6px;padding:1px 8px;margin:2px 0 4px}
 .m textarea{min-height:1.6em;padding:2px 0 4px}
-.tools{display:flex;justify-content:space-between;gap:4px;margin:0 -6px}
-.tools button{font-size:14px;color:var(--mute);padding:0 8px}
-.tools button:hover{color:var(--nv);background:var(--sky)}
+.tools{display:flex;margin:4px 0 8px}
+.tools button{font-size:14px;font-weight:500;color:var(--nv);background:var(--sky);padding:0 12px;border-radius:999px;min-height:36px}
+.tools button:hover{background:light-dark(#cfe0f2,#1a3552)}
+.card>.x{position:absolute;top:2px;right:2px;font-size:16px;color:var(--mute);padding:0 8px;min-height:30px;min-width:30px}
+.card>.x:hover{color:#b3001b;background:var(--sky)}
+.card>textarea[data-f=t]{padding-right:22px}
+.tg .tgl{width:calc(100% - 26px)}
 .add{border:1px dashed var(--line);color:var(--nv);font-weight:500;width:100%}
 .add:hover{background:var(--card)}
 .lane[data-k=i] .add{color:#fff;border-color:#5f8fbf}
@@ -672,7 +676,8 @@ ${isT?`<button class="tgl" data-tgl>${on?'✓ '+esc(x.linked):'+ '+esc(x.linkHer
 <textarea id="t-${c.id}" data-f="t" rows="2" maxlength="220" aria-label="${esc(x.lane[k])}" placeholder="${esc(x.hint[k])}">${esc(c.t)}</textarea>
 ${hasM(k)?`<label class="m"><span>${esc(x.measure)}</span><textarea id="m-${c.id}" data-f="m" rows="1" maxlength="120" placeholder="${esc(x.mPh)}">${esc(c.m)}</textarea></label>`:''}
 ${out.length?`<div class="leads">→ ${out.map(esc).join('; ')}</div>`:''}
-<div class="tools">${k!=='i'?`<button data-link>${esc(c.id===linking?x.done:x.link)}</button>`:'<span></span>'}<button data-del aria-label="${esc(x.del)}" title="${esc(x.del)}">×</button></div>
+<button class="x" data-del aria-label="${esc(x.del)}" title="${esc(x.del)}">×</button>
+${k!=='i'?`<div class="tools"><button data-link>${c.id===linking?esc(x.done):esc(x.link)+' <span aria-hidden="true">→</span>'}</button></div>`:''}
 </article>`;
 }
 
