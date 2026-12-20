@@ -396,6 +396,8 @@ main{padding-top:20px;padding-bottom:8px}
 #checks{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 #checks .good{list-style:none;margin-left:-20px;color:var(--nv);font-weight:500}
 .note{max-width:1400px;margin:30px auto 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.note ul{margin:6px 0 0;padding-left:20px;max-width:760px}.note li{margin:2px 0}.note b{color:var(--ink)}
+.msg .smp{color:light-dark(#b3001b,#ff9a9a);font-weight:500}
 .stats{max-width:1400px;margin:8px auto 24px;font-size:14px;color:var(--mute)}
 .stats summary{cursor:pointer;color:var(--nv);font-weight:500;min-height:32px;display:inline-flex;align-items:center}
 .stats p{margin:4px 0 8px;max-width:760px}
@@ -415,7 +417,7 @@ main{padding-top:20px;padding-bottom:8px}
       <ul id="checks"></ul>
     </div>
   </div>
-  <p class="note" data-i="note">Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</p>
+  <div class="note" data-h="note">This app is <b>private by default</b>. Nothing is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li></ul></div>
   <details class="stats">
     <summary data-i="statsHead">What this page counts</summary>
     <p data-i="stats">To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Nothing you type is sent, and neither is the link to your Theory of Change. No cookies are used and no one is identified. The counts are kept by GoatCounter, an open-source service built for privacy.</p>
@@ -560,10 +562,10 @@ q:{p:'What problem do you see, and for whom?',a:'What will your team do?',o:'Wha
 hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, services, campaigns, visits…',o:'Countable things: sessions held, people trained, kits given',c:'A change in knowledge, behaviour or condition',i:'The big change for the community, years from now'},
 add:'Add card',measure:'How you’ll measure it',mPh:'Indicator or source of evidence',link:'Leads to…',done:'Done',linkHere:'Link here',linked:'Linked',del:'Delete',empty:'(empty card)',
 linking:(t,l)=>`Choose what “${t}” leads to in ${l}.`,
-sampleNote:'This is a sample programme for illustration. Press New to start your own.',
+sampleNote:'<span class="smp">This is a <b>sample programme</b> for illustration.</span> Press <b>New</b> to start creating your own.',
 asHead:'Assumptions',asQ:'What must hold true for this to work?',asPh:'e.g. Families can spare girls’ time after school',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption.',cGood:'Every step connects, and every change has a measure.',
-note:'Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.',
+note:'This app is <b>private by default</b>. Nothing is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li></ul>',
 statsHead:'What this page counts',stats:'To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Nothing you type is sent, and neither is the link to your Theory of Change. No cookies are used and no one is identified. The counts are kept by GoatCounter, an open-source service built for privacy.',
 dlHead:'Download this Theory of Change',dlBody:'Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.',fPdf:'PDF',fPdfD:'For printing and email',fPptx:'PowerPoint',fPptxD:'One editable slide with linked arrows',fDocx:'Word',fDocxD:'Editable text for proposals and reports',fPng:'Image (PNG)',fPngD:'For WhatsApp and presentations',
 dlPriv:'Files travel further than you expect. Keep beneficiaries’ names and personal details out of your Theory of Change.',making:'Preparing your file…',saved:'Your file is downloading.',declined:'Download cancelled.',busy:'Another download is waiting. Try again in a moment.',dlNa:'This view can’t save files. Press and hold the picture below (or right-click it) to save it.',dlFail:'Couldn’t make the file. Please try again.',
@@ -575,11 +577,11 @@ q:{p:'आप कौन-सी समस्या देखते हैं, औ�
 hint:{p:'कौन प्रभावित है, और उनके साथ क्या ठीक नहीं है',a:'प्रशिक्षण, सेवाएँ, अभियान, दौरे…',o:'गिनी जा सकने वाली चीज़ें: सत्र, प्रशिक्षित लोग, बाँटी गई किट',c:'ज्ञान, व्यवहार या स्थिति में बदलाव',i:'कुछ वर्षों में समुदाय के लिए बड़ा बदलाव'},
 add:'कार्ड जोड़ें',measure:'इसे कैसे मापेंगे',mPh:'संकेतक या प्रमाण का स्रोत',link:'आगे जोड़ें…',done:'हो गया',linkHere:'यहाँ जोड़ें',linked:'जुड़ा है',del:'हटाएँ',empty:'(खाली कार्ड)',
 linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्या निकलता है।`,
-sampleNote:'यह उदाहरण के लिए एक नमूना कार्यक्रम है। अपना शुरू करने के लिए “नया” दबाएँ।',
+sampleNote:'<span class="smp">यह उदाहरण के लिए एक <b>नमूना कार्यक्रम</b> है।</span> अपना बनाना शुरू करने के लिए <b>“नया”</b> दबाएँ।',
 asHead:'मान्यताएँ',asQ:'इसके सफल होने के लिए क्या सच होना ज़रूरी है?',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दे सकते हैं',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें।',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
 statsHead:'यह पेज क्या गिनता है',stats:'यह टूल कितना काम आ रहा है, यह जानने के लिए यह पेज केवल विज़िट और “ToC का लिंक कॉपी करें” व “डाउनलोड” पर क्लिक गिनता है। आप जो लिखते हैं वह नहीं भेजा जाता, और न ही आपकी थ्योरी ऑफ़ चेंज का लिंक। कोई कुकी इस्तेमाल नहीं होती और किसी की पहचान नहीं होती। गिनती GoatCounter रखता है, जो निजता के लिए बनी एक ओपन-सोर्स सेवा है।',
-note:'आपकी थ्योरी ऑफ़ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।',
+note:'यह ऐप <b>डिफ़ॉल्ट रूप से निजी</b> है। कुछ भी किसी सर्वर या खाते में नहीं रखा जाता।<ul><li>आपकी थ्योरी ऑफ़ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।</li><li>आपका ब्राउज़र यह लिंक अपनी हिस्ट्री में सहेज सकता है। अगर आप ऐसा नहीं चाहते, तो इनकॉग्निटो मोड इस्तेमाल करें।</li></ul>',
 dlHead:'यह थ्योरी ऑफ़ चेंज डाउनलोड करें',dlBody:'छापने, प्रस्तुत करने या भेजने के लिए एक प्रति सहेजें। फ़ाइल इस समय की तस्वीर है: आगे बदलाव के लिए इस पेज का लिंक रखें।',fPdf:'PDF',fPdfD:'छापने और ईमेल के लिए',fPptx:'पावरपॉइंट',fPptxD:'जुड़े तीरों वाली एक संपादन योग्य स्लाइड',fDocx:'वर्ड',fDocxD:'प्रस्ताव और रिपोर्ट के लिए संपादन योग्य टेक्स्ट',fPng:'तस्वीर (PNG)',fPngD:'व्हाट्सऐप और प्रस्तुति के लिए',
 dlPriv:'फ़ाइलें सोच से ज़्यादा दूर तक जाती हैं। लाभार्थियों के नाम और निजी जानकारी अपनी थ्योरी ऑफ़ चेंज में न लिखें।',making:'आपकी फ़ाइल तैयार हो रही है…',saved:'आपकी फ़ाइल डाउनलोड हो रही है।',declined:'डाउनलोड रद्द हुआ।',busy:'एक डाउनलोड पहले से रुका है। थोड़ी देर में फिर कोशिश करें।',dlNa:'यहाँ से फ़ाइल सहेजी नहीं जा सकती। नीचे की तस्वीर को दबाकर रखें (या राइट-क्लिक करें) और सहेजें।',dlFail:'फ़ाइल नहीं बन सकी। फिर से कोशिश करें।',
 linkCopied:'लिंक कॉपी हो गया। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी।',foot:'IPN थ्योरी ऑफ़ चेंज बिल्डर से बनाया गया',sampleTag:'उदाहरण के लिए नमूना',leadsTo:'आगे',mapHead:'नक्शा',close:'बंद करें',
@@ -666,6 +668,7 @@ function render(){
   document.documentElement.lang=state.lang;
   $('about').dataset.show=state.lang;
   document.querySelectorAll('[data-i]').forEach(e=>{if(typeof x[e.dataset.i]==='string')e.textContent=x[e.dataset.i]});
+  document.querySelectorAll('[data-h]').forEach(e=>{if(typeof x[e.dataset.h]==='string')e.innerHTML=x[e.dataset.h]});
   $('title').placeholder=x.titlePh;$('org').placeholder=x.orgPh;
   if($('title').value!==state.t)$('title').value=state.t;
   if($('org').value!==state.org)$('org').value=state.org;
@@ -722,7 +725,7 @@ function renderAs(){
 function msg(){
   const x=tr(),m=$('msg');
   if(linking){const[c,k]=find(linking);m.innerHTML=`<span>${esc(x.linking(snip(c?.t),x.lane[L[L.indexOf(k)+1]]))}</span><button data-done>${esc(x.done)}</button>`;m.hidden=false}
-  else if(state.s){m.innerHTML=`<span>${esc(x.sampleNote)}</span>`;m.hidden=false}
+  else if(state.s){m.innerHTML=`<span>${x.sampleNote}</span>`;m.hidden=false}
   else{m.hidden=true;m.innerHTML=''}
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}
