@@ -20,7 +20,7 @@ Relevant IPN facts (from the IPN Project Context): 50% of member organisations h
 
 ## Status: Theory of Change builder (prototype v1, 20 Dec 2026)
 
-**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Source: `toc-builder.html` in this project.
+**Live prototype:** https://claude.ai/artifact/BoroXFcvPKJqQdDjHCMNZo (private to Manohar until shared from its share menu). Source: `toc-builder.html` in this project, also kept in the private GitHub repo https://github.com/Sattva-Consulting/ipn-toc-builder (with this brief as `docs/brief-and-status.md`; push both after every build).
 
 **What it does**
 - Five lanes: Problem, Activities, Outputs, Outcomes, Impact. Each lane has a guiding question and a placeholder hint.
