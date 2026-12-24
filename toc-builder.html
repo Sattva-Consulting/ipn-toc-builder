@@ -107,7 +107,7 @@
     {
      "@type": "HowToStep",
      "position": 2,
-     "text": "Add cards for your activities, outputs, outcomes and long-term impact."
+     "text": "Jump to the end: write the lasting change you want under Impact. Then work backwards through outcomes, outputs and activities."
     },
     {
      "@type": "HowToStep",
@@ -345,6 +345,22 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 .msg[hidden]{display:none}
 .msg.lnk{justify-content:center;text-align:center;color:#b3001b;font-weight:500}
 .msg button{border-color:var(--org);font-weight:500;min-height:38px}
+.msg.gd{position:sticky;top:0;z-index:6}
+.msg .hide{border-color:transparent;text-decoration:underline}
+.num{display:none;place-items:center;width:24px;height:24px;border-radius:50%;background:#0d487f;color:#fff;font:600 14px/1 Rubik,system-ui,sans-serif;margin-right:8px;vertical-align:2px}
+.guide .num{display:inline-grid}
+.lane[data-k=i] .num{background:#fccd38;color:#1d1200}
+.num.ok{background:#2f6f40!important;color:#fff!important}
+.guide #board{padding-top:18px}
+.lane{position:relative}
+.nx{box-shadow:inset 0 0 0 3px var(--org)}
+.pane.nx{box-shadow:0 0 0 10px var(--bg),0 0 0 13px var(--org);border-radius:2px}
+.lane.nx::before{content:attr(data-nx);position:absolute;top:-16px;left:12px;background:var(--org);color:#1d1200;font-size:13px;font-weight:600;line-height:1;border-radius:99px;padding:6px 12px}
+.so{background:light-dark(#fff3df,#33290d);border-left:4px solid var(--org);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.so[hidden]{display:none}
+.so b{display:block;font-weight:600;color:light-dark(#7a3f00,#ffd59a);margin-bottom:2px}
+.so div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.so button{font-size:14px;min-height:36px;padding:0 12px;border:1px solid var(--org);border-radius:99px;background:var(--card)}
 main{padding-top:20px;padding-bottom:8px}
 #board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:26px;overflow-x:auto;padding-bottom:14px;max-width:1400px;margin:auto}
 #wires{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
@@ -379,7 +395,7 @@ main{padding-top:20px;padding-bottom:8px}
 .tgl{display:block;width:100%;margin:2px 0 6px;border:1px dashed var(--org)!important;font-size:14px;min-height:38px}
 .on .tgl{background:var(--org);color:#1d1200;border-style:solid!important}
 .leads{display:none;font-size:13px;color:var(--mute);padding-top:4px}
-@media(max-width:760px){#board{grid-template-columns:minmax(0,1fr);gap:14px}#wires{display:none}.leads{display:block}}
+@media(max-width:760px){.msg.gd .more{display:none}.guide #board{gap:24px!important}#board{grid-template-columns:minmax(0,1fr);gap:14px}#wires{display:none}.leads{display:block}}
 </style>
 <div id="msg" class="msg band" role="status" hidden></div>
 <main class="band">
@@ -412,13 +428,13 @@ main{padding-top:20px;padding-bottom:8px}
 </style>
 <section class="lower band">
   <div class="grid2">
-    <div class="pane">
-      <h2 data-i="asHead">Assumptions</h2>
+    <div class="pane" id="asPane">
+      <h2><span class="num"></span><span data-i="asHead">Assumptions</span></h2>
       <p data-h="asQ">For each link, finish this sentence: <b>“This will only work if…”</b></p>
       <ul id="as"></ul>
       <button id="addA" class="add">+ <span data-i="addA">Add assumption</span></button>
     </div>
-    <div class="pane">
+    <div class="pane" id="chPane">
       <h2 data-i="chHead">Checks</h2>
       <div class="meter"><i id="fill"></i></div>
       <p id="sum"></p>
@@ -467,7 +483,7 @@ main{padding-top:20px;padding-bottom:8px}
   <p class="vnote">The video plays from YouTube when you press it. <a href="https://youtu.be/6T7cJcQWD3s" target="_blank" rel="noopener">Open on YouTube</a></p>
   <ol>
     <li>Write the problem you see, and who it affects.</li>
-    <li>Add cards for your activities, outputs, outcomes and long-term impact.</li>
+    <li>Jump to the end: write the lasting change you want under Impact. Then work backwards through outcomes, outputs and activities.</li>
     <li>Press “Leads to…” on a card to link it to what it causes in the next lane.</li>
     <li>For each output and outcome, say how you will measure it.</li>
     <li>List your assumptions, then work through the checks until the gaps are closed.</li>
@@ -499,7 +515,7 @@ main{padding-top:20px;padding-bottom:8px}
   <p class="vnote">वीडियो दबाने पर YouTube से चलता है। <a href="https://youtu.be/6T7cJcQWD3s" target="_blank" rel="noopener">YouTube पर खोलें</a></p>
   <ol>
     <li>जो समस्या आप देखते हैं, और वह किसे प्रभावित करती है, वह लिखें।</li>
-    <li>अपनी गतिविधियों, आउटपुट, आउटकम और इम्पैक्ट के लिए कार्ड जोड़ें।</li>
+    <li>अब अंत पर जाएँ: जो स्थायी बदलाव आप चाहते हैं, उसे इम्पैक्ट में लिखें। फिर आउटकम, आउटपुट और गतिविधियों की ओर पीछे बढ़ें।</li>
     <li>किसी कार्ड पर “आगे जोड़ें…” दबाकर उसे अगली पंक्ति के उस कार्ड से जोड़ें जो उससे निकलता है।</li>
     <li>हर आउटपुट और आउटकम के लिए लिखें कि आप उसे कैसे मापेंगे।</li>
     <li>अपनी मान्यताएँ लिखें, फिर जाँच सूची की कमियाँ एक-एक करके पूरी करें।</li>
@@ -581,6 +597,10 @@ hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, servic
 add:'Add card',measure:'How you’ll measure it',mPh:'Indicator or source of evidence',link:'Leads to…',done:'Done',linkHere:'Link here',linked:'Linked',del:'Delete',empty:'(empty card)',
 linking:(t,l)=>`Choose what “${t}” leads to in ${l}.`,
 sampleNote:'<span class="smp">This is a <b>sample programme</b> for illustration.</span> Press <b>New</b> to start creating your own.',
+stepN:(n,m)=>`Step ${n} of ${m}: `,stepGo:l=>`Go to ${l}`,stepHide:'Hide steps',stepNext:'Do this next',stepSee:'See Checks',
+steps:{p:['name the people and the problem.','Be specific about who is affected.'],i:['jump to the end.','What lasting change do you want for these people? Write it under Impact, then work backwards.'],c:['ask what must change first.','These are your outcomes. Three to five is plenty.'],o:['ask what you must deliver.','Each output should lead to at least one outcome.'],a:['list what you will do.','Then use “Leads to…” to link your cards.'],as:['question every link.','Add your assumptions: “This will only work if…”']},
+stepsDone:['All six steps have something in them.','Look at Checks to find any gaps.'],
+soHead:'So what changed?',soBody:w=>`This reads like something your team does or delivers (“${w}”). What is different for people because of it?`,soMove:l=>`Move to ${l}`,soKeep:'Keep it here',soMoved:l=>`Moved to ${l}. Its links were removed, so link it again.`,
 asHead:'Assumptions',asQ:'For each link, finish this sentence: <b>“This will only work if…”</b>',asPh:'e.g. families can spare girls’ time after school',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption: “This will only work if…”',cGood:'Every step connects, and every change has a measure.',
 note:'This app is <b>private by default</b>. Nothing is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li></ul>',
@@ -596,6 +616,10 @@ hint:{p:'कौन प्रभावित है, और उनके सा�
 add:'कार्ड जोड़ें',measure:'इसे कैसे मापेंगे',mPh:'संकेतक या प्रमाण का स्रोत',link:'आगे जोड़ें…',done:'हो गया',linkHere:'यहाँ जोड़ें',linked:'जुड़ा है',del:'हटाएँ',empty:'(खाली कार्ड)',
 linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्या निकलता है।`,
 sampleNote:'<span class="smp">यह उदाहरण के लिए एक <b>नमूना कार्यक्रम</b> है।</span> अपना बनाना शुरू करने के लिए <b>“नया”</b> दबाएँ।',
+stepN:(n,m)=>`कदम ${n}/${m}: `,stepGo:l=>`${l} पर जाएँ`,stepHide:'कदम छिपाएँ',stepNext:'अब यह करें',stepSee:'जाँच देखें',
+steps:{p:['लोग और समस्या तय करें।','साफ़-साफ़ लिखें कि दिक्कत किसे है।'],i:['अब अंत पर जाएँ।','इन लोगों के लिए आप कौन सा स्थायी बदलाव चाहते हैं? उसे इम्पैक्ट में लिखें, फिर पीछे की ओर बढ़ें।'],c:['पूछें कि उससे पहले क्या बदलना चाहिए।','ये आपके आउटकम हैं। तीन से पाँच काफ़ी हैं।'],o:['पूछें कि आपको क्या देना होगा।','हर आउटपुट किसी न किसी आउटकम तक ले जाना चाहिए।'],a:['लिखें कि आप क्या करेंगे।','फिर “आगे जोड़ें…” से अपने कार्ड जोड़ें।'],as:['हर कड़ी पर सवाल करें।','अपनी मान्यताएँ जोड़ें: “यह तभी होगा जब…”']},
+stepsDone:['सभी छह कदमों में कुछ लिखा जा चुका है।','कमियाँ देखने के लिए “जाँच” देखें।'],
+soHead:'तो फिर क्या बदला?',soBody:w=>`यह आपकी टीम का काम लगता है (“${w}”)। इससे लोगों के जीवन में क्या बदला?`,soMove:l=>`${l} में ले जाएँ`,soKeep:'यहीं रहने दें',soMoved:l=>`${l} में ले जाया गया। इसकी कड़ियाँ हट गई हैं, इसलिए इसे फिर से जोड़ें।`,
 asHead:'मान्यताएँ',asQ:'हर कड़ी के लिए यह वाक्य पूरा करें: <b>“यह तभी होगा जब…”</b>',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दें',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें: “यह तभी होगा जब…”',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
 statsHead:'यह पेज क्या गिनता है',stats:'यह टूल कितना काम आ रहा है, यह जानने के लिए यह पेज केवल विज़िट और “ToC का लिंक कॉपी करें” व “डाउनलोड” पर क्लिक गिनता है। आप जो लिखते हैं वह नहीं भेजा जाता, और न ही आपकी थ्योरी ऑफ चेंज का लिंक। कोई कुकी इस्तेमाल नहीं होती और किसी की पहचान नहीं होती।',
@@ -645,13 +669,13 @@ function norm(s){
   const ids=new Set();
   for(const k of L){
     const arr=Array.isArray(s.lanes?.[k])?s.lanes[k]:[];
-    o.lanes[k]=arr.slice(0,40).map(c=>{const n={id:I(c?.id),t:S(c?.t)};if(hasM(k))n.m=S(c?.m);return n}).filter(c=>!ids.has(c.id)&&ids.add(c.id));
+    o.lanes[k]=arr.slice(0,40).map(c=>{const n={id:I(c?.id),t:S(c?.t)};if(hasM(k))n.m=S(c?.m);if(k==='c'&&c?.k)n.k=1;return n}).filter(c=>!ids.has(c.id)&&ids.add(c.id));
   }
   o.links=(Array.isArray(s.links)?s.links:[]).filter(l=>Array.isArray(l)&&ids.has(l[0])&&ids.has(l[1])).map(l=>[l[0],l[1]]);
   o.as=(Array.isArray(s.as)?s.as:[]).slice(0,40).map(a=>({id:I(a?.id),t:S(a?.t)}));
+  if(s.g)o.g=1; // show the numbered steps
   return o;
 }
-const blank=()=>norm({lang:state?.lang});
 const sampleIn=l=>norm(SAMPLES[l]||SAMPLES.en);
 /* an unedited sample follows the interface language; anything edited is left as typed */
 const localSample=s=>{const bare=v=>JSON.stringify({...v,lang:''});return s.s&&Object.keys(SAMPLES).some(l=>bare(sampleIn(l))===bare(s))?sampleIn(s.lang):s};
@@ -688,6 +712,7 @@ function card(c,k,nk){
   return `<article class="card${c.id===linking?' src':''}${isT?' tg':''}${on?' on':''}" data-id="${c.id}">
 ${isT?`<button class="tgl" data-tgl>${on?'✓ '+esc(x.linked):'+ '+esc(x.linkHere)}</button>`:''}
 <textarea id="t-${c.id}" data-f="t" rows="2" maxlength="220" aria-label="${esc(x.lane[k])}" placeholder="${esc(x.hint[k])}">${esc(c.t)}</textarea>
+${k==='c'?'<div class="so" role="note" hidden></div>':''}
 ${hasM(k)?`<label class="m"><span>${esc(x.measure)}</span><textarea id="m-${c.id}" data-f="m" rows="1" maxlength="120" placeholder="${esc(x.mPh)}">${esc(c.m)}</textarea></label>`:''}
 ${out.length?`<div class="leads">→ ${out.map(esc).join('; ')}</div>`:''}
 <button class="x" data-del aria-label="${esc(x.del)}" title="${esc(x.del)}">×</button>
@@ -709,8 +734,8 @@ function render(){
   board.innerHTML=`<svg id="wires" aria-hidden="true"><defs>
 <marker id="h0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--nv);fill-opacity:.6"/></marker>
 <marker id="h1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--org)"/></marker>
-</defs><g></g></svg>`+L.map(k=>`<section class="lane" data-k="${k}" aria-label="${esc(x.lane[k])}"><header><h2>${esc(x.lane[k])}</h2><p>${esc(x.q[k])}</p></header>${state.lanes[k].map(c=>card(c,k,nk)).join('')}<button class="add" data-add="${k}">+ ${esc(x.add)}</button></section>`).join('');
-  sizeAll();draw();renderAs();renderChecks();msg();undoState();
+</defs><g></g></svg>`+L.map(k=>`<section class="lane" data-k="${k}" aria-label="${esc(x.lane[k])}"><header><h2><span class="num"></span>${esc(x.lane[k])}</h2><p>${esc(x.q[k])}</p></header>${state.lanes[k].map(c=>card(c,k,nk)).join('')}<button class="add" data-add="${k}">+ ${esc(x.add)}</button></section>`).join('');
+  sizeAll();renderSo();renderAs();renderChecks();renderGuide();draw();undoState();
 }
 
 function draw(){
@@ -729,6 +754,71 @@ function draw(){
   }
   svg.querySelector('g').innerHTML=d;
 }
+
+/* ---------- Numbered steps: start with the problem, jump to the impact, then work backwards ---------- */
+const STEPS=['p','i','c','o','a','as'];
+const stepDone=k=>(k==='as'?state.as:state.lanes[k]).some(c=>c.t.trim());
+const nextStep=()=>STEPS.find(k=>!stepDone(k));
+function renderGuide(){
+  const g=!!state.g,nx=g&&nextStep();
+  document.body.classList.toggle('guide',g);
+  STEPS.forEach((k,i)=>{
+    const el=k==='as'?$('asPane'):board.querySelector(`.lane[data-k=${k}]`),n=el.querySelector('.num'),ok=g&&stepDone(k);
+    n.textContent=g?(ok?'✓':i+1):'';n.classList.toggle('ok',ok);el.classList.toggle('nx',k===nx);el.dataset.nx=tr().stepNext;
+  });
+  msg();
+}
+function goStep(k){
+  if(k==='ch'){$('chPane').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const list=k==='as'?state.as:state.lanes[k];
+  let c=list.find(c=>!c.t.trim());
+  if(!c){(k==='as'?$('addA'):board.querySelector(`[data-add=${k}]`)).click();c=list[list.length-1]}
+  const el=$((k==='as'?'a-':'t-')+c.id);
+  el.focus({preventScroll:true});el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+}
+
+/* ---------- "So what changed?": a word list, run here in the page, for outcomes that read like the team's own work ----------
+   It matches words, not meaning, so it only asks a question and never counts against the checks.
+   Returns [the words that matched, the lane the card may belong in], or null. */
+const SO={
+  /* signs of a real change for people: leave these cards alone */
+  change:/\b(more|better|fewer|less|higher|lower|earn\w*|improv\w*|increas\w*|reduc\w*|able to|can|use[sd]?|using|appl(y|ies)|adopt\w*|know|feel|stay|stop|continue|start|keep|pass|gain\w*)\b/i,
+  act:/^(train|conduct|provide|organi[sz]e|distribute|run|hold|deliver|teach|set up)\b/i,
+  /* "trained mentors run…" at the start describes people, not a delivery; "trained 200 women" is one */
+  did:/(?:^(?=\w+ (?:\d|an? |the ))|\s)(trained|conducted|distributed|installed|constructed|published)\b/i,
+  course:/\b((?:finish|complete|attend)(?:ed|es)?\b.*\b(?:course|training|workshops?|sessions?|camps?))\b/i,
+  /* these need a count at the start: "500 kits given", "40 health camps" */
+  count:/^(?:(?:over|about|at least|more than|all|nearly)\s+)?\d[\d,]*(?!\d|\s*(?:%|per ?cent|in |out of))\s.*?\b(held|given|delivered|provided|organi[sz]ed|set up|built|formed|opened|supplied|reached|planted|surveyed|performed|sessions?|workshops?|trainings?|camps?|meetings?|kits?|visits?|centres?)\b/i,
+  each:/^(?:(?:an?|the)\s+)?(?:\S+\s+){0,2}?(meetings?|sessions?|workshops?|camps?|trainings?|visits?)\b.*\b(?:every|each|in \d+)\b/i,
+  hiChange:/(ज़्यादा|बेहतर|कम |बढ़|घट|सुधर|सुधार|कमा|सक(?:ते|ती|ता)|पात(?:े|ी|ा)|इस्तेमाल|अपना)/,
+  hiAct:/(प्रशिक्षित करना|प्रशिक्षण देना|आयोजित करना|बैठक करना|(?:सत्र|शिविर|केंद्र|कार्यक्रम) चलाना|बा[ँं]टना)/,
+  hiDid:/(?:\s(?=प्रशिक्षित)|(?!प्रशिक्षित))(प्रशिक्षित|प्रशिक्षण (?:दिया|दिए|मिला|पूरा)|(?:कोर्स|प्रशिक्षण) पूरा|वितरित|आयोजित|बा[ँं]ट[ेीा] ग|बा[ँं]टी|(?:सत्र|शिविर|कार्यशाला)\S* में (?:आए|आईं|शामिल))/,
+  hiCount:/^(?:(?:लगभग|करीब|कुल)\s+)?[\d०-९][\d०-९,]*\s+(?:\S+\s+){0,2}?(सत्र|कार्यशाला\S*|बैठक\S*|शिविर|किट|केंद्र)(?!\S*\s+(?:में|से|पर))/,
+  hiEach:/^हर .*(बैठक|सत्र|शिविर|कार्यशाला)$/
+};
+function soWhat(t){
+  t=(t||'').normalize('NFC').replace(/[।.\s]+$/,'').trim();
+  let m;
+  if(m=SO.act.exec(t)||SO.hiAct.exec(t))return[m[1],'a'];
+  if(SO.change.test(t)||SO.hiChange.test(t))return null;
+  for(const k of['did','course','count','each','hiDid','hiCount','hiEach'])if(m=SO[k].exec(t))return[m[1],'o'];
+  return null;
+}
+/* the note waits until the person has left the card, so it never appears mid-sentence */
+function renderSo(){
+  const x=tr();
+  for(const c of state.lanes.c){
+    const el=board.querySelector(`[data-id="${c.id}"] .so`),h=!c.k&&soWhat(c.t);if(!el)continue;
+    if(h&&document.activeElement===$('t-'+c.id)&&el.hidden)continue;
+    el.hidden=!h;
+    el.innerHTML=h?`<b>${esc(x.soHead)}</b>${esc(x.soBody(h[0]))}<div><button data-so="${h[1]}">${esc(x.soMove(x.lane[h[1]]))}</button><button data-so="keep">${esc(x.soKeep)}</button></div>`:'';
+  }
+}
+/* Leaving a field can move things on the page. If that happens between press and release, the click misses its button, so wait for the release. */
+let pressed=false,waiting=false;
+const settle=()=>{if(pressed){waiting=true;return}waiting=false;renderSo();renderGuide();draw()};
+addEventListener('pointerdown',()=>{pressed=true},true);
+for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{pressed=false;if(waiting)setTimeout(settle)},true);
 
 function checks(){
   const x=tr(),r=[],ln=state.lanes;
@@ -756,8 +846,10 @@ function renderAs(){
 }
 function msg(){
   const x=tr(),m=$('msg');
-  m.classList.remove('lnk');
+  m.classList.remove('lnk','gd');
   if(linking){const[c,k]=find(linking);m.innerHTML=`<span>${esc(x.linking(snip(c?.t),x.lane[L[L.indexOf(k)+1]]))}</span><button data-done>${esc(x.done)}</button>`;m.classList.add('lnk');m.hidden=false}
+  else if(state.g){const k=nextStep(),d=k?x.steps[k]:x.stepsDone;
+    m.innerHTML=`<span><b>${k?esc(x.stepN(STEPS.indexOf(k)+1,STEPS.length)):''}${esc(d[0])}</b> <span class="more">${esc(d[1])}</span></span><button data-go="${k||'ch'}">${esc(k?x.stepGo(k==='as'?x.asHead:x.lane[k]):x.stepSee)}</button><button class="hide" data-hide>${esc(x.stepHide)}</button>`;m.classList.add('gd');m.hidden=false}
   else if(state.s){m.innerHTML=`<span>${x.sampleNote}</span>`;m.hidden=false}
   else{m.hidden=true;m.innerHTML=''}
 }
@@ -772,19 +864,26 @@ board.addEventListener('input',e=>{
   if(cap&&w.length>cap){el.value=w.slice(0,cap).join('').trimEnd();toast(tr().wordCap.replace('{n}',cap))}
   c[el.dataset.f]=el.value;
   size(el);
+  if(!el.closest('.card').querySelector('.so')?.hidden)renderSo();
   draw();changed(true);renderChecks();
 });
 board.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.add){const k=t.dataset.add,c={id:uid(),t:''};if(hasM(k))c.m='';state.lanes[k].push(c);changed();render();$('t-'+c.id)?.focus();return}
   const id=t.closest('.card')?.dataset.id;if(!id)return;
+  if(t.dataset.so){
+    const c=find(id)[0],to=t.dataset.so;
+    if(to==='keep')c.k=1;
+    else{state.lanes.c=state.lanes.c.filter(d=>d!==c);if(!hasM(to))delete c.m;state.lanes[to].push(c);state.links=state.links.filter(l=>!l.includes(id));if(linking===id)linking=null;toast(tr().soMoved(tr().lane[to]))}
+    changed();render();const el=$('t-'+id);el?.focus({preventScroll:true});if(to!=='keep')el?.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});return}
   if(t.hasAttribute('data-del')){const k=find(id)[1];state.lanes[k]=state.lanes[k].filter(c=>c.id!==id);state.links=state.links.filter(l=>l[0]!==id&&l[1]!==id);if(linking===id)linking=null;changed();render();return}
   if(t.hasAttribute('data-link')){linking=linking===id?null:id;render();board.querySelector(`[data-id="${id}"] [data-link]`)?.focus();return}
   if(t.hasAttribute('data-tgl')){const i=state.links.findIndex(l=>l[0]===linking&&l[1]===id);if(i<0)state.links.push([linking,id]);else state.links.splice(i,1);changed();render();board.querySelector(`[data-id="${id}"] .tgl`)?.focus()}
 });
 board.addEventListener('focusin',e=>{focusId=e.target.closest('.card')?.dataset.id||null;draw()});
-board.addEventListener('focusout',()=>{focusId=null;requestAnimationFrame(draw)});
-$('msg').addEventListener('click',e=>{if(e.target.closest('[data-done]')){linking=null;render()}});
+board.addEventListener('focusout',()=>{focusId=null;requestAnimationFrame(settle)});
+$('as').addEventListener('focusout',()=>requestAnimationFrame(settle));
+$('msg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('done' in b.dataset){linking=null;render()}else if('hide' in b.dataset){delete state.g;changed();render()}else if(b.dataset.go)goStep(b.dataset.go)});
 $('title').addEventListener('input',e=>{state.t=e.target.value;changed(true)});
 $('org').addEventListener('input',e=>{state.org=e.target.value;changed(true)});
 $('as').addEventListener('input',e=>{const li=e.target.closest('li'),a=li&&state.as.find(a=>a.id===li.dataset.id);if(a){a.t=e.target.value;changed(true);renderChecks()}});
@@ -793,7 +892,7 @@ $('addA').addEventListener('click',()=>{const a={id:uid(),t:''};state.as.push(a)
 $('undo').addEventListener('click',undo);
 $('redo').addEventListener('click',redo);
 $('lang').addEventListener('click',()=>{state=localSample({...state,lang:state.lang==='en'?'hi':'en'});changed();render()});
-$('newb').addEventListener('click',()=>{state=blank();linking=null;changed();render();toast(tr().newMsg);$('title').focus()});
+$('newb').addEventListener('click',()=>{state=norm({lang:state.lang,g:1});linking=null;changed();render();toast(tr().newMsg);$('title').focus()});
 $('sample').addEventListener('click',()=>{state=sampleIn(state.lang);linking=null;changed();render()});
 
 /* ---------- Copy link: built from where the page runs ---------- */
@@ -801,7 +900,7 @@ function pageBase(){
   if(!IN_CLAUDE&&/^(https?|file):$/.test(location.protocol))return location.href.split('#')[0];
   return HOME;
 }
-$('link').addEventListener('click',async()=>{const code=await pack(state);if(await copyLink(pageBase()+'#'+code)){toast(tr().linkCopied);count('copy-link')}});
+$('link').addEventListener('click',async()=>{const code=await pack({...state,g:undefined});if(await copyLink(pageBase()+'#'+code)){toast(tr().linkCopied);count('copy-link')}});
 /* ---------- Usage counts: visits, Copy link, Download. Nothing typed, never the #code ----------
    Each count is one request to GoatCounter (open source, no cookies, no personal data) carrying only a fixed
    name such as "copy-link", the screen width and the referring site's name. The page title, the address's #code
