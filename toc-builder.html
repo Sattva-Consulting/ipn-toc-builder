@@ -580,7 +580,7 @@ hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, servic
 add:'Add card',measure:'How you’ll measure it',mPh:'Indicator or source of evidence',link:'Leads to…',done:'Done',linkHere:'Link here',linked:'Linked',del:'Delete',empty:'(empty card)',
 linking:(t,l)=>`Choose what “${t}” leads to in ${l}.`,
 sampleNote:'<span class="smp">This is a <b>sample programme</b> for illustration.</span> Press <b>New</b> to start creating your own.',
-asHead:'Assumptions',asQ:'What must hold true for this to work?',asPh:'e.g. Families can spare girls’ time after school',addA:'Add assumption',
+asHead:'Assumptions',asQ:'What must hold true for this to work?',asPh:'e.g. Shops will pay a fair price',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption.',cGood:'Every step connects, and every change has a measure.',
 note:'This app is <b>private by default</b>. Nothing is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li></ul>',
 statsHead:'What this page counts',stats:'To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Nothing you type is sent, and neither is the link to your Theory of Change. No cookies are used and no one is identified.',
@@ -595,7 +595,7 @@ hint:{p:'कौन प्रभावित है, और उनके सा�
 add:'कार्ड जोड़ें',measure:'इसे कैसे मापेंगे',mPh:'संकेतक या प्रमाण का स्रोत',link:'आगे जोड़ें…',done:'हो गया',linkHere:'यहाँ जोड़ें',linked:'जुड़ा है',del:'हटाएँ',empty:'(खाली कार्ड)',
 linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्या निकलता है।`,
 sampleNote:'<span class="smp">यह उदाहरण के लिए एक <b>नमूना कार्यक्रम</b> है।</span> अपना बनाना शुरू करने के लिए <b>“नया”</b> दबाएँ।',
-asHead:'मान्यताएँ',asQ:'इसके सफल होने के लिए क्या सच होना ज़रूरी है?',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दे सकते हैं',addA:'मान्यता जोड़ें',
+asHead:'मान्यताएँ',asQ:'इसके सफल होने के लिए क्या सच होना ज़रूरी है?',asPh:'जैसे: दुकानें सही दाम देंगी',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें।',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
 statsHead:'यह पेज क्या गिनता है',stats:'यह टूल कितना काम आ रहा है, यह जानने के लिए यह पेज केवल विज़िट और “ToC का लिंक कॉपी करें” व “डाउनलोड” पर क्लिक गिनता है। आप जो लिखते हैं वह नहीं भेजा जाता, और न ही आपकी थ्योरी ऑफ़ चेंज का लिंक। कोई कुकी इस्तेमाल नहीं होती और किसी की पहचान नहीं होती।',
 note:'यह ऐप <b>डिफ़ॉल्ट रूप से निजी</b> है। कुछ भी किसी सर्वर या खाते में नहीं रखा जाता।<ul><li>आपकी थ्योरी ऑफ़ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।</li><li>आपका ब्राउज़र यह लिंक अपनी हिस्ट्री में सहेज सकता है। अगर आप ऐसा नहीं चाहते, तो इनकॉग्निटो मोड इस्तेमाल करें।</li></ul>',
@@ -604,15 +604,22 @@ dlPriv:'लाभार्थियों के नाम और निजी �
 wordCap:'हर कार्ड छोटा रखें: ज़्यादा से ज़्यादा {n} शब्द।',linkCopied:'लिंक कॉपी हो गया। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी।',foot:'IPN थ्योरी ऑफ़ चेंज बिल्डर से बनाया गया',sampleTag:'उदाहरण के लिए नमूना',leadsTo:'आगे',mapHead:'नक्शा',close:'बंद करें',
 copyFail:'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।',newMsg:'नई थ्योरी ऑफ़ चेंज शुरू हुई। पुरानी वापस चाहिए तो “पूर्ववत” दबाएँ।',opened:'लिंक से थ्योरी ऑफ़ चेंज खुल गई।',untitled:'बिना शीर्षक का कार्यक्रम'}
 };
-const SAMPLE={t:'Girls’ learning and transition programme',org:'ABC Education Foundation',lang:'en',s:1,
+/* Naya Dhaga is the made-up NGO used throughout IPN's Theory of Change Starter Kit; keep the two in step.
+   Two gaps are deliberate, so Checks has something to show: “Talk with families” leads nowhere, and “Women get regular orders” has no measure. */
+const SAMPLE={t:'Sewing for a steady income',org:'Naya Dhaga',lang:'en',s:1,
 lanes:{
-p:[{id:'p1',t:'Girls in 30 tribal villages drop out after Class 8, often to help at home or marry early.'},{id:'p2',t:'Many parents see little value in secondary school for daughters.'}],
-a:[{id:'a1',t:'Run after-school learning centres in every village'},{id:'a2',t:'Hold monthly meetings with parents and village leaders'},{id:'a3',t:'Train young women from the villages as mentors'}],
-o:[{id:'o1',t:'30 learning centres open five days a week',m:'Centre attendance registers'},{id:'o2',t:'A parents’ meeting in every village each month',m:''},{id:'o3',t:'60 mentors trained and placed',m:'Training and placement records'}],
-c:[{id:'c1',t:'Girls read and do maths at their grade level',m:'Baseline and endline learning tests'},{id:'c2',t:'Parents back their daughters continuing to Class 9',m:'Parent survey, twice a year'},{id:'c3',t:'More girls move from Class 8 to Class 9',m:'School enrolment records'}],
-i:[{id:'i1',t:'Girls in these villages finish secondary school and have more say over work and marriage.'}]},
-links:[['p1','a1'],['p1','a3'],['p2','a2'],['a1','o1'],['a2','o2'],['a3','o3'],['a3','o1'],['o1','c1'],['o2','c2'],['o3','c1'],['c1','i1'],['c2','i1'],['c3','i1']],
-as:[{id:'s1',t:'A school offering Class 9 is within reach of each village'},{id:'s2',t:'Families can spare girls’ time after school'}]};
+p:[{id:'p1',t:'Women in 12 villages have few ways to earn close to home'}],
+a:[{id:'a1',t:'Run a six-month sewing course'},{id:'a2',t:'Meet shops and schools'},{id:'a3',t:'Talk with families'}],
+o:[{id:'o1',t:'200 women finish the course',m:'Attendance and completion register'},{id:'o2',t:'15 shops and schools agree to place orders',m:'List of shops and schools that have agreed'}],
+c:[{id:'c1',t:'Women sew well enough to sell',m:'Finished clothes checked by a local tailor'},{id:'c2',t:'Women get regular orders',m:''}],
+i:[{id:'i1',t:'Women earn a steady income of their own'}]},
+links:[['p1','a1'],['p1','a2'],['p1','a3'],['a1','o1'],['a2','o2'],['o1','c1'],['o2','c2'],['c1','i1'],['c2','i1']],
+as:[{id:'s1',t:'There is enough demand for their work'},{id:'s2',t:'Shops will pay a fair price'},{id:'s3',t:'Families will support the women'}]};
+
+/* Every visit saves a draft, so a returning browser may hold an earlier sample nobody edited: spot those by checksum and show the current one instead. */
+const OLD_SAMPLES=[776432273,-162189712];
+const sum32=t=>{let h=0;for(const c of t)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h};
+const isOldSample=s=>!!s?.s&&OLD_SAMPLES.includes(sum32(JSON.stringify({...s,lang:'en'})));
 
 const $=id=>document.getElementById(id);
 const board=$('board');
@@ -1106,7 +1113,7 @@ async function boot(d){
   let s=d&&d.state;
   if(!s){const h=location.hash.slice(1);if(h)s=await unpack(h)}
   const fromLink=!!s;
-  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(isOldSample(s))s={...SAMPLE,lang:s.lang}}
   state=norm(s||SAMPLE);
   /* the Hindi page (/hi/) opens in Hindi unless a shared link says otherwise */
   if(!fromLink&&PAGE_LANG!=='en'&&T[PAGE_LANG])state.lang=PAGE_LANG;cur=JSON.stringify(state);lastHash=location.hash.slice(1);
