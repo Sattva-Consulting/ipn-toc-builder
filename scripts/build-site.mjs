@@ -7,7 +7,7 @@
 // URLs don't compete with the real site in search results.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, rmSync } from 'node:fs';
 
-const DEFAULT_SITE = 'https://sattva-consulting.github.io/ipn-toc-builder'; // the address written in toc-builder.html
+const DEFAULT_SITE = 'https://toc-builder.indiapartnernetwork.org'; // the address written in toc-builder.html
 const SITE = (process.env.SITE_URL || DEFAULT_SITE).replace(/\/+$/, '');
 const BRANCH = process.env.BRANCH || 'main';
 const PREVIEW = BRANCH !== 'main';
