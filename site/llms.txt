@@ -14,9 +14,10 @@ Key facts:
 ## Pages
 
 - [Theory of Change Builder (English)]({{SITE}}/): the tool, opening with a marked sample programme, followed by an explainer and FAQs.
-- [थ्योरी ऑफ़ चेंज बिल्डर (Hindi)]({{SITE}}/hi/): the same tool with a Hindi interface and explainer.
+- [थ्योरी ऑफ चेंज बिल्डर (Hindi)]({{SITE}}/hi/): the same tool with a Hindi interface and explainer.
 
 ## Learn more
 
+- [Theory of Change Starter Kit (IPN)](https://starterkit.indiapartnernetwork.org/theory-of-change/): a short, free guide for NGOs, in English and Hindi, with an article, a video and a quiz.
 - [Understanding Theory of Change (IPN resource)](https://www.indiapartnernetwork.org/wp/resources/understanding-theory-of-change-toc/): IPN's introduction to what a Theory of Change is and how to write one.
 - [India Partner Network](https://www.indiapartnernetwork.org/): a multilingual digital platform for NGO capacity building, with knowledge resources, assessments, events and service partners.
