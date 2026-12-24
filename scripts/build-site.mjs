@@ -31,13 +31,13 @@ if (PREVIEW) en = swap(en, '<meta name="robots" content="index,follow,max-image-
 let hi = en;
 const HI = [
   ['<html lang="en">', '<html lang="hi">'],
-  ['<title>Free Theory of Change (ToC) Builder for NGOs | IPN</title>', '<title>मुफ़्त थ्योरी ऑफ़ चेंज (ToC) बिल्डर, NGO के लिए | IPN</title>'],
+  ['<title>Free Theory of Change (ToC) Builder for NGOs | IPN</title>', '<title>मुफ़्त थ्योरी ऑफ चेंज (ToC) बिल्डर, NGO के लिए | IPN</title>'],
   ['<meta name="description" content="Draw your NGO’s Theory of Change in five lanes, from the problem to long-term impact, with checks that point out gaps. Free, no sign-up, in English and Hindi. Share it as a link or download it as PDF, PowerPoint or Word.">',
-   '<meta name="description" content="समस्या से दीर्घकालिक प्रभाव तक, पाँच पंक्तियों में अपनी संस्था की थ्योरी ऑफ़ चेंज बनाएँ, और कमियाँ जाँचें। मुफ़्त, बिना साइन-अप, हिंदी और अंग्रेज़ी में। लिंक से साझा करें या PDF, PowerPoint और Word में डाउनलोड करें।">'],
+   '<meta name="description" content="समस्या से इम्पैक्ट तक, पाँच पंक्तियों में अपनी संस्था की थ्योरी ऑफ चेंज बनाएँ, और कमियाँ जाँचें। मुफ़्त, बिना साइन-अप, हिंदी और अंग्रेज़ी में। लिंक से साझा करें या PDF, PowerPoint और Word में डाउनलोड करें।">'],
   [`<link rel="canonical" href="${SITE}/">`, `<link rel="canonical" href="${SITE}/hi/">`],
-  ['<meta property="og:title" content="Free Theory of Change (ToC) Builder for NGOs">', '<meta property="og:title" content="मुफ़्त थ्योरी ऑफ़ चेंज (ToC) बिल्डर, NGO के लिए">'],
+  ['<meta property="og:title" content="Free Theory of Change (ToC) Builder for NGOs">', '<meta property="og:title" content="मुफ़्त थ्योरी ऑफ चेंज (ToC) बिल्डर, NGO के लिए">'],
   ['<meta property="og:description" content="Map your programme from problem to impact, with checks for gaps. No sign-up. English and Hindi. Share as a link or download as PDF, PowerPoint or Word.">',
-   '<meta property="og:description" content="समस्या से प्रभाव तक अपने कार्यक्रम का नक्शा बनाएँ और कमियाँ जाँचें। बिना साइन-अप, हिंदी और अंग्रेज़ी में। लिंक से साझा करें या PDF, PowerPoint और Word में डाउनलोड करें।">'],
+   '<meta property="og:description" content="समस्या से इम्पैक्ट तक अपने कार्यक्रम का नक्शा बनाएँ और कमियाँ जाँचें। बिना साइन-अप, हिंदी और अंग्रेज़ी में। लिंक से साझा करें या PDF, PowerPoint और Word में डाउनलोड करें।">'],
   [`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${SITE}/hi/">`],
   ['<meta property="og:locale" content="en_IN">\n<meta property="og:locale:alternate" content="hi_IN">', '<meta property="og:locale" content="hi_IN">\n<meta property="og:locale:alternate" content="en_IN">'],
   ['<section id="about" class="about band" data-show="en">', '<section id="about" class="about band" data-show="hi">'],
