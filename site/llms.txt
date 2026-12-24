@@ -8,7 +8,7 @@ Key facts:
 - Where data lives: the whole Theory of Change is stored in the page link (compressed into the part after #) and as a draft in the user's own browser. Nothing is kept on a server. Anyone with the link can open a copy, so users should keep beneficiaries' names and personal details out.
 - Sharing: "Copy link to ToC" copies a link that can be sent over WhatsApp or email. Whoever opens it gets their own editable copy.
 - Downloads: one-page PDF, an editable PowerPoint slide with linked arrows, a Word document, and a PNG image.
-- Guidance, not generation: the tool asks a guiding question for each lane and checks for gaps (empty lanes, cards that lead nowhere, outputs or outcomes without a measure, no assumptions). It does not write content for the user.
+- Guidance, not generation: the tool asks a guiding question for each lane and checks for gaps (a missing programme or organisation name, empty lanes, cards that lead nowhere, outputs or outcomes without a measure, no assumptions). It does not write content for the user.
 - Languages: English and Hindi interface; cards can be written in any language.
 
 ## Pages
