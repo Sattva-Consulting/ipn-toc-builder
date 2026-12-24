@@ -346,6 +346,8 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 .msg.lnk{justify-content:center;text-align:center;color:#b3001b;font-weight:500}
 .msg button{border-color:var(--org);font-weight:500;min-height:38px}
 .msg.gd{position:sticky;top:0;z-index:6}
+.msg .next{background:var(--org);color:#1d1200;font-weight:600}
+.msg .next[aria-disabled=true]{background:none;border-color:var(--line);color:var(--mute);font-weight:500}
 .msg .hide{border-color:transparent;text-decoration:underline}
 .num{display:none;place-items:center;width:24px;height:24px;border-radius:50%;background:#0d487f;color:#fff;font:600 14px/1 Rubik,system-ui,sans-serif;margin-right:8px;vertical-align:2px}
 .guide .num{display:inline-grid}
@@ -355,7 +357,7 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 .lane{position:relative}
 .nx{box-shadow:inset 0 0 0 3px var(--org)}
 .pane.nx{box-shadow:0 0 0 10px var(--bg),0 0 0 13px var(--org);border-radius:2px}
-.lane.nx::before{content:attr(data-nx);position:absolute;top:-16px;left:12px;background:var(--org);color:#1d1200;font-size:13px;font-weight:600;line-height:1;border-radius:99px;padding:6px 12px}
+.lane.nx:not(.fin)::before{content:attr(data-nx);position:absolute;top:-16px;left:12px;background:var(--org);color:#1d1200;font-size:13px;font-weight:600;line-height:1;border-radius:99px;padding:6px 12px}
 main{padding-top:20px;padding-bottom:8px}
 #board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:26px;overflow-x:auto;padding-bottom:14px;max-width:1400px;margin:auto}
 #wires{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
@@ -592,9 +594,10 @@ hint:{p:'Who is affected, and what is going wrong for them',a:'Trainings, servic
 add:'Add card',measure:'How you’ll measure it',mPh:'Indicator or source of evidence',link:'Leads to…',done:'Done',linkHere:'Link here',linked:'Linked',del:'Delete',empty:'(empty card)',
 linking:(t,l)=>`Choose what “${t}” leads to in ${l}.`,
 sampleNote:'<span class="smp">This is a <b>sample programme</b> for illustration.</span> Press <b>New</b> to start creating your own.',
-stepN:(n,m)=>`Step ${n} of ${m}: `,stepGo:l=>`Go to ${l}`,stepHide:'Hide steps',stepNext:'Do this next',stepSee:'See Checks',
+stepN:(n,m)=>`Step ${n} of ${m}: `,stepGo:l=>`Go to ${l}`,stepHide:'Hide steps',stepNow:'Do this now',stepNext:l=>`Next: ${l} →`,stepSee:'See Checks',
 steps:{p:['name the people and the problem.','Be specific about who is affected.'],i:['jump to the end.','What lasting change do you want for these people? Write it under Impact, then work backwards.'],c:['ask what must change first.','These are your outcomes. Three to five is plenty.'],o:['ask what you must deliver.','Each output should lead to at least one outcome.'],a:['list what you will do.','Then use “Leads to…” to link your cards.'],as:['question every link.','Add your assumptions: “This will only work if…”']},
 stepM:['say how you’ll measure it.','Add an indicator or a source of evidence to each card here.'],
+stepOk:['done.','Add more here if you need to, or press Next.'],
 stepsDone:['All six steps have something in them.','Look at Checks to find any gaps.'],
 asHead:'Assumptions',asQ:'For each link, finish this sentence: <b>“This will only work if…”</b>',asPh:'e.g. families can spare girls’ time after school',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption: “This will only work if…”',cGood:'Every step connects, and every change has a measure.',
@@ -611,9 +614,10 @@ hint:{p:'कौन प्रभावित है, और उनके सा�
 add:'कार्ड जोड़ें',measure:'इसे कैसे मापेंगे',mPh:'संकेतक या प्रमाण का स्रोत',link:'आगे जोड़ें…',done:'हो गया',linkHere:'यहाँ जोड़ें',linked:'जुड़ा है',del:'हटाएँ',empty:'(खाली कार्ड)',
 linking:(t,l)=>`चुनें कि “${t}” से ${l} में क्या निकलता है।`,
 sampleNote:'<span class="smp">यह उदाहरण के लिए एक <b>नमूना कार्यक्रम</b> है।</span> अपना बनाना शुरू करने के लिए <b>“नया”</b> दबाएँ।',
-stepN:(n,m)=>`कदम ${n}/${m}: `,stepGo:l=>`${l} पर जाएँ`,stepHide:'कदम छिपाएँ',stepNext:'अब यह करें',stepSee:'जाँच देखें',
+stepN:(n,m)=>`कदम ${n}/${m}: `,stepGo:l=>`${l} पर जाएँ`,stepHide:'कदम छिपाएँ',stepNow:'अब यह करें',stepNext:l=>`आगे: ${l} →`,stepSee:'जाँच देखें',
 steps:{p:['लोग और समस्या तय करें।','साफ़-साफ़ लिखें कि दिक्कत किसे है।'],i:['अब अंत पर जाएँ।','इन लोगों के लिए आप कौन सा स्थायी बदलाव चाहते हैं? उसे इम्पैक्ट में लिखें, फिर पीछे की ओर बढ़ें।'],c:['पूछें कि उससे पहले क्या बदलना चाहिए।','ये आपके आउटकम हैं। तीन से पाँच काफ़ी हैं।'],o:['पूछें कि आपको क्या देना होगा।','हर आउटपुट किसी न किसी आउटकम तक ले जाना चाहिए।'],a:['लिखें कि आप क्या करेंगे।','फिर “आगे जोड़ें…” से अपने कार्ड जोड़ें।'],as:['हर कड़ी पर सवाल करें।','अपनी मान्यताएँ जोड़ें: “यह तभी होगा जब…”']},
 stepM:['लिखें कि इसे कैसे मापेंगे।','यहाँ के हर कार्ड में संकेतक या प्रमाण का स्रोत जोड़ें।'],
+stepOk:['पूरा हुआ।','ज़रूरत हो तो यहाँ और जोड़ें, या “आगे” दबाएँ।'],
 stepsDone:['सभी छह कदमों में कुछ लिखा जा चुका है।','कमियाँ देखने के लिए “जाँच” देखें।'],
 asHead:'मान्यताएँ',asQ:'हर कड़ी के लिए यह वाक्य पूरा करें: <b>“यह तभी होगा जब…”</b>',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दें',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें: “यह तभी होगा जब…”',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
@@ -756,16 +760,20 @@ const stepList=k=>k==='as'?state.as:state.lanes[k];
 const noMeasure=k=>hasM(k)?stepList(k).find(c=>c.t.trim()&&!c.m.trim()):undefined;
 const stepDone=k=>stepList(k).some(c=>c.t.trim())&&!noMeasure(k);
 const nextStep=()=>STEPS.find(k=>!stepDone(k));
+/* The step on show. It stays put, even once done, until the person presses Next or starts work in another lane. */
+let step=null;
 function renderGuide(){
-  const g=!!state.g,nx=g&&nextStep();
+  const g=!!state.g;
+  if(!g)step=null;else if(!step)step=nextStep()||null;
   document.body.classList.toggle('guide',g);
   STEPS.forEach((k,i)=>{
     const el=k==='as'?$('asPane'):board.querySelector(`.lane[data-k=${k}]`),n=el.querySelector('.num'),ok=g&&stepDone(k);
-    n.textContent=g?(ok?'✓':i+1):'';n.classList.toggle('ok',ok);el.classList.toggle('nx',k===nx);el.dataset.nx=tr().stepNext;
+    n.textContent=g?(ok?'✓':i+1):'';n.classList.toggle('ok',ok);el.classList.toggle('nx',g&&k===step);el.classList.toggle('fin',ok);el.dataset.nx=tr().stepNow;
   });
   msg();
 }
 function goStep(k){
+  step=k==='ch'?null:k;renderGuide();
   if(k==='ch'){$('chPane').scrollIntoView({behavior:'smooth',block:'center'});return}
   const list=stepList(k),nm=noMeasure(k);
   let c=nm||list.find(c=>!c.t.trim());
@@ -803,13 +811,22 @@ function renderChecks(){
 function renderAs(){
   const x=tr();
   $('as').innerHTML=state.as.map(a=>`<li data-id="${a.id}"><input id="a-${a.id}" enterkeyhint="next" value="${esc(a.t)}" placeholder="${esc(x.asPh)}" aria-label="${esc(x.asHead)}"><button data-del aria-label="${esc(x.del)}" title="${esc(x.del)}">×</button></li>`).join('');
+  if(state.g)renderGuide();
 }
 function msg(){
   const x=tr(),m=$('msg');
   m.classList.remove('lnk','gd');
   if(linking){const[c,k]=find(linking);m.innerHTML=`<span>${esc(x.linking(snip(c?.t),x.lane[L[L.indexOf(k)+1]]))}</span><button data-done>${esc(x.done)}</button>`;m.classList.add('lnk');m.hidden=false}
-  else if(state.g){const k=nextStep(),d=!k?x.stepsDone:noMeasure(k)?x.stepM:x.steps[k];
-    m.innerHTML=`<span><b>${k?esc(x.stepN(STEPS.indexOf(k)+1,STEPS.length)):''}${esc(d[0])}</b> <span class="more">${esc(d[1])}</span></span><button data-go="${k||'ch'}">${esc(k?x.stepGo(k==='as'?x.asHead:x.lane[k]):x.stepSee)}</button><button class="hide" data-hide>${esc(x.stepHide)}</button>`;m.classList.add('gd');m.hidden=false}
+  else if(state.g){
+    const k=step,name=k=>k==='as'?x.asHead:k?x.lane[k]:x.chHead,ok=k&&stepDone(k),nm=k&&noMeasure(k),btn=(go,cls,label,off)=>`<button data-go="${go}" class="${cls}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
+    /* the words change only once the person leaves a box, not mid-sentence */
+    const at=document.activeElement,inM=at.dataset.f==='m'&&at.closest('.lane')?.dataset.k===k,inBox=at.matches('textarea,input')&&(at.closest('.lane')?.dataset.k||(at.closest('#as')&&'as'))===k;
+    const d=!k?x.stepsDone:inM||(nm&&at!==$('t-'+nm.id))?x.stepM:ok&&!inBox?x.stepOk:x.steps[k];
+    /* no card yet: go and open one. Card open: Next, greyed until the step is filled in; pressing it early goes to the box that is still empty. */
+    const b=!k?btn('ch','next',x.stepSee):!stepList(k).length?btn(k,'next',x.stepGo(name(k))):btn(ok?nextStep()||'ch':k,'next',x.stepNext(name(STEPS.find(j=>j!==k&&!stepDone(j)))),!ok);
+    const h=`<span><b>${k?esc(x.stepN(STEPS.indexOf(k)+1,STEPS.length)):''}${esc(d[0])}</b> <span class="more">${esc(d[1])}</span></span>${b}<button class="hide" data-hide>${esc(x.stepHide)}</button>`;
+    if(m._h!==h||!m.querySelector('[data-hide]')){m.innerHTML=h;m._h=h}
+    m.classList.add('gd');m.hidden=false}
   else if(state.s){m.innerHTML=`<span>${x.sampleNote}</span>`;m.hidden=false}
   else{m.hidden=true;m.innerHTML=''}
 }
@@ -824,7 +841,7 @@ board.addEventListener('input',e=>{
   if(cap&&w.length>cap){el.value=w.slice(0,cap).join('').trimEnd();toast(tr().wordCap.replace('{n}',cap))}
   c[el.dataset.f]=el.value;
   size(el);
-  draw();changed(true);renderChecks();
+  draw();changed(true);renderChecks();if(state.g)renderGuide();
 });
 board.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -834,13 +851,16 @@ board.addEventListener('click',e=>{
   if(t.hasAttribute('data-link')){linking=linking===id?null:id;render();board.querySelector(`[data-id="${id}"] [data-link]`)?.focus();return}
   if(t.hasAttribute('data-tgl')){const i=state.links.findIndex(l=>l[0]===linking&&l[1]===id);if(i<0)state.links.push([linking,id]);else state.links.splice(i,1);changed();render();board.querySelector(`[data-id="${id}"] .tgl`)?.focus()}
 });
+/* starting work in another lane once this step is done moves the guide on too */
+const follow=e=>{const k=e.target.closest('.lane')?.dataset.k||'as';if(state.g&&step&&k!==step&&e.target.matches('textarea,input')&&stepDone(step)){step=nextStep()||null;settle()}};
+board.addEventListener('focusin',follow);$('as').addEventListener('focusin',follow);
 board.addEventListener('focusin',e=>{focusId=e.target.closest('.card')?.dataset.id||null;draw()});
 board.addEventListener('focusout',()=>{focusId=null;requestAnimationFrame(settle)});
 $('as').addEventListener('focusout',()=>requestAnimationFrame(settle));
 $('msg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('done' in b.dataset){linking=null;render()}else if('hide' in b.dataset){delete state.g;changed();render()}else if(b.dataset.go)goStep(b.dataset.go)});
 $('title').addEventListener('input',e=>{state.t=e.target.value;changed(true)});
 $('org').addEventListener('input',e=>{state.org=e.target.value;changed(true)});
-$('as').addEventListener('input',e=>{const li=e.target.closest('li'),a=li&&state.as.find(a=>a.id===li.dataset.id);if(a){a.t=e.target.value;changed(true);renderChecks()}});
+$('as').addEventListener('input',e=>{const li=e.target.closest('li'),a=li&&state.as.find(a=>a.id===li.dataset.id);if(a){a.t=e.target.value;changed(true);renderChecks();if(state.g)renderGuide()}});
 $('as').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.closest('li').dataset.id;state.as=state.as.filter(a=>a.id!==id);changed();renderAs();renderChecks()});
 $('addA').addEventListener('click',()=>{const a={id:uid(),t:''};state.as.push(a);changed();renderAs();renderChecks();$('a-'+a.id)?.focus()});
 /* Enter keeps this assumption and opens the next one; isComposing leaves Hindi keyboards to finish a word first */
@@ -856,7 +876,7 @@ $('as').addEventListener('keydown',e=>{
 $('undo').addEventListener('click',undo);
 $('redo').addEventListener('click',redo);
 $('lang').addEventListener('click',()=>{state=localSample({...state,lang:state.lang==='en'?'hi':'en'});changed();render()});
-$('newb').addEventListener('click',()=>{state=norm({lang:state.lang,g:1});linking=null;changed();render();toast(tr().newMsg);$('title').focus()});
+$('newb').addEventListener('click',()=>{state=norm({lang:state.lang,g:1});step=linking=null;changed();render();toast(tr().newMsg);$('title').focus()});
 $('sample').addEventListener('click',()=>{state=sampleIn(state.lang);linking=null;changed();render()});
 
 /* ---------- Copy link: built from where the page runs ---------- */
