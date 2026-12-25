@@ -162,6 +162,14 @@
     },
     {
      "@type": "Question",
+     "name": "Can I stop and carry on later, or keep versions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Press “Save a working copy” to download a file, and “Open a saved copy” to go on from it, on any computer or phone. Each file has the date and time in its name, so you can keep as many versions as you like. Word, PDF, PowerPoint, Excel and image downloads can’t be opened here again."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Can I use it in Hindi?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -229,6 +237,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "हाँ। “ToC का लिंक कॉपी करें” दबाएँ और लिंक WhatsApp या ईमेल में चिपकाएँ। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी। बदलाव साझा करने के लिए नया लिंक वापस भेजें।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "क्या मैं बाद में आगे काम कर सकता/सकती हूँ, या अलग-अलग रूप रख सकता/सकती हूँ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "हाँ। “वर्किंग कॉपी सहेजें” दबाकर फ़ाइल डाउनलोड करें, और “सहेजी हुई कॉपी खोलें” दबाकर किसी भी कंप्यूटर या फ़ोन पर वहीं से आगे बढ़ें। हर फ़ाइल के नाम में तारीख और समय होता है, इसलिए आप जितने चाहें उतने रूप रख सकते हैं। Word, PDF, PowerPoint, Excel और तस्वीर वाली फ़ाइलें यहाँ दोबारा नहीं खुलतीं।"
      }
     },
     {
@@ -354,7 +370,9 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
 #title:hover,#org:hover{background-color:#fff}
 #title:focus,#org:focus{outline:none;background-color:#fff;box-shadow:0 0 0 2px #fccd38}
 #title::placeholder,#org::placeholder{color:#5f7f9f}
-.bar{display:flex;flex-wrap:wrap;gap:6px}
+.bar{display:grid;gap:6px;justify-items:end}
+.bar div{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:760px){.bar{justify-items:start}}
 .bar button{color:#fff;border-color:#3f6f9d}
 .bar button:hover{background:#1a5b96}
 .bar button:disabled{opacity:.45;cursor:default;background:none}
@@ -387,12 +405,18 @@ button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transpa
       <input id="org" placeholder="Organisation name" aria-label="Organisation">
     </div>
     <div class="bar">
+     <div>
       <button id="undo" data-i="undo" disabled>Undo</button>
       <button id="redo" data-i="redo" disabled>Redo</button>
       <button id="newb" data-i="newb">New</button>
       <button id="sample" data-i="sample">Sample</button>
+      <button id="openW" data-i="openW">Open a saved copy</button>
+     </div>
+     <div>
+      <button id="saveW" data-i="saveW">Save a working copy</button>
       <button id="link" data-i="copyLink">Copy link to ToC</button>
       <button id="dl" data-i="dl">Download</button>
+     </div>
     </div>
   </div>
 </section>
@@ -495,7 +519,7 @@ main{padding-top:20px;padding-bottom:8px}
       <ul id="checks"></ul>
     </div>
   </div>
-  <div class="note" data-h="note">This app is <b>private by default</b>. Nothing you write is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li></ul></div>
+  <div class="note" data-h="note">This app is <b>private by default</b>. Nothing you write is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li><li>A working copy you save is a file on your own device. Opening it here doesn’t upload it, but anyone you send it to can read it.</li></ul></div>
   <details class="stats">
     <summary data-i="statsHead">What this page counts</summary>
     <p data-i="stats">To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Amplitude also receives basic details of each visit, such as your device, language, approximate location and the site you came from. Nothing you type is sent, and neither is the link to your Theory of Change. This page uses IPN’s Amplitude analytics, which sets cookies shared with IPN’s other sites. If you have logged in to IPN in this browser, your visits may be linked to your IPN account.</p>
@@ -541,13 +565,14 @@ main{padding-top:20px;padding-bottom:8px}
     <li>Press “Leads to…” on a card to link it to what it causes in the next lane.</li>
     <li>For each output and outcome, say how you will measure it.</li>
     <li>List your assumptions, then work through the checks until the gaps are closed.</li>
-    <li>Press “Copy link to ToC” to share it, or “Download” to save it as a PDF, PowerPoint slide, Word document, Excel sheet or image.</li>
+    <li>Press “Copy link to ToC” to share it, or “Download” to save it as a PDF, PowerPoint slide, Word document, Excel sheet or image. To go on working later, press “Save a working copy”.</li>
   </ol>
 
   <h2>Questions</h2>
   <details><summary>Is it free? Do I need an account?</summary><p>It is free and there is no sign-up. Open the page and start writing.</p></details>
   <details><summary>Where is my Theory of Change saved?</summary><p>In the page’s link, and as a draft in your own browser. It is not stored in an account or on a server. Anyone who has the link can open a copy, so share it only with people who should see it.</p></details>
   <details><summary>Can I share it with my team on WhatsApp?</summary><p>Yes. Press “Copy link to ToC” and paste the link into WhatsApp or email. Whoever opens it gets their own copy to edit. To share changes, send the new link back.</p></details>
+  <details><summary>Can I stop and carry on later, or keep versions?</summary><p>Yes. Press “Save a working copy” to download a file, and “Open a saved copy” to go on from it, on any computer or phone. Each file has the date and time in its name, so you can keep as many versions as you like. Word, PDF, PowerPoint, Excel and image downloads can’t be opened here again.</p></details>
   <details><summary>Can I use it in Hindi?</summary><p>Yes. Choose “हिंदी” from the language list at the top of the page to switch the buttons, questions and checks to Hindi. You can write your cards in any language.</p></details>
   <details><summary>What can I download?</summary><p>A one-page PDF, a PowerPoint slide with shapes and arrows you can edit, a Word document with each lane as a section, an Excel sheet with a column for each lane, and a PNG image for WhatsApp.</p></details>
   <details><summary>How is a Theory of Change different from a logframe?</summary><p>A Theory of Change shows the chain from activities to impact and why you expect each step to lead to the next. A logframe (logical framework) is a table that sets indicators, targets and sources of evidence for each level. Many teams write the Theory of Change first and build the logframe from its outputs and outcomes.</p></details>
@@ -573,13 +598,14 @@ main{padding-top:20px;padding-bottom:8px}
     <li>किसी कार्ड पर “आगे जोड़ें…” दबाकर उसे अगली पंक्ति के उस कार्ड से जोड़ें जो उससे निकलता है।</li>
     <li>हर आउटपुट और आउटकम के लिए लिखें कि आप उसे कैसे मापेंगे।</li>
     <li>अपनी मान्यताएँ लिखें, फिर जाँच सूची की कमियाँ एक-एक करके पूरी करें।</li>
-    <li>साझा करने के लिए “ToC का लिंक कॉपी करें” दबाएँ, या “डाउनलोड” दबाकर PDF, PowerPoint स्लाइड, Word दस्तावेज़, Excel शीट या तस्वीर के रूप में सहेजें।</li>
+    <li>साझा करने के लिए “ToC का लिंक कॉपी करें” दबाएँ, या “डाउनलोड” दबाकर PDF, PowerPoint स्लाइड, Word दस्तावेज़, Excel शीट या तस्वीर के रूप में सहेजें। बाद में आगे काम करने के लिए “वर्किंग कॉपी सहेजें” दबाएँ।</li>
   </ol>
 
   <h2>सवाल-जवाब</h2>
   <details><summary>क्या यह मुफ़्त है? क्या खाता बनाना पड़ेगा?</summary><p>यह मुफ़्त है और कोई साइन-अप नहीं है। पेज खोलें और लिखना शुरू करें।</p></details>
   <details><summary>मेरी थ्योरी ऑफ चेंज कहाँ सहेजी जाती है?</summary><p>पेज के लिंक में, और आपके अपने ब्राउज़र में ड्राफ़्ट के रूप में। यह किसी खाते या सर्वर पर नहीं रखी जाती। जिसके पास लिंक है वह इसकी प्रति खोल सकता है, इसलिए इसे सिर्फ़ उन्हीं से साझा करें जिन्हें यह देखनी चाहिए।</p></details>
   <details><summary>क्या मैं इसे WhatsApp पर अपनी टीम से साझा कर सकता/सकती हूँ?</summary><p>हाँ। “ToC का लिंक कॉपी करें” दबाएँ और लिंक WhatsApp या ईमेल में चिपकाएँ। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी। बदलाव साझा करने के लिए नया लिंक वापस भेजें।</p></details>
+  <details><summary>क्या मैं बाद में आगे काम कर सकता/सकती हूँ, या अलग-अलग रूप रख सकता/सकती हूँ?</summary><p>हाँ। “वर्किंग कॉपी सहेजें” दबाकर फ़ाइल डाउनलोड करें, और “सहेजी हुई कॉपी खोलें” दबाकर किसी भी कंप्यूटर या फ़ोन पर वहीं से आगे बढ़ें। हर फ़ाइल के नाम में तारीख और समय होता है, इसलिए आप जितने चाहें उतने रूप रख सकते हैं। Word, PDF, PowerPoint, Excel और तस्वीर वाली फ़ाइलें यहाँ दोबारा नहीं खुलतीं।</p></details>
   <details><summary>क्या मैं इसे हिंदी में इस्तेमाल कर सकता/सकती हूँ?</summary><p>हाँ। पेज के ऊपर भाषा की सूची से “English” या “हिंदी” चुनें। बटन, सवाल और जाँच उसी भाषा में दिखेंगे। कार्ड आप किसी भी भाषा में लिख सकते हैं।</p></details>
   <details><summary>मैं क्या डाउनलोड कर सकता/सकती हूँ?</summary><p>एक पेज का PDF, बदलने लायक आकृतियों और तीरों वाली PowerPoint स्लाइड, हर पंक्ति को अलग खंड में रखने वाला Word दस्तावेज़, पाँचों हिस्सों को अलग-अलग कॉलम में दिखाने वाली Excel शीट, और WhatsApp के लिए PNG तस्वीर।</p></details>
   <details><summary>थ्योरी ऑफ चेंज और लॉगफ़्रेम में क्या फ़र्क है?</summary><p>थ्योरी ऑफ चेंज गतिविधियों से इम्पैक्ट तक की कड़ी दिखाती है और बताती है कि हर कदम से अगला कदम क्यों निकलेगा। लॉगफ़्रेम (लॉजिकल फ़्रेमवर्क) एक तालिका है जो हर स्तर के लिए संकेतक, लक्ष्य और प्रमाण के स्रोत तय करती है। कई टीमें पहले थ्योरी ऑफ चेंज लिखती हैं और फिर उसके आउटपुट और आउटकम से लॉगफ़्रेम बनाती हैं।</p></details>
@@ -591,8 +617,8 @@ main{padding-top:20px;padding-bottom:8px}
 </section>
 
 <style>
-#sh{position:fixed;inset:0;background:rgb(5 15 30/.55);display:grid;place-items:center;padding:16px;z-index:20}
-#sh[hidden]{display:none}
+#sh,#wc{position:fixed;inset:0;background:rgb(5 15 30/.55);display:grid;place-items:center;padding:16px;z-index:20}
+#sh[hidden],#wc[hidden]{display:none}
 .dlg{background:var(--bg);color:var(--ink);border-radius:14px;max-width:560px;width:100%;padding:22px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
 .dlg h2{margin:0 0 6px;font:700 22px/1.25 Merriweather,Georgia,serif;color:var(--nv)}
 .dlg h3{font:600 16px/1.3 Rubik,system-ui,sans-serif;margin:22px 0 8px}
@@ -616,13 +642,23 @@ main{padding-top:20px;padding-bottom:8px}
 .dlg .open{background:var(--sun);color:var(--ink);border-radius:8px;padding:10px 14px}
 .dlg .open[hidden]{display:none}
 .dlg .end{display:flex;justify-content:flex-end;margin-top:8px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#13233a;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100% - 32px)}
+#wcBtns{flex-wrap:wrap;gap:8px;margin-top:16px}
+#wc .file{background:var(--sky);color:var(--ink);border-radius:8px;padding:10px 14px;overflow-wrap:anywhere;font-weight:500}
+#wc .two{margin:0 0 14px;display:grid;gap:8px}
+#wc .two div{background:var(--sky);border-radius:8px;padding:8px 14px}
+#wc dt{font-size:14px;color:var(--mute)}
+#wc dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+#wc dd span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+#wcErr{color:#d0452f!important;font-weight:500}
+#wcErr:empty{display:none}
+@media(max-width:480px){#wcBtns{flex-direction:column-reverse;flex-wrap:nowrap}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#13233a;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:30;width:max-content;max-width:calc(100% - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="sh" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shHead" aria-describedby="openCh">
     <h2 id="shHead" data-i="dlHead">Download this Theory of Change</h2>
-    <p data-i="dlBody">Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.</p>
+    <p data-i="dlBody">Save a copy to print, present or send. These are finished copies that can’t be opened here again. To go on editing later, use “Save a working copy”.</p>
     <p id="openCh" class="open" hidden></p>
     <div class="fmts">
       <button data-fmt="pdf"><b data-i="fPdf">PDF</b><span data-i="fPdfD">For printing and email</span></button>
@@ -637,6 +673,15 @@ main{padding-top:20px;padding-bottom:8px}
     <div class="end"><button id="shClose" class="sec" data-i="close">Close</button></div>
   </div>
 </div>
+<div id="wc" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="wcHead">
+    <h2 id="wcHead"></h2>
+    <div id="wcBody"></div>
+    <p id="wcErr" role="status"></p>
+    <div id="wcBtns" class="end"></div>
+  </div>
+</div>
+<input id="wcFile" type="file" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -663,10 +708,15 @@ stepOk:['done.','Add more here if you need to, or press Next.'],
 stepsDone:['All six steps have something in them.','Look at Checks to find any gaps.'],
 asHead:'Assumptions',asQ:'For each link, finish this sentence: <b>“This will only work if…”</b>',asPh:'e.g. families can spare girls’ time after school',addA:'Add assumption',
 chHead:'Checks',cSum:(n,m)=>`${n} of ${m} checks pass`,cOpen:n=>`${n} ${n===1?'check is':'checks are'} still open. See the Checks list on this page.`,cTitle:'Write your programme’s name at the top of the page.',cOrg:'Write your organisation’s name at the top of the page.',cEmpty:l=>`Add at least one card to ${l}.`,cNext:(t,l)=>`“${t}” doesn’t lead to anything in ${l} yet.`,cPrev:t=>`Nothing leads to “${t}” yet.`,cMeasure:t=>`Say how you’ll measure “${t}”.`,cAs:'List at least one assumption: “This will only work if…”',cGood:'Every step connects, and every change has a measure.',
-note:'This app is <b>private by default</b>. Nothing you write is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li></ul>',
+note:'This app is <b>private by default</b>. Nothing you write is kept on a server or in an account.<ul><li>Your Theory of Change is stored in this page’s link, not in an account or database. Your latest draft is also kept in this browser.</li><li>Your browser might save the link in its history, of course. Use incognito mode if you don’t want that.</li><li>A working copy you save is a file on your own device. Opening it here doesn’t upload it, but anyone you send it to can read it.</li></ul>',
 statsHead:'What this page counts',stats:'To learn whether the tool is useful, this page counts only visits and clicks on “Copy link to ToC” and “Download”. Amplitude also receives basic details of each visit, such as your device, language, approximate location and the site you came from. Nothing you type is sent, and neither is the link to your Theory of Change. This page uses IPN’s Amplitude analytics, which sets cookies shared with IPN’s other sites. If you have logged in to IPN in this browser, your visits may be linked to your IPN account.',
-dlHead:'Download this Theory of Change',dlBody:'Save a copy to print, present or send. The file is a snapshot: keep this page’s link to go on editing.',fPdf:'PDF',fPdfD:'For printing and email',fPptx:'PowerPoint',fPptxD:'One editable slide with linked arrows',fDocx:'Word',fDocxD:'Editable text for proposals and reports',fXlsx:'Excel',fXlsxD:'A column for each lane, with measures and links',fPng:'Image (PNG)',fPngD:'For WhatsApp and presentations',
+dlHead:'Download this Theory of Change',dlBody:'Save a copy to print, present or send. These are finished copies that can’t be opened here again. To go on editing later, use “Save a working copy”.',fPdf:'PDF',fPdfD:'For printing and email',fPptx:'PowerPoint',fPptxD:'One editable slide with linked arrows',fDocx:'Word',fDocxD:'Editable text for proposals and reports',fXlsx:'Excel',fXlsxD:'A column for each lane, with measures and links',fPng:'Image (PNG)',fPngD:'For WhatsApp and presentations',
 dlPriv:'Keep beneficiaries’ names and personal details out of your Theory of Change.',making:'Preparing your file…',saved:'Your file is downloading.',declined:'Download cancelled.',busy:'Another download is waiting. Try again in a moment.',dlNa:'This view can’t save files. Press and hold the picture below (or right-click it) to save it.',dlFail:'Couldn’t make the file. Please try again.',
+saveW:'Save a working copy',openW:'Open a saved copy',cancel:'Cancel',
+wSaveBody:'This saves your Theory of Change as a file you can come back to. Keep it on your computer, in Drive or on WhatsApp, and save a new one whenever you want to keep a version.',wSaveHow:'To go on editing later, press <b>Open a saved copy</b> and choose this file. The files from <b>Download</b>, such as Word or PDF, can’t be opened here again.',wPriv:'Anyone who has the file can read it, so keep beneficiaries’ names and personal details out.',wSaveGo:'Save file',wName:'ToC working copy',wAbout:'A Theory of Change in progress. To open it, go to the address below, press “Open a saved copy” and choose this file.',
+wSaved:'Your working copy is downloading. Look for it in your Downloads folder.',wSaveNa:'This view can’t save files. Open the ToC Builder in your browser and try again.',
+wRepHead:'Replace what’s on screen?',wRepBody:'Your latest changes on screen aren’t in a saved copy yet.',wNow:'On screen now',wFile:'The copy you are opening',wWhen:d=>`Saved ${d}`,wRepSave:'Save mine first, then open',wRepGo:'Open without saving',
+wBadHead:'This file can’t be opened here',wBad:n=>`“${n}” isn’t a working copy from this app, or it is damaged.`,wBadHow:'Only a file made with <b>Save a working copy</b> can be opened. It has “ToC working copy” in its name. Word, PDF, PowerPoint, Excel and image downloads are finished copies.',wNewer:n=>`“${n}” was saved with a newer version of this app. Refresh this page and try again.`,wAgain:'Choose another file',wOpened:'Opened your saved copy. Undo brings back what was on screen.',
 wordCap:'Keep each card short: up to {n} words.',linkCopied:'Link copied. Anyone who opens it gets their own copy to edit.',foot:'Made with the IPN Theory of Change builder',sampleTag:'Sample for illustration',leadsTo:'Leads to',xlSheet:'Theory of Change',mapHead:'The map',close:'Close',
 copyFail:'Couldn’t copy. Select the text and copy it yourself.',newMsg:'Started a new Theory of Change. Undo brings the old one back.',opened:'Opened the Theory of Change from the link.',untitled:'Untitled programme'},
 hi:{navHome:'होम',navDonor:'डोनर कनेक्ट्स',navEvents:'इवेंट और अभियान',navRes:'संसाधन',navDir:'डायरेक्टरी',navAss:'असेसमेंट',navNew:'नया',login:'लॉगिन',signup:'साइन अप',menu:'मेन्यू',kick:'थ्योरी ऑफ चेंज (ToC) बिल्डर',whatToc:'ToC क्या है?',whatUrl:'https://starterkit.indiapartnernetwork.org/theory-of-change/hi/#learn',howVid:'▶ कैसे इस्तेमाल करें',titlePh:'अपने कार्यक्रम का नाम लिखें',orgPh:'संस्था का नाम',undo:'पूर्ववत',redo:'दोबारा',newb:'नया',sample:'नमूना',copyLink:'ToC का लिंक कॉपी करें',dl:'डाउनलोड',
@@ -684,9 +734,14 @@ stepsDone:['सभी छह कदमों में कुछ लिखा �
 asHead:'मान्यताएँ',asQ:'हर कड़ी के लिए यह वाक्य पूरा करें: <b>“यह तभी होगा जब…”</b>',asPh:'जैसे: परिवार लड़कियों को स्कूल के बाद समय दें',addA:'मान्यता जोड़ें',
 chHead:'जाँच',cSum:(n,m)=>`${m} में से ${n} जाँच पूरी`,cOpen:n=>`${n} जाँच अभी बाकी ${n===1?'है':'हैं'}। इस पेज पर “जाँच” की सूची देखें।`,cTitle:'पेज के ऊपर अपने कार्यक्रम का नाम लिखें।',cOrg:'पेज के ऊपर अपनी संस्था का नाम लिखें।',cEmpty:l=>`${l} में कम से कम एक कार्ड जोड़ें।`,cNext:(t,l)=>`“${t}” अभी ${l} में किसी से नहीं जुड़ा है।`,cPrev:t=>`“${t}” तक अभी कोई कड़ी नहीं पहुँचती।`,cMeasure:t=>`बताएँ कि “${t}” को कैसे मापेंगे।`,cAs:'कम से कम एक मान्यता लिखें: “यह तभी होगा जब…”',cGood:'हर कदम जुड़ा है, और हर बदलाव को मापने का तरीका तय है।',
 statsHead:'यह पेज क्या गिनता है',stats:'यह टूल कितना काम आ रहा है, यह जानने के लिए यह पेज केवल विज़िट और “ToC का लिंक कॉपी करें” व “डाउनलोड” पर क्लिक गिनता है। Amplitude को हर विज़िट की कुछ बुनियादी जानकारी भी मिलती है, जैसे आपका डिवाइस, भाषा, अनुमानित जगह और आप किस साइट से आए। आप जो लिखते हैं वह नहीं भेजा जाता, और न ही आपकी थ्योरी ऑफ चेंज का लिंक। यह पेज IPN के Amplitude एनालिटिक्स का इस्तेमाल करता है, जो ऐसी कुकी सेट करता है जिन्हें IPN की दूसरी साइटें भी इस्तेमाल करती हैं। अगर आपने इसी ब्राउज़र में IPN पर लॉगिन किया है, तो आपकी विज़िट आपके IPN खाते से जुड़ सकती हैं।',
-note:'यह ऐप <b>डिफ़ॉल्ट रूप से निजी</b> है। आप जो लिखते हैं, वह किसी सर्वर या खाते में नहीं रखा जाता।<ul><li>आपकी थ्योरी ऑफ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।</li><li>आपका ब्राउज़र यह लिंक अपनी हिस्ट्री में सहेज सकता है। अगर आप ऐसा नहीं चाहते, तो इनकॉग्निटो मोड इस्तेमाल करें।</li></ul>',
-dlHead:'यह थ्योरी ऑफ चेंज डाउनलोड करें',dlBody:'छापने, प्रस्तुत करने या भेजने के लिए एक प्रति सहेजें। फ़ाइल इस समय की तस्वीर है: आगे बदलाव के लिए इस पेज का लिंक रखें।',fPdf:'PDF',fPdfD:'छापने और ईमेल के लिए',fPptx:'पावरपॉइंट',fPptxD:'जुड़े तीरों वाली एक संपादन योग्य स्लाइड',fDocx:'वर्ड',fDocxD:'प्रस्ताव और रिपोर्ट के लिए संपादन योग्य टेक्स्ट',fXlsx:'एक्सेल',fXlsxD:'पाँचों हिस्से अलग-अलग कॉलम में, माप और कड़ियों के साथ',fPng:'तस्वीर (PNG)',fPngD:'व्हाट्सऐप और प्रस्तुति के लिए',
+note:'यह ऐप <b>डिफ़ॉल्ट रूप से निजी</b> है। आप जो लिखते हैं, वह किसी सर्वर या खाते में नहीं रखा जाता।<ul><li>आपकी थ्योरी ऑफ चेंज इस पेज के लिंक में रहती है, किसी खाते या डेटाबेस में नहीं। आपका ताज़ा ड्राफ़्ट इसी ब्राउज़र में भी रहता है।</li><li>आपका ब्राउज़र यह लिंक अपनी हिस्ट्री में सहेज सकता है। अगर आप ऐसा नहीं चाहते, तो इनकॉग्निटो मोड इस्तेमाल करें।</li><li>जो वर्किंग कॉपी आप सहेजते हैं, वह आपके अपने डिवाइस पर एक फ़ाइल है। यहाँ खोलने पर वह अपलोड नहीं होती, पर जिसे आप भेजेंगे वह उसे पढ़ सकता है।</li></ul>',
+dlHead:'यह थ्योरी ऑफ चेंज डाउनलोड करें',dlBody:'छापने, प्रस्तुत करने या भेजने के लिए एक प्रति सहेजें। ये तैयार प्रतियाँ हैं और यहाँ दोबारा नहीं खुलतीं। आगे बदलाव करने के लिए “वर्किंग कॉपी सहेजें” का इस्तेमाल करें।',fPdf:'PDF',fPdfD:'छापने और ईमेल के लिए',fPptx:'पावरपॉइंट',fPptxD:'जुड़े तीरों वाली एक संपादन योग्य स्लाइड',fDocx:'वर्ड',fDocxD:'प्रस्ताव और रिपोर्ट के लिए संपादन योग्य टेक्स्ट',fXlsx:'एक्सेल',fXlsxD:'पाँचों हिस्से अलग-अलग कॉलम में, माप और कड़ियों के साथ',fPng:'तस्वीर (PNG)',fPngD:'व्हाट्सऐप और प्रस्तुति के लिए',
 dlPriv:'लाभार्थियों के नाम और निजी जानकारी अपनी थ्योरी ऑफ चेंज में न लिखें।',making:'आपकी फ़ाइल तैयार हो रही है…',saved:'आपकी फ़ाइल डाउनलोड हो रही है।',declined:'डाउनलोड रद्द हुआ।',busy:'एक डाउनलोड पहले से रुका है। थोड़ी देर में फिर कोशिश करें।',dlNa:'यहाँ से फ़ाइल सहेजी नहीं जा सकती। नीचे की तस्वीर को दबाकर रखें (या राइट-क्लिक करें) और सहेजें।',dlFail:'फ़ाइल नहीं बन सकी। फिर से कोशिश करें।',
+saveW:'वर्किंग कॉपी सहेजें',openW:'सहेजी हुई कॉपी खोलें',cancel:'रद्द करें',
+wSaveBody:'इससे आपकी थ्योरी ऑफ चेंज एक फ़ाइल में सहेजी जाती है, जिस पर आप बाद में फिर काम कर सकते हैं। इसे अपने कंप्यूटर, Drive या WhatsApp पर रखें। जब भी कोई रूप सँभालकर रखना हो, नई फ़ाइल सहेज लें।',wSaveHow:'आगे बदलाव करने के लिए <b>सहेजी हुई कॉपी खोलें</b> दबाएँ और यही फ़ाइल चुनें। <b>डाउनलोड</b> से मिली फ़ाइलें, जैसे Word या PDF, यहाँ दोबारा नहीं खुलतीं।',wPriv:'जिसके पास यह फ़ाइल है, वह इसे पढ़ सकता है। इसलिए इसमें लाभार्थियों के नाम और निजी जानकारी न लिखें।',wSaveGo:'फ़ाइल सहेजें',wName:'ToC वर्किंग कॉपी',wAbout:'यह अधूरी थ्योरी ऑफ चेंज है। इसे खोलने के लिए नीचे दिए पते पर जाएँ, “सहेजी हुई कॉपी खोलें” दबाएँ और यह फ़ाइल चुनें।',
+wSaved:'आपकी वर्किंग कॉपी डाउनलोड हो रही है। इसे अपने Downloads फ़ोल्डर में देखें।',wSaveNa:'यहाँ से फ़ाइल सहेजी नहीं जा सकती। ToC बिल्डर को अपने ब्राउज़र में खोलकर फिर कोशिश करें।',
+wRepHead:'स्क्रीन पर जो है, उसे बदलें?',wRepBody:'स्क्रीन पर किए गए आपके ताज़ा बदलाव अभी किसी सहेजी हुई कॉपी में नहीं हैं।',wNow:'अभी स्क्रीन पर',wFile:'जो कॉपी आप खोल रहे हैं',wWhen:d=>`सहेजी गई: ${d}`,wRepSave:'पहले मेरा काम सहेजें, फिर खोलें',wRepGo:'बिना सहेजे खोलें',
+wBadHead:'यह फ़ाइल यहाँ नहीं खुल सकती',wBad:n=>`“${n}” इस ऐप की वर्किंग कॉपी नहीं है, या फ़ाइल खराब है।`,wBadHow:'यहाँ सिर्फ़ <b>वर्किंग कॉपी सहेजें</b> से बनी फ़ाइल खुलती है। उसके नाम में “ToC वर्किंग कॉपी” या “ToC working copy” लिखा होता है। Word, PDF, PowerPoint, Excel और तस्वीर वाली फ़ाइलें तैयार प्रतियाँ हैं।',wNewer:n=>`“${n}” इस ऐप के नए संस्करण में सहेजी गई थी। यह पेज रीफ़्रेश करें और फिर कोशिश करें।`,wAgain:'दूसरी फ़ाइल चुनें',wOpened:'आपकी सहेजी हुई कॉपी खुल गई। पहले वाला काम वापस चाहिए तो “पूर्ववत” दबाएँ।',
 wordCap:'हर कार्ड छोटा रखें: ज़्यादा से ज़्यादा {n} शब्द।',linkCopied:'लिंक कॉपी हो गया। जो भी इसे खोलेगा, उसे संपादन के लिए अपनी प्रति मिलेगी।',foot:'IPN थ्योरी ऑफ चेंज बिल्डर से बनाया गया',sampleTag:'उदाहरण के लिए नमूना',leadsTo:'आगे',xlSheet:'थ्योरी ऑफ चेंज',mapHead:'नक्शा',close:'बंद करें',
 copyFail:'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।',newMsg:'नई थ्योरी ऑफ चेंज शुरू हुई। पुरानी वापस चाहिए तो “पूर्ववत” दबाएँ।',opened:'लिंक से थ्योरी ऑफ चेंज खुल गई।',untitled:'बिना शीर्षक का कार्यक्रम'}
 };
@@ -739,7 +794,9 @@ function norm(s){
 }
 const sampleIn=l=>norm(SAMPLES[l]||SAMPLES.en);
 /* an unedited sample follows the interface language; anything edited is left as typed */
-const localSample=s=>{const bare=v=>JSON.stringify({...v,lang:''});return s.s&&Object.keys(SAMPLES).some(l=>bare(sampleIn(l))===bare(s))?sampleIn(s.lang):s};
+const bare=v=>JSON.stringify({...v,lang:'',g:undefined});
+const isSample=s=>!!s.s&&Object.keys(SAMPLES).some(l=>bare(sampleIn(l))===bare(s));
+const localSample=s=>isSample(s)?sampleIn(s.lang):s;
 
 /* link encoding: JSON -> deflate -> base32 (letters and digits only, so it travels as a plain #name) */
 const AL='abcdefghijklmnopqrstuvwxyz234567';
@@ -893,7 +950,7 @@ function msg(){
   else if(state.s){m.innerHTML=`<span>${x.sampleNote}</span>`;m.hidden=false}
   else{m.hidden=true;m.innerHTML=''}
 }
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}
+function toast(t,ms=2800){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),ms)}
 
 
 /* events */
@@ -1312,8 +1369,68 @@ $('sh').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(b
 $('shClose').addEventListener('click',closeSh);
 $('shClose').addEventListener('click',closeSh);
 $('sh').addEventListener('click',e=>{if(e.target.id==='sh')closeSh()});
+/* ---------- Working copies: the ToC as a small file that this page can open again ----------
+   The file is plain JSON, so it can be read without this app, and it is cleaned by norm() on the way in like a
+   link. Files are recognised by what is in them, never by name or type, because WhatsApp and phones change both;
+   for the same reason the file picker isn't limited to .json. */
+const WC_APP='ipn-toc-builder',WC_V=1;
+/* kept: the ToC as last saved or opened, so that nobody is warned about losing what they already have */
+let kept='',wcFrom=null;
+try{kept=localStorage.getItem(KEY+'-kept')||''}catch(e){}
+const keep=s=>{kept=bare(s);try{localStorage.setItem(KEY+'-kept',kept)}catch(e){}};
+const isBlank=s=>![s.t,s.org,...L.flatMap(k=>s.lanes[k].flatMap(c=>[c.t,c.m])),...s.as.map(a=>a.t)].some(v=>v?.trim());
+const atRisk=()=>!isBlank(state)&&!isSample(state)&&bare(state)!==kept;
+/* whole words up to a byte limit: phones and Linux stop at 255 bytes, and a Hindi letter takes three */
+function shortName(s,max){
+  const size=v=>new TextEncoder().encode(v).length;
+  s=s.replace(/[\\/:*?"<>|#%\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim();
+  while(size(s)>max)s=s.includes(' ')?s.slice(0,s.lastIndexOf(' ')):[...s].slice(0,-1).join('');
+  return s.replace(/[\s.,;:-]+$/,'');
+}
+function wcName(d){
+  const p=n=>String(n).padStart(2,'0');
+  return [shortName(state.org,70),shortName(state.t,90),tr().wName,`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}-${p(d.getMinutes())}`].filter(Boolean).join(' - ')+'.json';
+}
+async function saveCopy(d){
+  const s=JSON.parse(JSON.stringify(state)),doc={about:tr().wAbout,address:HOME,app:WC_APP,version:WC_V,saved:d.toISOString(),toc:s};
+  const res=await deliver(wcName(d),new Blob([JSON.stringify(doc,null,1)],{type:'application/json'}));
+  if(res==='saved')keep(s);
+  else $('wcErr').textContent=res==='declined'?tr().declined:res==='busy'?tr().busy:tr().wSaveNa;
+  return res==='saved';
+}
+function showWc(head,body,btns){
+  $('wcHead').textContent=head;$('wcBody').innerHTML=body;$('wcErr').textContent='';
+  $('wcBtns').replaceChildren(...btns.map(([label,cls,fn])=>{const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=fn;return b}));
+  $('toast').classList.remove('show');$('wc').hidden=false;$('wcBtns').querySelector('.pri').focus();
+}
+function closeWc(){$('wc').hidden=true;wcFrom?.focus()}
+function openCopy(s){step=null;load(localSample(s));keep(state);closeWc();toast(tr().wOpened,6000)}
+async function readCopy(f){
+  const x=tr();let d=null;
+  try{if(f.size<2e6)d=JSON.parse(await f.text())}catch(e){}
+  const good=d?.app===WC_APP&&d.toc?.lanes&&typeof d.toc.lanes==='object',newer=d?.app===WC_APP&&d.version>WC_V;
+  if(!good||newer){
+    showWc(x.wBadHead,`<p>${esc((newer?x.wNewer:x.wBad)(f.name))}</p>${newer?'':`<p>${x.wBadHow}</p>`}`,[[x.cancel,'sec',closeWc],[x.wAgain,'pri',pickCopy]]);return;
+  }
+  const s=norm(d.toc);
+  if(!atRisk()||bare(s)===bare(state)){openCopy(s);return}
+  const at=new Date(d.saved),when=isNaN(at)?'':x.wWhen(at.toLocaleString(state.lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeStyle:'short'}));
+  const row=(label,s,more)=>`<div><dt>${esc(label)}</dt><dd>${esc(s.t.trim()||x.untitled)}<span>${esc([s.org.trim(),more].filter(Boolean).join(' · '))}</span></dd></div>`;
+  showWc(x.wRepHead,`<p>${esc(x.wRepBody)}</p><dl class="two">${row(x.wNow,state,'')}${row(x.wFile,s,when)}</dl>`,
+    [[x.cancel,'sec',closeWc],[x.wRepGo,'sec',()=>openCopy(s)],[x.wRepSave,'pri',async e=>{const b=e.currentTarget;b.disabled=true;if(await saveCopy(new Date()))openCopy(s);b.disabled=false}]]);
+}
+const pickCopy=()=>$('wcFile').click();
+$('openW').addEventListener('click',()=>{wcFrom=$('openW');pickCopy()});
+$('wcFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)readCopy(f)});
+$('saveW').addEventListener('click',()=>{
+  const x=tr(),d=new Date();wcFrom=$('saveW');dlNs();
+  showWc(x.saveW,`<p>${esc(x.wSaveBody)}</p><p class="file">${esc(wcName(d))}</p><p>${x.wSaveHow}</p><p>${esc(x.wPriv)}</p>`,
+    [[x.cancel,'sec',closeWc],[x.wSaveGo,'pri',async e=>{const b=e.currentTarget;b.disabled=true;if(await saveCopy(d)){closeWc();toast(x.wSaved,6000)}b.disabled=false}]]);
+});
+$('wc').addEventListener('click',e=>{if(e.target.id==='wc')closeWc()});
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('sh').hidden)closeSh();else if(linking){linking=null;render()}return}
+  if(e.key==='Escape'){if(!$('wc').hidden)closeWc();else if(!$('sh').hidden)closeSh();else if(linking){linking=null;render()}return}
+  if(!$('wc').hidden||!$('sh').hidden)return;
   const inField=/INPUT|TEXTAREA/.test(e.target.tagName),mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
   if(mod&&!inField&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}
   else if(mod&&!inField&&k==='y'){e.preventDefault();redo()}

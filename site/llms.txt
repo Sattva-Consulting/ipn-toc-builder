@@ -7,6 +7,7 @@ Key facts:
 - Cost and sign-up: free, no account or login.
 - Where data lives: the whole Theory of Change is stored in the page link (compressed into the part after #) and as a draft in the user's own browser. Nothing the user writes is kept on a server. Anyone with the link can open a copy, so users should keep beneficiaries' names and personal details out.
 - Sharing: "Copy link to ToC" copies a link that can be sent over WhatsApp or email. Whoever opens it gets their own editable copy.
+- Working copies: "Save a working copy" downloads a small file that "Open a saved copy" loads back into the tool on any device, so users can keep versions wherever they like. The other downloads can't be reopened in the tool.
 - Downloads: one-page PDF, an editable PowerPoint slide with linked arrows, a Word document, an Excel sheet with a column for each lane, and a PNG image.
 - Guidance, not generation: the tool asks a guiding question for each lane and checks for gaps (a missing programme or organisation name, empty lanes, cards that lead nowhere, outputs or outcomes without a measure, no assumptions). It does not write content for the user.
 - Languages: English and Hindi interface; cards can be written in any language.
